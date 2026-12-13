@@ -1,0 +1,15 @@
+{
+  "unit_id": "unit_02c7ac15",
+  "source_type": "youtube",
+  "video_id": "y5rCCnt0O_s",
+  "url": "https://www.youtube.com/watch?v=y5rCCnt0O_s",
+  "title": "W10_L3: Deep learning scoring on streaming data",
+  "channel": "IIT Madras - B.S. Degree Programme",
+  "duration_seconds": 1535,
+  "language": "en",
+  "generated_at": "2026-12-13T19:27:06.625319+00:00",
+  "generator_models": {
+    "agent": "antigravity_prompt"
+  },
+  "status": "pending_agent"
+}

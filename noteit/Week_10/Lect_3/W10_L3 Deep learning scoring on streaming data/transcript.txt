@@ -1,0 +1,577 @@
+[00:00:00] [Music]
+[00:00:13] the previous uh video we looked at uh
+[00:00:16] aard as one of the um uh tools that can
+[00:00:20] actually be used for distributor de
+[00:00:22] learning so we also took a look at how
+[00:00:25] that actually helps solve three of the
+[00:00:27] challenges that deep learning on Big
+[00:00:29] Data fa is so in this video we will look
+[00:00:32] at the fourth challenge um so for those
+[00:00:35] who need a refresher let's just take a
+[00:00:37] look at what the fourth challenge was so
+[00:00:39] that's related to the problem of how do
+[00:00:42] you take deep learning models which are
+[00:00:45] very large and size typically and run
+[00:00:48] this in a streaming Sense on streaming
+[00:00:50] fast moving data but without the
+[00:00:52] streaming framework requiring a fresh
+[00:00:55] invocation to load the data load the
+[00:00:57] data model uh go the Deep loading model
+[00:00:59] again all over again because the size
+[00:01:02] being large means that the act of
+[00:01:04] loading the model for the first time
+[00:01:06] becomes very expensive so if you keep
+[00:01:09] having to load it for every record of
+[00:01:11] scoring especially for fast moving data
+[00:01:14] that becomes a um uh absolutely
+[00:01:18] non-starter right so what is available
+[00:01:21] as a you know as a way to work around
+[00:01:23] this so let's take a look at why this
+[00:01:26] problem occurs in a bit and then we
+[00:01:28] we'll take a look at the solution itself
+[00:01:30] so spark is jvm based it's it's a Java
+[00:01:34] based architecture whereas most of the
+[00:01:36] DL Frameworks in fact all of them that
+[00:01:37] be use typically are python based so the
+[00:01:40] ability to exchange the data between the
+[00:01:42] two is actually key right because you're
+[00:01:44] going from java to python now data
+[00:01:47] exchange uh when it comes to batch data
+[00:01:50] you can just take a bunch of data from
+[00:01:52] jbm and load it into python right and
+[00:01:56] then using what's called as a remote
+[00:01:58] procedure called or RPC
+[00:02:00] and then uh you can do the
+[00:02:03] same the other direction as well as part
+[00:02:06] of hor there is something called as Peta
+[00:02:08] scale beta scale does this in a way
+[00:02:10] that's very scalable and easy so that
+[00:02:12] you can go from data frames to the TF
+[00:02:14] records or Park data formats that's
+[00:02:16] necessary for the Deep learning
+[00:02:17] Frameworks to work and vice versa but uh
+[00:02:21] that's for batch data what about
+[00:02:22] streaming data right when it comes to
+[00:02:25] streaming data you have to now think
+[00:02:27] about how do you take each data element
+[00:02:29] and and and and send it across so their
+[00:02:32] better scale will not actually help you
+[00:02:34] what could be more beneficial is uh to
+[00:02:37] vectorize the data such that you can uh
+[00:02:41] do your own optimizations on top of it
+[00:02:44] so one of the main ways in which you can
+[00:02:46] vectorize data is of course using pandas
+[00:02:49] but to work with pandas um you need the
+[00:02:53] ability to uh think in terms of Panda's
+[00:02:57] Uh custom functions right so that uh
+[00:03:01] pandas custom functions is something
+[00:03:03] called as the pandas user defined
+[00:03:05] function U basically with Lambda Lambda
+[00:03:09] Lambda functions in Python that needs to
+[00:03:12] execute within a pice part context right
+[00:03:15] uh so to long story short uh spark has
+[00:03:19] evolved the mechanisms to actually Mal
+[00:03:22] Panda's UDF style support such that you
+[00:03:25] can access the data within spark like a
+[00:03:28] data frame but you can work on it on you
+[00:03:31] can work on top of it as though you
+[00:03:33] would work on top of it using pandas
+[00:03:35] which is basically with vectorized u
+[00:03:37] data operations which allow for
+[00:03:39] optimizations and um to do that it
+[00:03:42] supports the ability for you to Define
+[00:03:44] your own functions and that Panda gdf
+[00:03:48] support is what we're going to spend
+[00:03:49] some time on with an
+[00:03:51] example um now the pism that is there um
+[00:03:56] which is available for streaming
+[00:03:57] Frameworks where you have multiple
+[00:03:58] executors is typically model agnostic so
+[00:04:01] every scoring invocation will trigger a
+[00:04:03] load of the model AR Fresh So for a
+[00:04:05] small model like a desion 3 this doesn't
+[00:04:07] make a big difference but large size
+[00:04:09] learning models it's become problematic
+[00:04:12] so what we will do to handle or solve
+[00:04:14] for this problem is use the same Panda
+[00:04:16] UDF um
+[00:04:18] feature vectorize the data set it across
+[00:04:21] to uh to the python process and in doing
+[00:04:24] so make the python process load the data
+[00:04:28] or rather load the model once
+[00:04:31] at the beginning of the setup of the
+[00:04:33] process so that every invocation that
+[00:04:36] happens on a regular basis like as part
+[00:04:38] of streaming invation as part of every
+[00:04:40] single record uses the model that's
+[00:04:42] already loaded in
+[00:04:44] memory right so in effect I've taken
+[00:04:47] this model scoring operation and
+[00:04:49] actually split it into two parts one
+[00:04:51] which is model load which can be done
+[00:04:53] once per python process and model
+[00:04:56] scoring which happens once per data
+[00:04:58] element which is every data element uh
+[00:05:00] uh in real time now the model load
+[00:05:03] itself can be split up as uh as
+[00:05:06] something that happens want per python
+[00:05:08] process and that python process can be
+[00:05:10] set up once per executor at the
+[00:05:12] beginning of the particular job so go
+[00:05:15] back to your spart streaming go back to
+[00:05:17] your data flow you'll notice that the
+[00:05:19] streaming is a long running job it's
+[00:05:20] actually a never- ending job right so
+[00:05:23] which means at the start of the spark
+[00:05:25] streaming execution for the first time
+[00:05:27] that the spark streaming executes the
+[00:05:29] spark executors come up as part of that
+[00:05:31] the python processes also come up so
+[00:05:34] it's the first execution which incurs
+[00:05:36] the overhead of reading the model the
+[00:05:39] Deep learning model with its enormous
+[00:05:40] weights right from disk and loading it
+[00:05:43] into memory and once it's done from that
+[00:05:46] point on it's a long running job right
+[00:05:48] it's always available the python process
+[00:05:50] is always on so every single scoring job
+[00:05:53] that runs after that or scoring uh
+[00:05:55] request that runs after that can
+[00:05:57] leverage the fact that the model is
+[00:05:59] already loaded into memory by the python
+[00:06:02] process so that's what uh we will use as
+[00:06:05] the solution for solving for this
+[00:06:07] problem so with this let's take a look
+[00:06:10] at this example you know Google collab
+[00:06:14] environment um so you can use this as an
+[00:06:16] alternative to gcp as an example um PAB
+[00:06:19] allows me to visualize a u like a python
+[00:06:24] jupyter notebook right so uh I'm going
+[00:06:27] to use this jupyter notebook for work
+[00:06:29] with this spice SP code so let's go
+[00:06:31] through one by one uh the code the
+[00:06:36] python notebook is selfcontained so
+[00:06:38] you'll be given access to this uh uh jup
+[00:06:41] jup notebook as part of this week's lab
+[00:06:44] so just try it out for yourself col a
+[00:06:46] three as well
+[00:06:47] whether um okay so uh we are now going
+[00:06:51] to take a look at what's happening
+[00:06:54] within this code right and look at how
+[00:06:56] the pandas UDF is used so first and
+[00:06:58] foremost uh the problem statement we
+[00:07:00] want to solve for let's take a look at
+[00:07:02] that um we're going to work with this
+[00:07:05] data which has photos of
+[00:07:08] flowers right so let's take a look at
+[00:07:11] what that entails I've downloaded the
+[00:07:14] data you can also download it yourself
+[00:07:16] it's got a bunch of these folders Daisy
+[00:07:18] dandelion versus sunflowers Etc and
+[00:07:20] within each of these folders there are
+[00:07:23] these images available to you right so
+[00:07:27] these are two examples of sunflowers
+[00:07:29] right likewise there's an example of
+[00:07:32] rose as
+[00:07:34] well okay this a very interesting
+[00:07:36] example of
+[00:07:39] Rose yeah so this is also an example of
+[00:07:41] a rose to a human we might be able to
+[00:07:43] say least to our roses or least to our
+[00:07:45] sunflowers but how do you get a machine
+[00:07:47] to actually do this so what we will see
+[00:07:49] as an example here is um we will take an
+[00:07:53] example of a pre-trained model uh
+[00:07:56] because we want to make it run fast as
+[00:07:58] an for this demo
+[00:08:00] um so we're going to use the mobile net
+[00:08:01] version so a pre-trained uh image
+[00:08:05] recognition model which is state of the
+[00:08:07] art right take that apply that against
+[00:08:12] this specific set of downloaded flow
+[00:08:15] photos that we have um that we are using
+[00:08:18] and invoke it using Panda's UDF um uh uh
+[00:08:22] structure so that we understand how this
+[00:08:26] entire uh uh uh pandas based invocation
+[00:08:30] of deep learning scoring happens once we
+[00:08:33] know that and this is a batch program by
+[00:08:35] the way right what I'll show you is a
+[00:08:37] batch batch example um you can easily
+[00:08:39] convert this into a streaming example
+[00:08:41] right by having the data stream through
+[00:08:43] something like cka and then you're
+[00:08:44] reading from there so let's take a look
+[00:08:47] at
+[00:08:48] this um first and foremost I just get
+[00:08:51] the data downloaded before that some
+[00:08:53] standard inputs of
+[00:08:56] course so once I have uh the data there
+[00:09:00] I load it up and I read it as a data
+[00:09:03] frame right with its part um so the
+[00:09:06] format is actually a binary file because
+[00:09:08] these are jix that we're talking about
+[00:09:11] um U okay so then I've got a bunch of
+[00:09:14] things that I want to
+[00:09:15] evaluate as as standard metrices as
+[00:09:18] standard data processing or
+[00:09:20] Transformations you can take up in that
+[00:09:21] way um so one is given a particular uh
+[00:09:25] uh file path I want to extract the label
+[00:09:28] attached to it the label is going to be
+[00:09:30] the name of the folder right in which
+[00:09:32] the files are present so in this case
+[00:09:34] Dai D and proces so that becomes my uh
+[00:09:38] supervised U uh set of categories right
+[00:09:42] so that's my label data so that's what
+[00:09:44] extract label corresponds to and I've
+[00:09:46] got a definition of this function
+[00:09:49] extracting size is basically the size of
+[00:09:51] the image right size of the image here
+[00:09:54] is like 31 KB 100 KB ET ET there there's
+[00:09:57] a wide variance in for the size
+[00:10:00] um so I've also created a pandas CDF
+[00:10:04] here as an example which um extracts the
+[00:10:09] um the dimensions of the uh of the of
+[00:10:12] the particular UD of the particular
+[00:10:14] image uh but using a pandas uh uh
+[00:10:19] execution so the way I I use the pandas
+[00:10:22] execution or trigger the Panda's
+[00:10:24] execution is by using a decorator The
+[00:10:26] Decorator is looks like this right I
+[00:10:28] just say at the rate of panda UDF Define
+[00:10:31] the schema that I'm that I'm producing
+[00:10:35] as the output of the UDF and that will
+[00:10:37] automatically let spark know that I have
+[00:10:41] to use um the pandas UDF u i mean I have
+[00:10:45] to use pandas for executing this so that
+[00:10:48] decorator is available as part of a uh
+[00:10:51] implementation of a project called as
+[00:10:54] Arrow aache arrow and and Spark is using
+[00:10:57] Arrow behind the scenes
+[00:10:59] okay so what I'm doing here is just
+[00:11:01] extracting the size of the image in
+[00:11:04] terms of width and height so what does
+[00:11:06] width and height refer to so let's take
+[00:11:09] one of these images yeah so the width
+[00:11:11] here is 320 pixels the height is 213
+[00:11:15] pixels right so width is 320 the height
+[00:11:18] is
+[00:11:18] 213 that's what this is referring
+[00:11:23] to okay so uh from the images data frame
+[00:11:28] right I just uh extract out the the
+[00:11:32] label that we just spoke about the size
+[00:11:35] as well using the pandas vdf um and then
+[00:11:39] I also get the um you know some other
+[00:11:42] metadata attached to the images like
+[00:11:44] what is the path what is the
+[00:11:45] modification time what is the content
+[00:11:47] Etc anyway those are lesser important um
+[00:11:50] now let's take a look at actually what's
+[00:11:52] happening with respect to the Deep
+[00:11:54] learning code and the panda CDF scoring
+[00:11:57] so in this case I'm going to use torch
+[00:11:59] which is py toch and from py toch there
+[00:12:02] are standard um utilities available for
+[00:12:05] dealing with image data um so they
+[00:12:08] called as data set data loader Etc um
+[00:12:11] like and the pandas UDF itself is
+[00:12:14] available as part of bpar that we spoke
+[00:12:16] about so from bpar SQL functions we
+[00:12:18] import pandas UDF and pandas UDF type um
+[00:12:22] okay
+[00:12:23] so what uh what we will do first is we
+[00:12:27] will Define
+[00:12:29] what is the based data set into which we
+[00:12:32] will load up all the images in a
+[00:12:34] transformed manner that is what we call
+[00:12:37] as the image net data set uh notice that
+[00:12:40] image net is not what we're dealing with
+[00:12:42] here U image net is what the pre-trained
+[00:12:45] model was was dealing uh was was trained
+[00:12:48] on right and what we're doing here is we
+[00:12:50] just taking that pre-trained model and
+[00:12:52] applying it against the flower data set
+[00:12:54] uh but because of transfer learning a
+[00:12:57] lot of the uh in fact in this case
+[00:12:58] transfer is not required sorry U the
+[00:13:00] pre-end pre- trend data a pre-end model
+[00:13:03] will directly apply on the uh flow data
+[00:13:07] as well right without any
+[00:13:09] changes so the training happened using
+[00:13:12] this image net data structure so that's
+[00:13:16] what I'm defining here as a class U so
+[00:13:18] it's a specific way in which I want to
+[00:13:21] transform every image right so basically
+[00:13:24] uh I want to resize all the images to
+[00:13:25] 256 pixels u center crop Etc like you
+[00:13:29] know convert it to a tensor normalize
+[00:13:31] certain values Etc so with this
+[00:13:34] transform done I'll have a standard
+[00:13:36] representation for an image right so I
+[00:13:39] don't have to worry about different
+[00:13:40] images being cropped in different ways
+[00:13:43] Etc I'll come back to this image net
+[00:13:46] model UDF in a bit the main thing that
+[00:13:49] I'm talking about
+[00:13:50] here is the
+[00:13:53] predictions how do I get the predictions
+[00:13:55] I take the data frame the DF data frame
+[00:13:58] here
+[00:13:59] refers to the set of images right along
+[00:14:02] with the label the supervis label that's
+[00:14:05] this data frame DF that I'm talking
+[00:14:07] about to that data
+[00:14:09] frame I apply a mobile net deep Learning
+[00:14:14] Network it's one of the pre-train
+[00:14:16] networks uh how do I apply it I apply it
+[00:14:19] using a UDF I'm I'm calling that UDF as
+[00:14:22] the mobile net V2
+[00:14:23] UDF that mobile net V2 UDF takes as an
+[00:14:28] input parameter the content the content
+[00:14:30] is basically the entire binary file of
+[00:14:33] that jpeg which is every single one of
+[00:14:36] these pixels that you
+[00:14:38] see right so that's the
+[00:14:40] content um how do you know that's the
+[00:14:42] content that's what is U you know given
+[00:14:47] to you as part of this format of binary
+[00:14:51] file when it reads these images like you
+[00:14:53] can look it up online right what what do
+[00:14:55] format binary file mean for spark
+[00:14:59] okay so I'm giving the input as the
+[00:15:01] content which is basically the image
+[00:15:03] binary data itself the mobile that we to
+[00:15:06] UDF will provide a prediction so the
+[00:15:09] prediction is going to be a new column
+[00:15:12] in that same data
+[00:15:14] frame so what I'll do is I'll just upend
+[00:15:16] that column to the data frame once I
+[00:15:20] upend that column I'm going to call that
+[00:15:22] colum as prediction then I can display
+[00:15:26] what should that um uh basically then I
+[00:15:29] have my answer I can just display that
+[00:15:32] and and uh you know take the answer so
+[00:15:34] in this case for instance for image 1193
+[00:15:39] 9491 um the prediction is it's
+[00:15:44] Daisy right the 11 1931 491 corresponds
+[00:15:48] to
+[00:15:48] this um file name that that you're
+[00:15:51] seeing
+[00:15:53] here okay so the Crux of what is
+[00:15:56] happening here is happening within the
+[00:15:58] mobile net V2 UDF so let's take a look
+[00:16:01] at that what is the mobile de V2 UDF
+[00:16:05] that's defined here it is defined as an
+[00:16:09] image net model
+[00:16:11] UDF right which has a custom Lambda
+[00:16:15] function which is which is basically a
+[00:16:18] function by itself right which is a user
+[00:16:20] defined function by itself and that
+[00:16:23] custom Lambda function is
+[00:16:25] a
+[00:16:27] pre-trained mobile V2 version mobile net
+[00:16:31] V2 model where am I getting the mobile
+[00:16:33] net V2 model I'm getting it from
+[00:16:35] Models what is
+[00:16:37] models models is one of the pre-trained
+[00:16:42] modules available within py to so from
+[00:16:45] that models I'm getting mobile net V2 as
+[00:16:48] a pre-train network and in fact I've
+[00:16:50] defined the pre-train variable to be
+[00:16:52] true so that uh there is no retraining
+[00:16:55] that's triggered accidentally also or
+[00:16:57] that it just indicates to the
+[00:16:59] uh with the Deep learning program that I
+[00:17:01] don't need to worry about this in terms
+[00:17:04] of training again I'm defining this as a
+[00:17:06] Lambda because it's a custom definition
+[00:17:09] it's a
+[00:17:10] custom uh UDF that U uh that I'm in
+[00:17:14] working here it's a custom transform
+[00:17:16] that I've been working here so the
+[00:17:18] parameter is well understood it is just
+[00:17:20] the mobile net V2 pre-rain model so but
+[00:17:23] what's happening within image n model
+[00:17:26] UDF um so notice this the mobile V2 UDF
+[00:17:30] itself is a function right it's actually
+[00:17:32] not a data frame it's a function it's a
+[00:17:33] user defined function so that user
+[00:17:35] defined function itself is created by
+[00:17:38] another
+[00:17:38] function so the creation of the function
+[00:17:42] is controlled by the image net model
+[00:17:44] UDF right that Creator function takes as
+[00:17:49] parameter the pre-train model which is
+[00:17:51] mobile
+[00:17:52] db2 what is the creator function doing
+[00:17:55] the Creator function takes a model
+[00:17:57] function
+[00:17:59] right so the model function is basically
+[00:18:02] an imaged model in this case wops it
+[00:18:05] into a panda
+[00:18:06] UDF right so that it can operate on
+[00:18:10] vectorized data in a standalone python
+[00:18:13] process and therefore be eligible for
+[00:18:17] the optimization of loading the model
+[00:18:19] only once per python process using it
+[00:18:22] multiple times repeatedly for as many
+[00:18:23] data sets as as available in the
+[00:18:27] scoring right so that's the reason why
+[00:18:29] we're doing this so I want to grap this
+[00:18:32] image net model in this case the mobile
+[00:18:34] net V2 into a pandas UDF so that I can
+[00:18:37] make the prediction that's what happens
+[00:18:39] here eventually right I'm returning the
+[00:18:43] pandas spe UDF which means I'm returning
+[00:18:45] a function so the Creator function is
+[00:18:47] returning a function because it's
+[00:18:48] creating that function and that return
+[00:18:50] function is of Panda's UDF uh the type
+[00:18:55] the return type is a scalar iterator
+[00:18:57] scalar iterator is basically and Itor
+[00:18:59] over scalar
+[00:19:01] values and the the definition of what is
+[00:19:06] going to happen in that function is a
+[00:19:07] predict right is defined in predict what
+[00:19:10] is predict predict is defined
+[00:19:15] here right um okay so what is in predict
+[00:19:20] let's take a look at that the predict
+[00:19:21] will be fed an iterator
+[00:19:25] of um data points so remember the
+[00:19:29] function is going to be used in the
+[00:19:30] context of deep learning scoring so it's
+[00:19:32] going to be fed a whole bunch of these
+[00:19:35] images as part of an image data frame so
+[00:19:38] that entire set set of image data frames
+[00:19:40] rather the set of images in that data
+[00:19:42] frame is converted into a Content um uh
+[00:19:46] series iterator which means it's an
+[00:19:48] iterator of binary content Series right
+[00:19:52] that's what I'm going to uh uh deal with
+[00:19:55] as the fundamental data points that I'm
+[00:20:00] I'm now going to uh predict on top of
+[00:20:03] using pandas so one of the first things
+[00:20:06] I do within the predict is load the
+[00:20:08] model into memory so I've got the model
+[00:20:11] defined for me as a parameter which is
+[00:20:12] mobile net V2 so that's this model
+[00:20:15] function parameter by calling model.
+[00:20:18] eval I make that model get loaded into
+[00:20:22] memory right that happens at the
+[00:20:25] beginning of the
+[00:20:26] predict so when the python process
+[00:20:29] executes in a particular executor the
+[00:20:31] predict function gets called for the
+[00:20:33] first time the model gets loaded for the
+[00:20:35] first time from that point on all the
+[00:20:38] data sets that's available in the data
+[00:20:40] frame gets
+[00:20:42] invoked in an iterator so the invocation
+[00:20:47] of the model within for every single one
+[00:20:50] of those
+[00:20:50] images happens within this
+[00:20:53] iterator it does not require a load
+[00:20:56] again right so that's the key here I
+[00:20:58] load it once after that I use it again
+[00:21:01] and again for every single data point
+[00:21:04] every single content which is the binary
+[00:21:06] content of an image every single one of
+[00:21:08] that I can just use the same loaded
+[00:21:10] model again and again and again how do I
+[00:21:13] use it um so here we have to look at U
+[00:21:17] specifics of how py to deals with image
+[00:21:19] data you have to convert it into the
+[00:21:21] same format using the image data set the
+[00:21:23] data set itself is actually a list of
+[00:21:25] images um then you use a data loader
+[00:21:28] that's the way that P toch Works uh when
+[00:21:31] it when it when it trained the model in
+[00:21:33] the first place um and then for each
+[00:21:36] image in that batch it went and um did a
+[00:21:40] prediction the predictions themselves
+[00:21:42] were um I mean the prediction is
+[00:21:44] basically this right he just took the
+[00:21:46] image batch which is basically the set
+[00:21:49] of binary content and then did the
+[00:21:52] prediction on top of it that predictions
+[00:21:54] itself is an array um so then I can just
+[00:21:57] decode that and make it into a predicted
+[00:21:59] labels array and I can yield that as a
+[00:22:01] data frame a pandas data frame a
+[00:22:03] collection of those pandas data frames
+[00:22:05] becomes my final uh series that series
+[00:22:10] is converted back into
+[00:22:12] a spark data
+[00:22:14] frame right by
+[00:22:17] the uh you know spark uh integration
+[00:22:21] with pandas UDF so there's a lot of
+[00:22:25] backend data processing or data exchange
+[00:22:28] that actually happening here that's
+[00:22:29] handled by Apache Arrow you don't need
+[00:22:31] to worry about it what you're yielding
+[00:22:33] is just the panda style data frame um
+[00:22:36] that gets automatically converted using
+[00:22:38] the return return type that you
+[00:22:39] specify U such that you can then access
+[00:22:42] it using a spark data frame kind of
+[00:22:44] syntax so you can I mean this set of set
+[00:22:49] of examples of how the image is
+[00:22:52] processed um what happens behind the
+[00:22:54] scenes for imag training etc those are
+[00:22:57] Advanced topics
+[00:22:59] you'll probably read about them in your
+[00:23:01] deep learning course if you take it U or
+[00:23:03] if you're curious you can just Google
+[00:23:04] about it and then look it up yourself
+[00:23:06] the key here is notice how the pandas
+[00:23:09] UDF gets created it's created by a
+[00:23:12] Creator UDF which takes the input as the
+[00:23:15] type of three train model that you want
+[00:23:17] and within that it creates the panda UDF
+[00:23:20] but the way it creates It Is by first
+[00:23:23] loading the model into memory it does it
+[00:23:25] by just invoking the eval function and
+[00:23:28] then from that point on it deals with
+[00:23:30] the uh the series of data that's
+[00:23:33] available in Python and for that series
+[00:23:36] it invokes the appropriate
+[00:23:38] transformations to those images and then
+[00:23:40] Returns the predictions in the form of a
+[00:23:42] pandas data frame spark takes care of
+[00:23:44] the conversion between the pandas data
+[00:23:46] frame and the spark data frame so with
+[00:23:49] that we've got the final predictions
+[00:23:51] done the good part is with mobile net
+[00:23:53] now we can actually take this and run it
+[00:23:55] in a streaming fashion and each executor
+[00:23:58] instance will run very pretty fast as
+[00:24:00] well because mobile net itself is a
+[00:24:03] highly compressed image net algorithm
+[00:24:06] right okay so with that we've uh come to
+[00:24:10] a conclusion of the U ways in which you
+[00:24:15] can do deep learning on Big Data so uh
+[00:24:19] We've looked at four challenges we've
+[00:24:21] actually solved for all four of those uh
+[00:24:23] using uh two two tools one is aobo and
+[00:24:26] the second is the Panda's VF ation so
+[00:24:30] that net just within the
+[00:24:33] spark um library or spark environment
+[00:24:38] you now have access to deep learning
+[00:24:40] using horard not just for scoring but
+[00:24:43] also for training and specifically for
+[00:24:45] scoring you have access to pantas UDF as
+[00:24:49] a mechanism to ensure that your deep
+[00:24:51] learning models are still optimally
+[00:24:53] executed for every uh uh scoring
+[00:24:56] invocation and therefore you can use it
+[00:24:58] for you know streaming computations as
+[00:25:01] well as opposed to just the tdge
+[00:25:03] computations that you uh that you uh
+[00:25:06] that that you see
+[00:25:08] here okay so with that um we've come to
+[00:25:12] a close of this week's lecture um thanks
+[00:25:16] very much um as uh one final lecture we
+[00:25:20] will look at recapping the entire course
+[00:25:23] across all of the different um modules
+[00:25:25] that we have done across the Beats thank
+[00:25:28] you okay

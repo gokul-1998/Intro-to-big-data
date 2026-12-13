@@ -1,0 +1,743 @@
+{
+  "version": 1,
+  "unit_id": "unit_02c7ac15",
+  "questions": [
+    {
+      "id": "q_01",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 32,
+      "question": "Which big-data deep learning challenge is the primary focus of W10_L3?",
+      "options": [
+        "Scoring large deep learning models on fast-moving streaming data without reloading the model on every invocation",
+        "Replacing GPU matrix multiplication with single-threaded SQLite queries",
+        "Eliminating all labeled datasets from supervised machine learning",
+        "Compiling Keras models into static HTML webpages"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Scoring large deep learning models on fast-moving streaming data without reloading the model on every invocation"
+      ],
+      "explanation": "Horovod addressed the first three challenges (distributed training, data exchange in batch, and barrier relaxation); W10_L3 focuses on the fourth challenge—low-latency streaming inference with large DL models."
+    },
+    {
+      "id": "q_02",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 90,
+      "question": "Apache Spark executes on the ____, whereas deep learning frameworks such as TensorFlow and PyTorch are Python-based, making cross-runtime data exchange essential.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "JVM"
+      ],
+      "explanation": "At 01:30, the instructor notes that Spark is JVM-based (Java-based) while DL frameworks are Python-based, requiring efficient data exchange between the two."
+    },
+    {
+      "id": "q_03",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 245,
+      "question": "Why does naive per-invocation model loading hurt deep learning far more than a classical Decision Tree in streaming Spark?",
+      "options": [
+        "A Decision Tree is tiny and fast to load, whereas a deep learning model is very large and expensive to read into memory repeatedly",
+        "Decision Trees do not run in Python at all",
+        "Deep learning models delete HDFS partitions whenever loaded once",
+        "Streaming frameworks forbid Decision Trees from returning predictions"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "A Decision Tree is tiny and fast to load, whereas a deep learning model is very large and expensive to read into memory repeatedly"
+      ],
+      "explanation": "At 04:05, the instructor contrasts a small model like a Decision Tree (negligible reload cost) against large deep learning models (prohibitive reload cost on every streaming record)."
+    },
+    {
+      "id": "q_04",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 107,
+      "question": "Which statements accurately describe how batch data exchange differs from streaming data exchange between Spark and DL frameworks?",
+      "options": [
+        "Batch pipelines can transfer chunks from JVM to Python via RPC or convert DataFrames to TFRecords/Parquet using Horovod's loader",
+        "Streaming pipelines receive continuous individual elements, making batch file conversion unsuitable",
+        "Streaming pipelines benefit from vectorizing incoming elements using Pandas UDFs",
+        "Streaming pipelines require writing every incoming event to TFRecords on disk before scoring"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Batch pipelines can transfer chunks from JVM to Python via RPC or convert DataFrames to TFRecords/Parquet using Horovod's loader",
+        "Streaming pipelines receive continuous individual elements, making batch file conversion unsuitable",
+        "Streaming pipelines benefit from vectorizing incoming elements using Pandas UDFs"
+      ],
+      "explanation": "Batch data uses RPC and TFRecord/Parquet loaders, whereas streaming data relies on vectorized Pandas UDFs to process continuous elements efficiently."
+    },
+    {
+      "id": "q_05",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 177,
+      "question": "What is a Pandas UDF in PySpark, and why is it preferred over a regular row-by-row Python UDF for DL scoring?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "A Pandas UDF is a user-defined function that accepts and returns vectorized Pandas Series/DataFrames rather than individual scalar rows, enabling Arrow-backed batching and Python optimizations."
+      ],
+      "explanation": "Spark's Pandas UDF support lets developers operate on Spark DataFrames with vectorized Pandas semantics for faster data transfer and execution."
+    },
+    {
+      "id": "q_06",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 154,
+      "question": "Because Horovod's batch data loader does not apply to element-by-element streaming, Spark optimizes streaming Python scoring by ____ the data with Pandas.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "vectorizing"
+      ],
+      "explanation": "At 02:34, the lecture explains that vectorizing data via Pandas enables vectorized operations and optimizations for streaming scoring."
+    },
+    {
+      "id": "q_07",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 130,
+      "question": "Match each component or workload in the Spark–DL bridge with its role.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Spark DataFrames",
+          "right": "JVM-based distributed data representation"
+        },
+        {
+          "left": "Batch DL data bridge",
+          "right": "RPC / Horovod Petastorm-style conversion to TFRecords or Parquet"
+        },
+        {
+          "left": "Streaming DL data bridge",
+          "right": "Vectorized Pandas UDFs operating over incoming batches"
+        },
+        {
+          "left": "Model-agnostic executor parallelism",
+          "right": "Triggers fresh model loading per invocation unless amortized"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "This summarizes the architectural distinction between batch and streaming JVM-to-Python bridges presented in Topic 1."
+    },
+    {
+      "id": "q_08",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge",
+      "timestamp_seconds": 231,
+      "question": "Why does 'model-agnostic parallelism' in streaming engines cause trouble specifically for deep learning inference?",
+      "options": [
+        "The engine treats each task invocation as stateless and independent, triggering a costly reload of huge model weights if initialization isn't separated from scoring",
+        "The engine refuses to execute Python functions when Keras or PyTorch is imported",
+        "It forces all executors to merge into a single thread on the Spark driver",
+        "It converts all streaming images into 1-bit monochrome text files"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "The engine treats each task invocation as stateless and independent, triggering a costly reload of huge model weights if initialization isn't separated from scoring"
+      ],
+      "explanation": "Stateless executor tasks assume zero shared state across calls, which forces repeated disk-to-memory loading of large neural networks unless model loading is decoupled per Python process."
+    },
+    {
+      "id": "q_09",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 284,
+      "question": "Into what two parts does the lecture's Pandas UDF solution split deep learning inference?",
+      "options": [
+        "Model load (once per Python process) and model scoring (once per data element/batch)",
+        "Feature engineering (once per user) and SQL sorting (once per epoch)",
+        "Model training (on the driver) and checkpoint deletion (on worker 0)",
+        "Data compression (in Java) and JPEG rendering (in HTML)"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Model load (once per Python process) and model scoring (once per data element/batch)"
+      ],
+      "explanation": "At 04:44, the instructor explicitly splits the scoring operation into model load (done once per Python worker process) and model scoring (done per real-time data element)."
+    },
+    {
+      "id": "q_10",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 315,
+      "question": "In Spark Streaming or Dataflow, the application runs as a ____ (never-ending) job, keeping executor Python processes alive in memory after startup.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "long-running"
+      ],
+      "explanation": "Because streaming is a long-running, never-ending job, Spark executors and their Python worker processes remain alive continuously after initial startup."
+    },
+    {
+      "id": "q_11",
+      "question_type": "flashcard",
+      "difficulty": "beginner",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 264,
+      "question": "When is the heavy deep learning model loaded from disk into memory in a Spark Streaming Pandas UDF job?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Only once when each Spark executor's Python worker process starts up and handles its first execution; all subsequent scoring requests reuse the model already resident in memory."
+      ],
+      "explanation": "At 05:23, the lecture explains that only the first execution pays the disk-read overhead, and the warm Python process serves all later requests from RAM."
+    },
+    {
+      "id": "q_12",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 323,
+      "question": "Which statements are true about executor Python processes in a Spark Streaming job using the load-once pattern?",
+      "options": [
+        "Executors and their Python processes spin up when the streaming job starts",
+        "The initial startup incurs the one-time overhead of reading large model weights from disk",
+        "Subsequent scoring requests reuse the in-memory model without reloading from disk",
+        "The Python process terminates and restarts after every single image record"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Executors and their Python processes spin up when the streaming job starts",
+        "The initial startup incurs the one-time overhead of reading large model weights from disk",
+        "Subsequent scoring requests reuse the in-memory model without reloading from disk"
+      ],
+      "explanation": "Because the streaming job is long-running, the Python worker stays up and keeps the model loaded in memory across subsequent micro-batches and records."
+    },
+    {
+      "id": "q_13",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 252,
+      "question": "How often is the model loaded into memory when scoring 100,000 streaming records across 4 persistent Spark executors (1 Python process per executor)?",
+      "options": [
+        "4 times total (once per executor Python process)",
+        "100,000 times total (once per streaming record)",
+        "0 times (models are never loaded into executor memory)",
+        "400,000 times total"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "4 times total (once per executor Python process)"
+      ],
+      "explanation": "Model loading occurs once per Python process (once per executor) rather than once per record, amortizing initialization across all 100,000 records."
+    },
+    {
+      "id": "q_14",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 323,
+      "question": "In the load-once streaming architecture, only the ____ execution incurs the overhead of reading the deep learning model weights from disk into memory.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "first"
+      ],
+      "explanation": "Once the first execution loads the weights into the persistent Python worker's RAM, later scoring calls reuse the already-loaded model."
+    },
+    {
+      "id": "q_15",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 284,
+      "question": "Match each execution phase or lifecycle stage with its frequency and cost profile.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Model Load phase",
+          "right": "Once per Python process at executor startup; high disk-to-RAM cost"
+        },
+        {
+          "left": "Model Scoring phase",
+          "right": "Once per data element/batch; fast forward pass in memory"
+        },
+        {
+          "left": "Streaming job lifetime",
+          "right": "Long-running / continuous; keeps Python processes warm"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "Separating infrequent heavy initialization from frequent lightweight inference is the essence of scalable streaming DL scoring."
+    },
+    {
+      "id": "q_16",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors",
+      "timestamp_seconds": 284,
+      "question": "If a developer accidentally places `model = load_model()` inside the inner per-batch loop instead of before the iterator loop, what happens in Spark Streaming?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "The model gets reloaded from disk on every batch/invocation, defeating the persistent-process optimization and bringing back the prohibitive latency and cost penalty."
+      ],
+      "explanation": "Model loading must run outside the batch iteration loop so it executes only once per Python worker process."
+    },
+    {
+      "id": "q_17",
+      "question_type": "msq",
+      "difficulty": "beginner",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 396,
+      "question": "Which dependencies are installed in the opening setup cell of the `DL.ipynb` Colab notebook (shown in frame-008)?",
+      "options": [
+        "OpenJDK 8 (`openjdk-8-jdk-headless`) and Spark 3.1.1 (`spark-3.1.1-bin-hadoop3.2.tgz`)",
+        "`findspark` and `pyarrow`",
+        "TensorFlow (`tf-nightly`)",
+        "Microsoft SQL Server and Docker Desktop"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "OpenJDK 8 (`openjdk-8-jdk-headless`) and Spark 3.1.1 (`spark-3.1.1-bin-hadoop3.2.tgz`)",
+        "`findspark` and `pyarrow`",
+        "TensorFlow (`tf-nightly`)"
+      ],
+      "explanation": "Frame-008 shows installing OpenJDK 8, Spark 3.1.1, findspark, pyarrow, and tf-nightly in Colab."
+    },
+    {
+      "id": "q_18",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 543,
+      "question": "Which Spark file format is used to read raw JPEG image files (`*.jpg`) into a Spark DataFrame in the Colab demo?",
+      "options": [
+        "`binaryFile`",
+        "`csv`",
+        "`json`",
+        "`jdbc`"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "`binaryFile`"
+      ],
+      "explanation": "Frame-009 shows `spark.read.format(\"binaryFile\").option(\"recursiveFileLookup\", \"true\").option(\"pathGlobFilter\", \"*.jpg\").load(data_dir)`."
+    },
+    {
+      "id": "q_19",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 515,
+      "question": "To turn the batch `flower_photos` notebook into a real-time streaming pipeline, the static file reader can be replaced with a streaming source such as ____.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Kafka"
+      ],
+      "explanation": "At 08:35–08:44, the instructor notes that this batch example easily converts into a streaming example by streaming data through something like Kafka."
+    },
+    {
+      "id": "q_20",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 558,
+      "question": "How does `extract_label` obtain the ground-truth flower category (`daisy`, `dandelion`, `roses`, `sunflowers`) in the Colab notebook?",
+      "options": [
+        "Using Spark SQL's `regexp_extract` on the file's `path` column to capture the folder name under `flower_photos/`",
+        "Running OCR over pixel values inside every JPEG",
+        "Querying an external REST API for each filename",
+        "Manually typing each image's label into a Python dictionary"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Using Spark SQL's `regexp_extract` on the file's `path` column to capture the folder name under `flower_photos/`"
+      ],
+      "explanation": "Frame-015 shows `regexp_extract(path_col, \"flower_photos/([^/]+)\", 1)` extracting the parent folder name as the supervised label."
+    },
+    {
+      "id": "q_21",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 600,
+      "question": "Which statements accurately describe `extract_size_udf` in the Colab notebook (frame-015)?",
+      "options": [
+        "It is decorated with `@pandas_udf(\"width: int, height: int\")`",
+        "It opens raw image bytes using PIL `Image.open(io.BytesIO(content))`",
+        "It returns a `pd.DataFrame(list(sizes))` matching the struct schema",
+        "It uses Spark's `binaryFile` `path` string alone without reading `content`"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "It is decorated with `@pandas_udf(\"width: int, height: int\")`",
+        "It opens raw image bytes using PIL `Image.open(io.BytesIO(content))`",
+        "It returns a `pd.DataFrame(list(sizes))` matching the struct schema"
+      ],
+      "explanation": "Frame-015 shows `extract_size_udf` applying `extract_size` (which calls `Image.open(io.BytesIO(content))`) over `content_series` and returning a Pandas DataFrame with `width` and `height`."
+    },
+    {
+      "id": "q_22",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 648,
+      "question": "Which Apache project powers the `@pandas_udf` decorator behind the scenes in PySpark, and why is it installed in Colab?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Apache Arrow (`pyarrow`), which Spark uses behind the scenes to serialize and transfer columnar batches efficiently between JVM DataFrames and Python Pandas objects."
+      ],
+      "explanation": "At 10:48, the instructor highlights that `@pandas_udf` relies on Apache Arrow behind the scenes (installed via `!pip install pyarrow` in frame-008)."
+    },
+    {
+      "id": "q_23",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 543,
+      "question": "Match each column or option in the `images` / `df` Spark DataFrame with its source in `DL.ipynb`.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "`pathGlobFilter=\"*.jpg\"`",
+          "right": "Restricts Spark `binaryFile` ingestion to JPEG images"
+        },
+        {
+          "left": "`col(\"content\")`",
+          "right": "Raw binary JPEG bytes loaded by `binaryFile`"
+        },
+        {
+          "left": "`extract_label(col(\"path\"))`",
+          "right": "Folder-name class label extracted via `regexp_extract`"
+        },
+        {
+          "left": "`extract_size_udf(col(\"content\"))`",
+          "right": "Struct column `{width, height}` computed via Pandas UDF"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "All four match the exact ingestion and metadata extraction code shown in frame-009 and frame-015."
+    },
+    {
+      "id": "q_24",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "Colab Environment Setup & Loading Image Data into Spark",
+      "timestamp_seconds": 536,
+      "question": "Why does the `spark.read.format(\"binaryFile\")` call specify `.option(\"recursiveFileLookup\", \"true\")` when loading `flower_photos`?",
+      "options": [
+        "Because the JPEG files reside inside category subdirectories (`daisy/`, `dandelion/`, `roses/`, `sunflowers/`) rather than directly at the root of `data_dir`",
+        "Because `binaryFile` automatically converts JPEGs into Parquet unless recursion is enabled",
+        "Because Spark requires recursive lookup to download files from GCS",
+        "Because `recursiveFileLookup` trains MobileNetV2 across subdirectories"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Because the JPEG files reside inside category subdirectories (`daisy/`, `dandelion/`, `roses/`, `sunflowers/`) rather than directly at the root of `data_dir`"
+      ],
+      "explanation": "The `flower_photos` directory organizes images inside nested class folders, so `recursiveFileLookup=true` is needed to discover all `*.jpg` files across subfolders."
+    },
+    {
+      "id": "q_25",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 985,
+      "question": "Which pre-trained PyTorch vision model is used in the notebook to score the flower images?",
+      "options": [
+        "`mobilenet_v2` (`models.mobilenet_v2(pretrained=True)`)",
+        "`gpt3`",
+        "`vgg19_3d`",
+        "`kmeans_vision`"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "`mobilenet_v2` (`models.mobilenet_v2(pretrained=True)`)"
+      ],
+      "explanation": "At 16:25–16:50, the instructor shows passing `models.mobilenet_v2(pretrained=True)` into `imagenet_model_udf`."
+    },
+    {
+      "id": "q_26",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 1130,
+      "question": "To pass an iterator of Pandas Series into the scoring function so the model loads once before looping, the UDF uses the ____ Pandas UDF return type.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "SCALAR_ITER"
+      ],
+      "explanation": "At 18:50, the instructor points out the `SCALAR_ITER` (`PandasUDFType.SCALAR_ITER`) type, which feeds `predict` an iterator over Pandas Series."
+    },
+    {
+      "id": "q_27",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 790,
+      "question": "What preprocessing steps does `ImageNetDataset` perform on raw flower photos before feeding them to MobileNetV2?",
+      "options": [
+        "Resize images to 256 pixels",
+        "Center-crop images to a uniform size",
+        "Convert images to PyTorch tensors and normalize values",
+        "Convert JPEGs into SQL DDL schemas"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Resize images to 256 pixels",
+        "Center-crop images to a uniform size",
+        "Convert images to PyTorch tensors and normalize values"
+      ],
+      "explanation": "At 13:21–13:40, the instructor walks through the ImageNet transform pipeline: resize to 256 px, center crop, convert to tensor, and normalize so all images share a standard input shape."
+    },
+    {
+      "id": "q_28",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 975,
+      "question": "Why does `imagenet_model_udf` accept a `lambda: models.mobilenet_v2(pretrained=True)` factory argument instead of a pre-instantiated model object?",
+      "options": [
+        "Each Spark executor's Python worker can instantiate and load the model locally (`model = model_fn(); model.eval()`) rather than serializing huge model weights from the driver",
+        "PyTorch models cannot be evaluated unless wrapped in a Python lambda",
+        "`pretrained=True` triggers full retraining unless passed inside a lambda",
+        "Spark DataFrames only accept lambda functions as column values"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Each Spark executor's Python worker can instantiate and load the model locally (`model = model_fn(); model.eval()`) rather than serializing huge model weights from the driver"
+      ],
+      "explanation": "Passing a factory function lets `predict` load the model inside each worker process once via `model.eval()` without broadcasting/serializing giant weights inside a closure from the driver."
+    },
+    {
+      "id": "q_29",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 1218,
+      "question": "At the start of `predict`, calling `model.____()` loads and prepares the PyTorch model in evaluation mode once before iterating over `content_series_iter`.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "eval"
+      ],
+      "explanation": "At 20:15, the instructor highlights `model.eval()` at the top of `predict`, ensuring the model is loaded into memory once per Python process before scoring any batches."
+    },
+    {
+      "id": "q_30",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 770,
+      "question": "Does the flower-scoring notebook perform transfer learning or retraining on MobileNetV2?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "No. It uses the pre-trained MobileNetV2 model (`pretrained=True`) directly out of the box for inference without retraining."
+      ],
+      "explanation": "At 12:56–13:09 and 16:50, the instructor clarifies that transfer learning/retraining is not needed here; `pretrained=True` uses the existing ImageNet weights directly."
+    },
+    {
+      "id": "q_31",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 1058,
+      "question": "Match each Python/PyTorch symbol in the scoring pipeline with its exact responsibility.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "`imagenet_model_udf(model_fn)`",
+          "right": "Creator function that wraps a model factory into a `SCALAR_ITER` Pandas UDF"
+        },
+        {
+          "left": "`predict(content_series_iter)`",
+          "right": "Inner generator that loads the model once via `model.eval()` and yields predictions per batch"
+        },
+        {
+          "left": "`ImageNetDataset` & `DataLoader`",
+          "right": "Standardizes image tensors and batches them for PyTorch inference"
+        },
+        {
+          "left": "`df.withColumn(\"prediction\", mobilenet_v2_udf(col(\"content\")))`",
+          "right": "Applies the Pandas UDF over raw JPEG bytes and appends the decoded predictions column"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "These four elements form the complete factory-to-DataFrame scoring flow walked through from 15:01 to 22:14."
+    },
+    {
+      "id": "q_32",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs",
+      "timestamp_seconds": 1280,
+      "question": "What happens inside the `predict` generator as `content_series_iter` produces multiple incoming image series batches?",
+      "options": [
+        "`model.eval()` runs once before the loop, and each series in the iterator is wrapped in `ImageNetDataset` + `DataLoader`, scored by the warm model, decoded, and yielded as a Pandas DataFrame/Series",
+        "`model.eval()` runs inside the innermost loop for every single JPEG image",
+        "Each batch is written back to `flower_photos.tgz` on Google Cloud Storage before scoring",
+        "Only the first image of each batch is scored while the rest are dropped"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "`model.eval()` runs once before the loop, and each series in the iterator is wrapped in `ImageNetDataset` + `DataLoader`, scored by the warm model, decoded, and yielded as a Pandas DataFrame/Series"
+      ],
+      "explanation": "At 20:25–22:05, the instructor traces how `model.eval()` executes once, after which every incoming series in the iterator is batched through DataLoader, scored, decoded, and yielded."
+    },
+    {
+      "id": "q_33",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1345,
+      "question": "Which technology handles the automatic backend conversion between the Pandas DataFrames yielded by `predict` and Spark DataFrames?",
+      "options": [
+        "Apache Arrow",
+        "Apache Kafka",
+        "Open MPI",
+        "TensorBoard"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Apache Arrow"
+      ],
+      "explanation": "At 22:25, the instructor notes that Apache Arrow handles the backend data exchange converting the yielded Pandas DataFrames back into a Spark DataFrame column."
+    },
+    {
+      "id": "q_34",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1431,
+      "question": "Using ____ makes each streaming executor run fast because it is a highly compressed ImageNet model architecture.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "MobileNet"
+      ],
+      "explanation": "At 23:51, the instructor highlights that MobileNet is a highly compressed ImageNet algorithm, keeping per-executor streaming inference fast."
+    },
+    {
+      "id": "q_35",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1450,
+      "question": "Which two primary tools are summarized at the end of W10_L3 as enabling both deep learning training and streaming scoring natively within Spark?",
+      "options": [
+        "Horovod (for distributed deep learning training on Spark)",
+        "Pandas UDFs (for vectorized, load-once deep learning scoring on Spark)",
+        "Standalone CGI scripts per JPEG",
+        "Manual SVM feature engineering"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Horovod (for distributed deep learning training on Spark)",
+        "Pandas UDFs (for vectorized, load-once deep learning scoring on Spark)"
+      ],
+      "explanation": "At 24:19–24:56, the instructor concludes that Horovod enables distributed training in Spark while Pandas UDFs enable optimal batch and streaming scoring."
+    },
+    {
+      "id": "q_36",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1351,
+      "question": "Why does the developer only need to `yield` a Pandas DataFrame/Series from `predict` rather than manually writing JVM serialization code?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Because PySpark's Pandas UDF integration uses Apache Arrow and the declared return schema to automatically convert the yielded Pandas output back into a Spark DataFrame column."
+      ],
+      "explanation": "At 22:25–22:45 and 23:40, the instructor emphasizes that Spark + Apache Arrow handles the Pandas-to-Spark conversion automatically based on the UDF's return type."
+    },
+    {
+      "id": "q_37",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1455,
+      "question": "Match all four big-data deep learning challenges from Week 10 with the solution demonstrated across W10_L2 and W10_L3.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Distributed weight synchronization across GPUs",
+          "right": "Horovod `DistributedOptimizer` + MPI `Allreduce`/`Allgather`"
+        },
+        {
+          "left": "Batch Spark DataFrame <-> DL format conversion",
+          "right": "Horovod on Spark (`KerasEstimator` + Petastorm-style loader)"
+        },
+        {
+          "left": "Rigid MapReduce barriers under skew",
+          "right": "MPI point-to-point communication in Horovod"
+        },
+        {
+          "left": "Per-invocation model reload penalty on streaming data",
+          "right": "Arrow-backed `SCALAR_ITER` Pandas UDF loading model once per executor"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "This maps the complete four-challenge arc across W10_L1, W10_L2, and W10_L3."
+    },
+    {
+      "id": "q_38",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1431,
+      "question": "Why do MobileNetV2 and `SCALAR_ITER` Pandas UDFs complement each other so well in a Spark Streaming deployment?",
+      "options": [
+        "`SCALAR_ITER` eliminates per-record disk reloads by caching the model per executor, while MobileNetV2's compressed architecture minimizes RAM footprint and per-image inference latency",
+        "`SCALAR_ITER` compresses ResNet weights automatically into MobileNetV2 at runtime",
+        "MobileNetV2 disables Apache Arrow so Spark runs solely in Java",
+        "MobileNetV2 reloads itself every 10 records to clear the Python GIL"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "`SCALAR_ITER` eliminates per-record disk reloads by caching the model per executor, while MobileNetV2's compressed architecture minimizes RAM footprint and per-image inference latency"
+      ],
+      "explanation": "Combining executor-level weight persistence (`SCALAR_ITER` Pandas UDF) with a compressed model (MobileNetV2) optimizes both initialization overhead and steady-state scoring speed."
+    },
+    {
+      "id": "q_39",
+      "question_type": "fill_blank",
+      "difficulty": "advanced",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1337,
+      "question": "In the `predict` UDF, decoded image labels are yielded as a Pandas DataFrame/Series, and Spark uses ____ behind the scenes to reconstruct the distributed Spark DataFrame column.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Apache Arrow"
+      ],
+      "explanation": "Apache Arrow performs the high-speed columnar exchange between Python Pandas structures and Spark's JVM DataFrames."
+    },
+    {
+      "id": "q_40",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary",
+      "timestamp_seconds": 1463,
+      "question": "If you need to build an end-to-end big-data deep learning application inside Spark—from training on terabytes of historical data to real-time Kafka scoring—which two mechanisms from Week 10 would you combine?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Use Horovod on Spark (`KerasEstimator` or `horovod.spark.run`) for data-parallel distributed training, and use an Arrow-backed `SCALAR_ITER` Pandas UDF over a Spark Streaming (Kafka) DataFrame to load the trained model once per executor and score events continuously."
+      ],
+      "explanation": "This synthesizes the Week 10 architecture presented in the conclusion of W10_L3 (24:10–25:08)."
+    }
+  ]
+}

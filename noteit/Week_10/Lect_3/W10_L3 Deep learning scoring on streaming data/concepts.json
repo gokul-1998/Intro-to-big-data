@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "unit_id": "unit_02c7ac15",
+  "concepts": [
+    {
+      "name": "JVM-to-Python Language Boundary",
+      "definition": "The architectural split between Apache Spark's Java Virtual Machine (JVM) runtime and Python-based deep learning frameworks such as TensorFlow, PyTorch, and Keras.",
+      "timestamp_seconds": 90,
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge"
+    },
+    {
+      "name": "Batch RPC & Petastorm Data Exchange",
+      "definition": "Batch-mode mechanisms that transfer Spark DataFrames to Python DL formats (TFRecords or Parquet) via RPC and Horovod's scalable loader, unsuitable for element-by-element streaming.",
+      "timestamp_seconds": 107,
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge"
+    },
+    {
+      "name": "Model-Agnostic Reload Penalty",
+      "definition": "The prohibitive latency incurred when stateless streaming executors reload a large deep learning model afresh on every scoring invocation.",
+      "timestamp_seconds": 231,
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge"
+    },
+    {
+      "name": "Pandas UDF (Vectorized User Defined Function)",
+      "definition": "A PySpark user-defined function that operates on vectorized Pandas Series or DataFrames instead of row-by-row Python scalars.",
+      "timestamp_seconds": 177,
+      "topic": "The Streaming Deep Learning Scoring Problem & JVM–Python Bridge"
+    },
+    {
+      "name": "Two-Phase Scoring Decomposition",
+      "definition": "Splitting inference into a one-time Model Load (per Python worker process) and repeated Model Scoring (per incoming record or batch in memory).",
+      "timestamp_seconds": 284,
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors"
+    },
+    {
+      "name": "Long-Running Streaming Executors",
+      "definition": "Continuous executors in Spark Streaming or Dataflow whose Python worker processes stay alive across events, paying model-load overhead only once at startup.",
+      "timestamp_seconds": 315,
+      "topic": "Splitting Model Loading from Model Scoring on Long-Running Executors"
+    },
+    {
+      "name": "Google Colab PySpark Sandbox",
+      "definition": "A self-contained Jupyter environment (installing OpenJDK 8, Spark 3.1.1, findspark, pyarrow, and TensorFlow) used to run PySpark DL scoring locally without cloud cluster setup.",
+      "timestamp_seconds": 367,
+      "topic": "Colab Environment Setup & Loading Image Data into Spark"
+    },
+    {
+      "name": "Spark binaryFile Ingestion",
+      "definition": "Using `spark.read.format(\"binaryFile\")` with `recursiveFileLookup` and `pathGlobFilter` to load raw JPEG bytes, file paths, and modification timestamps into a Spark DataFrame.",
+      "timestamp_seconds": 543,
+      "topic": "Colab Environment Setup & Loading Image Data into Spark"
+    },
+    {
+      "name": "Folder-Based Label Extraction (regexp_extract)",
+      "definition": "Using Spark SQL's `regexp_extract` on the file path column to derive supervised class labels (`daisy`, `dandelion`, `roses`, `sunflowers`) from parent directory names.",
+      "timestamp_seconds": 558,
+      "topic": "Colab Environment Setup & Loading Image Data into Spark"
+    },
+    {
+      "name": "Vectorized Image Size Extraction (@pandas_udf)",
+      "definition": "Applying `@pandas_udf(\"width: int, height: int\")` with PIL (`Image.open(io.BytesIO(content))`) to extract image dimensions across Spark rows via Pandas.",
+      "timestamp_seconds": 600,
+      "topic": "Colab Environment Setup & Loading Image Data into Spark"
+    },
+    {
+      "name": "Kafka Batch-to-Streaming Conversion",
+      "definition": "Turning the batch image-scoring pipeline into real-time streaming scoring by replacing static file reads with a streaming source such as Apache Kafka.",
+      "timestamp_seconds": 515,
+      "topic": "Colab Environment Setup & Loading Image Data into Spark"
+    },
+    {
+      "name": "ImageNetDataset Preprocessing",
+      "definition": "A custom PyTorch Dataset wrapper that standardizes varying JPEG sizes by resizing to 256 px, center-cropping, converting to tensors, and normalizing values.",
+      "timestamp_seconds": 743,
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs"
+    },
+    {
+      "name": "PyTorch DataLoader",
+      "definition": "A PyTorch utility that groups preprocessed Dataset items into mini-batches for efficient inference inside the UDF.",
+      "timestamp_seconds": 1277,
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs"
+    },
+    {
+      "name": "Pre-trained MobileNetV2",
+      "definition": "A compact, pre-trained PyTorch vision model (`models.mobilenet_v2(pretrained=True)`) used directly for fast image classification without retraining.",
+      "timestamp_seconds": 985,
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs"
+    },
+    {
+      "name": "UDF Factory Function (imagenet_model_udf)",
+      "definition": "A higher-order creator function accepting a `model_fn` lambda so each executor instantiates the model locally rather than serializing weights from the driver.",
+      "timestamp_seconds": 965,
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs"
+    },
+    {
+      "name": "SCALAR_ITER Pandas UDF",
+      "definition": "A Pandas UDF mode (`PandasUDFType.SCALAR_ITER`) that passes an iterator of Pandas Series (`content_series_iter`), allowing one-time `model.eval()` setup before looping over batches.",
+      "timestamp_seconds": 1130,
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs"
+    },
+    {
+      "name": "model.eval() One-Time Initialization",
+      "definition": "Loading and switching the PyTorch model to inference mode at the top of `predict` so all subsequent batches in the iterator reuse the warm in-memory weights.",
+      "timestamp_seconds": 1218,
+      "topic": "Vectorized Scoring with PyTorch, MobileNetV2, and SCALAR_ITER Pandas UDFs"
+    },
+    {
+      "name": "Apache Arrow Serialization",
+      "definition": "The columnar in-memory data-exchange engine that transparently converts between JVM Spark DataFrames and Python Pandas Series/DataFrames in Pandas UDFs.",
+      "timestamp_seconds": 1345,
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary"
+    },
+    {
+      "name": "Unified Spark Deep Learning Stack",
+      "definition": "Combining Horovod on Spark (for distributed training) and Arrow-backed SCALAR_ITER Pandas UDFs (for streaming scoring) to solve all four big-data DL challenges.",
+      "timestamp_seconds": 1450,
+      "topic": "Apache Arrow Serialization & End-to-End Week 10 Summary"
+    }
+  ]
+}

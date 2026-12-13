@@ -1,0 +1,44 @@
+[
+  {
+    "filename": "frame-001.png",
+    "timestamp_seconds": 0,
+    "caption": "IIT Madras B.S. Degree Programme intro splash",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-002.png",
+    "timestamp_seconds": 5,
+    "caption": "Copyright and terms of use boilerplate",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-003.png",
+    "timestamp_seconds": 9,
+    "caption": "Course title card",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-004.png",
+    "timestamp_seconds": 13,
+    "caption": "Distributed Deep Learning: coding goal, parameter servers, and Horovod",
+    "concept": "Distributed Deep Learning & Parameter Servers",
+    "kept": true
+  },
+  {
+    "filename": "frame-005.png",
+    "timestamp_seconds": 264,
+    "caption": "Horovod - Introduction: supported frameworks, MPI, ranks, and collective operations",
+    "concept": "Horovod & MPI Foundations",
+    "kept": true
+  },
+  {
+    "filename": "frame-006.png",
+    "timestamp_seconds": 614,
+    "caption": "Horovod - Usage: GPU mapping, batch learning, DistributedOptimizer, checkpointing, and autotuning",
+    "concept": "Horovod Usage Best Practices",
+    "kept": true
+  }
+]

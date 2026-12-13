@@ -1,0 +1,212 @@
+[
+  {
+    "filename": "frame-001.png",
+    "timestamp_seconds": 0,
+    "caption": "IIT Madras B.S. Degree Programme intro splash",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-002.png",
+    "timestamp_seconds": 5,
+    "caption": "Copyright and terms of use boilerplate",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-003.png",
+    "timestamp_seconds": 13,
+    "caption": "DL Scoring on streaming data: JVM-Python exchange and Pandas UDF solution",
+    "concept": "Streaming DL Scoring with Pandas UDF",
+    "kept": true
+  },
+  {
+    "filename": "frame-004.png",
+    "timestamp_seconds": 35,
+    "caption": "Horovod - Usage recap slide: GPU mapping, batch learning, DistributedOptimizer, checkpointing, autotuning",
+    "concept": "Horovod Usage",
+    "kept": true
+  },
+  {
+    "filename": "frame-005.png",
+    "timestamp_seconds": 36,
+    "caption": "Distributed Deep Learning recap slide: single-GPU coding parity and Horovod vs. parameter servers",
+    "concept": "Distributed Deep Learning",
+    "kept": true
+  },
+  {
+    "filename": "frame-006.png",
+    "timestamp_seconds": 37,
+    "caption": "Challenges: DL on Big Data slide listing the four core challenges",
+    "concept": "Big Data DL Challenges",
+    "kept": true
+  },
+  {
+    "filename": "frame-007.png",
+    "timestamp_seconds": 79,
+    "caption": "Horovod - Introduction recap slide: supported frameworks, MPI, ranks, and collective operations",
+    "concept": "Horovod & MPI",
+    "kept": true
+  },
+  {
+    "filename": "frame-008.png",
+    "timestamp_seconds": 79,
+    "caption": "Data-parallel distributed DL slide: Horovod on Spark Estimator and Run APIs",
+    "concept": "Data-parallel Distributed DL",
+    "kept": true
+  },
+  {
+    "filename": "frame-009.png",
+    "timestamp_seconds": 370,
+    "caption": "DL Scoring on streaming data slide obstructed by app switcher",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-010.png",
+    "timestamp_seconds": 371,
+    "caption": "Mid-swipe desktop transition",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-011.png",
+    "timestamp_seconds": 379,
+    "caption": "Colab code: flower_photos download, binaryFile ingestion, extract_label, extract_size, @pandas_udf, and decode_predictions import",
+    "concept": "Pandas UDF Image Metadata Extraction",
+    "kept": true
+  },
+  {
+    "filename": "frame-012.png",
+    "timestamp_seconds": 391,
+    "caption": "Colab code: SparkSession setup, TensorFlow import, flower_photos.tgz download, and binaryFile ingestion",
+    "concept": "Spark binaryFile Ingestion",
+    "kept": true
+  },
+  {
+    "filename": "frame-013.png",
+    "timestamp_seconds": 391,
+    "caption": "Colab setup cell: OpenJDK 8, Spark 3.1.1, findspark, pyarrow, and tf-nightly",
+    "concept": "Colab PySpark Environment Setup",
+    "kept": true
+  },
+  {
+    "filename": "frame-014.png",
+    "timestamp_seconds": 413,
+    "caption": "Spark tarball extraction output (JAR files)",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-015.png",
+    "timestamp_seconds": 413,
+    "caption": "Duplicate Colab setup cell",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-016.png",
+    "timestamp_seconds": 415,
+    "caption": "Spark tarball extraction output (JAR files)",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-017.png",
+    "timestamp_seconds": 416,
+    "caption": "Spark tarball extraction output (JAR files)",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-018.png",
+    "timestamp_seconds": 420,
+    "caption": "Spark tarball extraction output (JAR files)",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-019.png",
+    "timestamp_seconds": 432,
+    "caption": "Colab notebook obstructed by app switcher",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-020.png",
+    "timestamp_seconds": 432,
+    "caption": "Finder view of flower_photos subdirectories (daisy, dandelion, roses, sunflowers) and JPEG file sizes",
+    "concept": "Flower Photos Dataset",
+    "kept": true
+  },
+  {
+    "filename": "frame-021.png",
+    "timestamp_seconds": 439,
+    "caption": "Duplicate Finder view of flower_photos",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-022.png",
+    "timestamp_seconds": 440,
+    "caption": "Mid-swipe desktop transition",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-023.png",
+    "timestamp_seconds": 440,
+    "caption": "Partial Preview window transition",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-024.png",
+    "timestamp_seconds": 440,
+    "caption": "Sample sunflower image from flower_photos/sunflowers",
+    "concept": "Sample Flower Image",
+    "kept": true
+  },
+  {
+    "filename": "frame-025.png",
+    "timestamp_seconds": 444,
+    "caption": "Desktop obstructed by app switcher",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-026.png",
+    "timestamp_seconds": 445,
+    "caption": "Duplicate Finder view of flower_photos",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-027.png",
+    "timestamp_seconds": 446,
+    "caption": "Duplicate Finder view of flower_photos",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-028.png",
+    "timestamp_seconds": 446,
+    "caption": "Partial desktop transition",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-029.png",
+    "timestamp_seconds": 449,
+    "caption": "Sunflower previews obstructed by app switcher",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-030.png",
+    "timestamp_seconds": 449,
+    "caption": "Partial desktop transition",
+    "concept": "",
+    "kept": false
+  }
+]

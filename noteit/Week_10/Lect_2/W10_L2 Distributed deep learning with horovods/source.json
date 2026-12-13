@@ -1,0 +1,15 @@
+{
+  "unit_id": "unit_05891ec2",
+  "source_type": "youtube",
+  "video_id": "zzkOcE0g29I",
+  "url": "https://www.youtube.com/watch?v=zzkOcE0g29I",
+  "title": "W10_L2: Distributed deep learning with horovods",
+  "channel": "IIT Madras - B.S. Degree Programme",
+  "duration_seconds": 1417,
+  "language": "en",
+  "generated_at": "2026-12-13T19:13:24.412652+00:00",
+  "generator_models": {
+    "agent": "antigravity_prompt"
+  },
+  "status": "pending_agent"
+}

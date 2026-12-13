@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "unit_id": "unit_05891ec2",
+  "concepts": [
+    {
+      "name": "Single-to-Cluster Coding Parity",
+      "definition": "The design goal that training code for a single GPU should require nearly the same coding effort as training across multiple GPUs on one machine or across a cluster.",
+      "timestamp_seconds": 52,
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations"
+    },
+    {
+      "name": "Parameter Server",
+      "definition": "A centralized server or server cluster used in early Distributed TensorFlow to store global model weights while training workers asynchronously push updates to it.",
+      "timestamp_seconds": 134,
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations"
+    },
+    {
+      "name": "Parameter Server Network Chatter",
+      "definition": "The scaling bottleneck caused when frequent weight updates between workers and parameter servers traverse slower network interfaces relative to GPU compute speed.",
+      "timestamp_seconds": 167,
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations"
+    },
+    {
+      "name": "Horovod",
+      "definition": "An open-source distributed deep learning framework originated by Uber that removes external parameter servers and works across major DL libraries.",
+      "timestamp_seconds": 205,
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations"
+    },
+    {
+      "name": "DL Framework Neutrality",
+      "definition": "Horovod's cross-compatibility layer supporting TensorFlow, Keras, PyTorch, and Apache MXNet with minimal code changes.",
+      "timestamp_seconds": 252,
+      "topic": "Horovod Architecture and MPI Foundations"
+    },
+    {
+      "name": "MPI (Message Passing Interface)",
+      "definition": "An open specification (implemented by libraries like Open MPI) for distributed-memory parallel computing supporting both collective reductions and point-to-point messaging.",
+      "timestamp_seconds": 309,
+      "topic": "Horovod Architecture and MPI Foundations"
+    },
+    {
+      "name": "MPI Rank",
+      "definition": "A globally unique identifier assigned to each parallel process across the entire cluster of machines.",
+      "timestamp_seconds": 465,
+      "topic": "Horovod Architecture and MPI Foundations"
+    },
+    {
+      "name": "MPI Local Rank",
+      "definition": "A process identifier scoped locally to a single worker machine, numbering the parallel processes running on that host.",
+      "timestamp_seconds": 528,
+      "topic": "Horovod Architecture and MPI Foundations"
+    },
+    {
+      "name": "MPI Collective Operations",
+      "definition": "Standard communication primitives—Allreduce, Allgather, Broadcast, Reducescatter, and Alltoall—used to aggregate or distribute tensors across ranks.",
+      "timestamp_seconds": 566,
+      "topic": "Horovod Architecture and MPI Foundations"
+    },
+    {
+      "name": "1:1 Process-to-GPU Mapping",
+      "definition": "Assigning one Horovod training process per GPU so total MPI size equals the number of cluster GPUs, while CPUs perform upstream ETL.",
+      "timestamp_seconds": 612,
+      "topic": "Horovod Best Practices and Usage Mechanics"
+    },
+    {
+      "name": "Batch Learning and Learning-Rate Scaling",
+      "definition": "Using mini-batch training instead of per-record online learning to curb network chatter, while scaling the learning rate up by the cluster worker count to compensate.",
+      "timestamp_seconds": 659,
+      "topic": "Horovod Best Practices and Usage Mechanics"
+    },
+    {
+      "name": "DistributedOptimizer",
+      "definition": "Horovod's optimizer wrapper that delegates local gradient calculation to the native DL optimizer and averages gradients across workers via Allreduce or Allgather.",
+      "timestamp_seconds": 791,
+      "topic": "Horovod Best Practices and Usage Mechanics"
+    },
+    {
+      "name": "Worker-0 Checkpointing",
+      "definition": "Persisting recovery checkpoints exclusively from worker node 0 (rank 0) because all workers hold synchronized weights after gradient averaging.",
+      "timestamp_seconds": 897,
+      "topic": "Horovod Best Practices and Usage Mechanics"
+    },
+    {
+      "name": "Horovod Autotuning",
+      "definition": "Built-in runtime automation in Horovod that selects optimal internal distribution and communication parameters for better performance.",
+      "timestamp_seconds": 908,
+      "topic": "Horovod Best Practices and Usage Mechanics"
+    },
+    {
+      "name": "Horovod on Spark",
+      "definition": "Native integration running Horovod inside an Apache Spark cluster to handle Spark DataFrame-to-DL data exchange, training, and evaluation without a separate cluster.",
+      "timestamp_seconds": 944,
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)"
+    },
+    {
+      "name": "KerasEstimator",
+      "definition": "Horovod's high-level Spark ML Estimator API (`horovod.spark.keras.KerasEstimator`) that trains a Keras model via `.fit()` and scores via `.transform()`.",
+      "timestamp_seconds": 1161,
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)"
+    },
+    {
+      "name": "horovod.spark.run",
+      "definition": "Horovod's lower-level Spark API for writing custom distributed training logic when the high-level Estimator API is insufficient.",
+      "timestamp_seconds": 1034,
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)"
+    },
+    {
+      "name": "Replicated-Model Data Parallelism",
+      "definition": "Horovod's strategy of placing a full model copy on every GPU rather than partitioning the neural network layers, synchronizing weights through gradient averaging.",
+      "timestamp_seconds": 1289,
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark"
+    },
+    {
+      "name": "MPI Point-to-Point Skew Mitigation",
+      "definition": "Relaxing strict MapReduce-style stage barriers via MPI point-to-point weight exchanges, reducing (though not completely removing) skew impact on GPU utilization.",
+      "timestamp_seconds": 1357,
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark"
+    },
+    {
+      "name": "Remaining TensorBoard and Streaming Gaps",
+      "definition": "Two challenges not solved by Horovod alone: idle worker GPUs during driver-side TensorBoard loops and low-latency streaming DL scoring.",
+      "timestamp_seconds": 1388,
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark"
+    }
+  ]
+}

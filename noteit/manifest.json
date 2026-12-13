@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "units": {
+    "noteit/Week_10/Lect_1/W10_L1 Introduction to deep learning on big data": {
+      "unit_id": "unit_54e0f724",
+      "title": "W10_L1: Introduction to deep learning on big data",
+      "source_type": "youtube",
+      "generated_at": "2026-12-13T19:01:10.764094+00:00"
+    },
+    "noteit/Week_10/Lect_2/W10_L2 Distributed deep learning with horovods": {
+      "unit_id": "unit_05891ec2",
+      "title": "W10_L2: Distributed deep learning with horovods",
+      "source_type": "youtube",
+      "generated_at": "2026-12-13T19:13:24.412652+00:00"
+    },
+    "noteit/Week_10/Lect_3/W10_L3 Deep learning scoring on streaming data": {
+      "unit_id": "unit_02c7ac15",
+      "title": "W10_L3: Deep learning scoring on streaming data",
+      "source_type": "youtube",
+      "generated_at": "2026-12-13T19:27:06.625319+00:00"
+    }
+  }
+}

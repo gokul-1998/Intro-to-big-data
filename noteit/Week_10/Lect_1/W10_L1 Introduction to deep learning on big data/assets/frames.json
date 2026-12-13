@@ -1,0 +1,44 @@
+[
+  {
+    "filename": "frame-001.png",
+    "timestamp_seconds": 0,
+    "caption": "IIT Madras B.S. Degree Programme intro splash",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-002.png",
+    "timestamp_seconds": 5,
+    "caption": "Copyright and terms of use boilerplate",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-003.png",
+    "timestamp_seconds": 9,
+    "caption": "Course title card",
+    "concept": "",
+    "kept": false
+  },
+  {
+    "filename": "frame-004.png",
+    "timestamp_seconds": 13,
+    "caption": "Week 10: Deep Learning with Big Data on Cloud title slide",
+    "concept": "Course Roadmap",
+    "kept": true
+  },
+  {
+    "filename": "frame-005.png",
+    "timestamp_seconds": 88,
+    "caption": "Deep Learning overview: pattern mining, data/GPU requirements, and task parallelism",
+    "concept": "Deep Learning",
+    "kept": true
+  },
+  {
+    "filename": "frame-006.png",
+    "timestamp_seconds": 738,
+    "caption": "Pre-trained models in DL frameworks, compression trade-offs, and vision architectures",
+    "concept": "Pre-trained Models",
+    "kept": true
+  }
+]

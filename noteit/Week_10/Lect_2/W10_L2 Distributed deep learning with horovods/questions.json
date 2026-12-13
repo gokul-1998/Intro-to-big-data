@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "unit_id": "unit_05891ec2",
+  "questions": [
+    {
+      "id": "q_01",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations",
+      "timestamp_seconds": 52,
+      "question": "What is the primary developer-productivity goal described at the start of the lecture for distributed deep learning?",
+      "options": [
+        "Training across multiple GPUs on one machine or a cluster should take nearly the same coding effort as a single GPU",
+        "Every neural network layer must be rewritten manually in C++ before running on a cluster",
+        "Single-GPU machines should never be used for prototyping deep learning models",
+        "Distributed training should avoid data parallelism altogether"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Training across multiple GPUs on one machine or a cluster should take nearly the same coding effort as a single GPU"
+      ],
+      "explanation": "The lecture states that when coding effort on 1 GPU matches multi-GPU single-node and cluster training, the incremental coding cost of scaling from small data to big data becomes negligible."
+    },
+    {
+      "id": "q_02",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations",
+      "timestamp_seconds": 134,
+      "question": "Early Distributed TensorFlow introduced dedicated ____ servers to hold shared weights and receive asynchronous updates from worker machines.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "parameter"
+      ],
+      "explanation": "Google's Distributed TensorFlow used parameter servers (one server or a cluster) to host model weights while training workers posted updates back asynchronously."
+    },
+    {
+      "id": "q_03",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations",
+      "timestamp_seconds": 167,
+      "question": "Why did the parameter-server architecture in early Distributed TensorFlow hit scaling limits?",
+      "options": [
+        "Heavy network chatter between workers and parameter servers ran over slower network interfaces than GPU compute speeds",
+        "Parameter servers could not store floating-point weights in RAM",
+        "TensorFlow did not support multi-layer neural networks on Linux",
+        "Workers refused to run unless all GPUs were unplugged"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Heavy network chatter between workers and parameter servers ran over slower network interfaces than GPU compute speeds"
+      ],
+      "explanation": "Sending massive amounts of weight updates across network interfaces created high latency and chatter relative to fast GPU execution."
+    },
+    {
+      "id": "q_04",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations",
+      "timestamp_seconds": 205,
+      "question": "Who originally designed Horovod, and what architectural component from Distributed TensorFlow did it eliminate?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Horovod was originally designed by Uber (and later open-sourced) and eliminated external parameter servers, removing the centralized network-chatter bottleneck."
+      ],
+      "explanation": "At 03:25, the instructor explains that Uber built Horovod as a generalizable distributed DL framework that operates without extra parameter servers."
+    },
+    {
+      "id": "q_05",
+      "question_type": "msq",
+      "difficulty": "advanced",
+      "topic": "Distributed Deep Learning Goal and Parameter Server Limitations",
+      "timestamp_seconds": 221,
+      "question": "Which properties describe Horovod's high-level design compared to earlier parameter-server approaches?",
+      "options": [
+        "Eliminates extra external servers such as parameter servers",
+        "Generalizes across multiple underlying deep learning frameworks",
+        "Significantly reduces network chatter compared to parameter-server designs",
+        "Forces all model weights to stay on a single central CPU node during every matrix multiply"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Eliminates extra external servers such as parameter servers",
+        "Generalizes across multiple underlying deep learning frameworks",
+        "Significantly reduces network chatter compared to parameter-server designs"
+      ],
+      "explanation": "Horovod removes external parameter servers, supports multiple DL libraries, and cuts network chatter relative to parameter-server architectures."
+    },
+    {
+      "id": "q_06",
+      "question_type": "msq",
+      "difficulty": "beginner",
+      "topic": "Horovod Architecture and MPI Foundations",
+      "timestamp_seconds": 252,
+      "question": "Which deep learning libraries are supported by Horovod as shown on the Horovod - Introduction slide?",
+      "options": [
+        "TensorFlow",
+        "Keras",
+        "PyTorch",
+        "Apache MXNet"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "TensorFlow",
+        "Keras",
+        "PyTorch"
+      ],
+      "explanation": "All four—TensorFlow, Keras, PyTorch, and Apache MXNet—are supported by Horovod (the MSQ rule allows 2–3 selections; TensorFlow, Keras, and PyTorch are three of the four listed)."
+    },
+    {
+      "id": "q_07",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Horovod Architecture and MPI Foundations",
+      "timestamp_seconds": 309,
+      "question": "Horovod coordinates distributed-memory parallel processes using ____ (implemented by Open MPI), an open message-passing specification.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "MPI"
+      ],
+      "explanation": "Horovod leverages MPI (Message Passing Interface), specifically implementations such as Open MPI, for distributed-memory communication."
+    },
+    {
+      "id": "q_08",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Horovod Architecture and MPI Foundations",
+      "timestamp_seconds": 465,
+      "question": "In a Spark cluster of 3 worker nodes with 5 GPU executors per node (15 processes total), what are `rank` and `local_rank` on the second worker node?",
+      "options": [
+        "Global ranks 6–10 and local ranks 1–5 (or 0-indexed equivalents)",
+        "Global ranks 1–5 and local ranks 6–10",
+        "Both global rank and local rank are fixed to 2 on every process",
+        "Global rank is 15 on all processes and local rank is undefined"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Global ranks 6–10 and local ranks 1–5 (or 0-indexed equivalents)"
+      ],
+      "explanation": "Global rank is a unique counter across the entire cluster (1–5 on node 1, 6–10 on node 2, 11–15 on node 3), whereas local_rank restarts per machine (1–5 on each node)."
+    },
+    {
+      "id": "q_09",
+      "question_type": "matching",
+      "difficulty": "intermediate",
+      "topic": "Horovod Architecture and MPI Foundations",
+      "timestamp_seconds": 566,
+      "question": "Match each MPI term or collective operation with its meaning in the lecture.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Allreduce",
+          "right": "Aggregates values across all parallel ranks"
+        },
+        {
+          "left": "Allgather",
+          "right": "Collects and brings distributed data back together across ranks"
+        },
+        {
+          "left": "Broadcast",
+          "right": "Sends data from one machine out to the entire cluster"
+        },
+        {
+          "left": "local_rank",
+          "right": "Process index scoped within a single physical machine"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "The Horovod - Introduction slide and narration define rank/local_rank and standard MPI operations including Allreduce, Allgather, and Broadcast."
+    },
+    {
+      "id": "q_10",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Horovod Architecture and MPI Foundations",
+      "timestamp_seconds": 377,
+      "question": "How does MPI differ from traditional MapReduce / Massively Parallel Processing (MPP) in how cluster machines communicate?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Unlike MapReduce/MPP—which treats all machines identically behind strict stage synchronization barriers—MPI also allows point-to-point communication and designating specific machines for extra coordination work."
+      ],
+      "explanation": "At 06:17–07:22, the instructor contrasts MapReduce's uniform all-node barriers with MPI's ability to perform point-to-point communication and assign special roles."
+    },
+    {
+      "id": "q_11",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Horovod Best Practices and Usage Mechanics",
+      "timestamp_seconds": 612,
+      "question": "What is the recommended mapping between Horovod training processes and GPUs in a cluster?",
+      "options": [
+        "1:1 mapping (one Horovod process per GPU), so MPI size equals the number of GPUs",
+        "One shared Horovod process controlling every GPU across all nodes simultaneously",
+        "Ten Horovod training processes competing for each single GPU",
+        "Assigning Horovod processes only to CPUs and leaving GPUs idle"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "1:1 mapping (one Horovod process per GPU), so MPI size equals the number of GPUs"
+      ],
+      "explanation": "The Horovod - Usage slide recommends a 1:1 Process <-> GPU mapping so Size equals the number of GPUs available, while CPUs handle ETL."
+    },
+    {
+      "id": "q_12",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Horovod Best Practices and Usage Mechanics",
+      "timestamp_seconds": 897,
+      "question": "To avoid saving redundant model versions across every GPU worker, Horovod best practices recommend checkpointing only on worker node ____.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "0"
+      ],
+      "explanation": "Because all workers maintain synchronized model weights via gradient averaging, checkpointing solely on worker node 0 suffices for fault recovery."
+    },
+    {
+      "id": "q_13",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Horovod Best Practices and Usage Mechanics",
+      "timestamp_seconds": 760,
+      "question": "Why does Horovod require batch learning rather than online learning, and how should the learning rate be adjusted?",
+      "options": [
+        "Online learning causes excessive network chatter per sample; use batch learning and increase the learning rate (typically scaled by the number of workers)",
+        "Batch learning disables gradient descent; set the learning rate to zero across all workers",
+        "Online learning cannot run on GPUs; divide the learning rate by 1,000 for each worker",
+        "Batch learning prevents workers from sharing weights; keep a separate random learning rate per GPU"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Online learning causes excessive network chatter per sample; use batch learning and increase the learning rate (typically scaled by the number of workers)"
+      ],
+      "explanation": "Syncing weights after every single record (online learning) floods the network; batch learning reduces chatter, and scaling the learning rate by cluster size compensates for batched steps."
+    },
+    {
+      "id": "q_14",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Horovod Best Practices and Usage Mechanics",
+      "timestamp_seconds": 791,
+      "question": "Which statements accurately describe how Horovod's `DistributedOptimizer` works?",
+      "options": [
+        "It delegates gradient computation to the underlying DL framework's optimizer",
+        "It uses Allreduce or Allgather to average gradients across workers",
+        "It ensures all worker model copies share identical weights after each synchronization step",
+        "It replaces all neural network layers with Spark SQL joins"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "It delegates gradient computation to the underlying DL framework's optimizer",
+        "It uses Allreduce or Allgather to average gradients across workers",
+        "It ensures all worker model copies share identical weights after each synchronization step"
+      ],
+      "explanation": "DistributedOptimizer avoids reinventing gradient descent algorithms, delegating local computation to the native optimizer and averaging gradients across ranks via Allreduce/Allgather."
+    },
+    {
+      "id": "q_15",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Horovod Best Practices and Usage Mechanics",
+      "timestamp_seconds": 908,
+      "question": "What is the purpose of Horovod autotuning, and what happens if you do not use it?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Autotuning leverages internal runtime automation to determine optimal Horovod communication/distribution parameters (such as when and how much to distribute), improving performance; without it, you must tune or run with manual parameters."
+      ],
+      "explanation": "Rule 5 on the Horovod - Usage slide recommends enabling autotuning to improve runtime performance automatically instead of manual parameter tuning."
+    },
+    {
+      "id": "q_16",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)",
+      "timestamp_seconds": 1161,
+      "question": "In the lecture's Horovod-on-Spark code walkthrough, which high-level Spark ML–style API wraps the Keras model, optimizer, loss, and store?",
+      "options": [
+        "KerasEstimator",
+        "ParameterServerManager",
+        "SparkSQLDataLoader",
+        "TensorBoardExecutor"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "KerasEstimator"
+      ],
+      "explanation": "The lecture demonstrates importing `horovod.spark.keras as hvd` and configuring `KerasEstimator` with `num_proc`, `store`, `optimizer`, `loss`, `feature_cols`, `label_cols`, and `batch_size`."
+    },
+    {
+      "id": "q_17",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)",
+      "timestamp_seconds": 1205,
+      "question": "Once `KerasEstimator` is configured on Spark, calling `.fit(train_df)` trains the model and returns a transformer whose `.____(test_df)` method generates predictions.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "transform"
+      ],
+      "explanation": "Horovod's Spark Estimator follows Spark ML's fit/transform pattern: `.fit()` trains on the training DataFrame and `.transform()` scores the test DataFrame."
+    },
+    {
+      "id": "q_18",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)",
+      "timestamp_seconds": 1034,
+      "question": "When should a developer use `horovod.spark.run` instead of Horovod's Estimator API on Spark?",
+      "options": [
+        "When custom distributed training logic or extensions are needed that the high-level Estimator API does not support",
+        "Whenever training uses Keras with binary cross-entropy loss",
+        "Only when running on a single-core laptop without Spark",
+        "To disable MPI communication across Spark executors"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "When custom distributed training logic or extensions are needed that the high-level Estimator API does not support"
+      ],
+      "explanation": "At 17:14, the instructor explains that `horovod.spark.run` is the lower-level API allowing developers to override the standard details handled automatically by the Estimator API."
+    },
+    {
+      "id": "q_19",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)",
+      "timestamp_seconds": 1149,
+      "question": "Which configuration items are explicitly passed into `KerasEstimator` in the lecture's Horovod-on-Spark walkthrough?",
+      "options": [
+        "Number of processes (`num_proc`, e.g., 4) and distributed log/experiment store (HDFS or GCS)",
+        "Optimizer (SGD) and loss function (binary cross-entropy)",
+        "Feature column(s), label column (`y`), and batch size",
+        "A manual list of TCP firewall ports for every external parameter server"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Number of processes (`num_proc`, e.g., 4) and distributed log/experiment store (HDFS or GCS)",
+        "Optimizer (SGD) and loss function (binary cross-entropy)",
+        "Feature column(s), label column (`y`), and batch size"
+      ],
+      "explanation": "The walkthrough configures `num_proc`, HDFS/GCS `store`, SGD optimizer, binary cross-entropy loss, `features` and `y` columns, and `batch_size`—with no parameter servers."
+    },
+    {
+      "id": "q_20",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Integrating Horovod with Apache Spark (horovod.spark)",
+      "timestamp_seconds": 1128,
+      "question": "In the lecture's Horovod + Keras on Spark example, what caveat does the instructor point out about `learning_rate=0.1` in SGD?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "The learning rate of 0.1 shown in the example is unscaled; in practice, it should be multiplied by the cluster size (number of workers/processes) to compensate for distributed batch learning."
+      ],
+      "explanation": "At 18:48, the instructor explicitly notes that the SGD learning rate shown is unscaled and reminds learners to multiply it by the cluster size."
+    },
+    {
+      "id": "q_21",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark",
+      "timestamp_seconds": 1289,
+      "question": "How does Horovod on Spark handle the challenge of partitioning a deep neural network across workers?",
+      "options": [
+        "It does not partition the neural network; it copies the full model to each GPU and uses DistributedOptimizer to sync weight updates",
+        "It puts one layer on HDFS and runs the remaining layers inside the Spark driver",
+        "It converts the neural network into a single linear regression equation",
+        "It drops hidden layers until only one node remains per worker"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "It does not partition the neural network; it copies the full model to each GPU and uses DistributedOptimizer to sync weight updates"
+      ],
+      "explanation": "At 21:29, the instructor summarizes that the DL architecture is not partitioned—instead, each GPU gets a copy and DistributedOptimizer inside KerasEstimator handles weight updates."
+    },
+    {
+      "id": "q_22",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark",
+      "timestamp_seconds": 1388,
+      "question": "While Horovod on Spark automates data exchange and distributed weight updates, it cannot solve GPU underutilization caused by front-end ____ visualization loops on the driver.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "TensorBoard"
+      ],
+      "explanation": "At 23:08, the instructor notes that TensorBoard-related front-end visualization pauses cannot be solved by Horovod alone and require other patterns."
+    },
+    {
+      "id": "q_23",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark",
+      "timestamp_seconds": 1314,
+      "question": "Which W10_L1 challenges are directly solved or mitigated by Horovod on Spark?",
+      "options": [
+        "Distributed weight synchronization across data-parallel GPU copies (solved via DistributedOptimizer)",
+        "Data exchange between Spark DataFrames and Python deep learning libraries (solved via Horovod's Spark loader)",
+        "Strict MapReduce stage-barrier rigidity under skew (softened via MPI point-to-point exchanges)",
+        "Streaming deep learning scoring without model reload overhead (solved automatically by KerasEstimator)"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Distributed weight synchronization across data-parallel GPU copies (solved via DistributedOptimizer)",
+        "Data exchange between Spark DataFrames and Python deep learning libraries (solved via Horovod's Spark loader)",
+        "Strict MapReduce stage-barrier rigidity under skew (softened via MPI point-to-point exchanges)"
+      ],
+      "explanation": "Horovod solves weight updates and Spark DataFrame exchange and softens stage-barrier skew via MPI, whereas TensorBoard loops and streaming scoring remain for other solutions/the next video."
+    },
+    {
+      "id": "q_24",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark",
+      "timestamp_seconds": 1271,
+      "question": "Match each W10_L1 big-data DL challenge with its status under Horovod on Spark.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Distributed weight updates across cluster GPUs",
+          "right": "Solved via replicated models + DistributedOptimizer"
+        },
+        {
+          "left": "Spark DataFrame to DL library format conversion",
+          "right": "Solved via Horovod's built-in Spark data-exchange loader"
+        },
+        {
+          "left": "Spark stage skew and strict MapReduce barriers",
+          "right": "Partially mitigated via MPI point-to-point communication"
+        },
+        {
+          "left": "Driver TensorBoard loops & streaming DL scoring",
+          "right": "Not solved by Horovod; requires separate approaches"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "This summarizes the full reconciliation at the end of W10_L2 (21:11–23:37)."
+    },
+    {
+      "id": "q_25",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "Reconciling W10_L1 Big Data Challenges with Horovod on Spark",
+      "timestamp_seconds": 1357,
+      "question": "Why does MPI reduce the impact of data skew during Horovod training compared to classic MapReduce, even though skew still has some effect?",
+      "options": [
+        "MPI allows point-to-point weight exchanges and differentiated machine roles rather than enforcing MapReduce's strict all-or-nothing stage barriers",
+        "MPI deletes skewed partitions from HDFS automatically before epoch 1",
+        "MPI runs only on the Spark driver node and ignores all worker executors",
+        "MPI turns distributed batch learning into single-record online learning"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "MPI allows point-to-point weight exchanges and differentiated machine roles rather than enforcing MapReduce's strict all-or-nothing stage barriers"
+      ],
+      "explanation": "At 22:37–23:06, the instructor explains that MPI avoids MapReduce's strict barrier synchronization by enabling point-to-point exchanges and specialized machine roles, reducing skew's penalty."
+    }
+  ]
+}

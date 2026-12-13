@@ -1,0 +1,470 @@
+{
+  "version": 1,
+  "unit_id": "unit_54e0f724",
+  "questions": [
+    {
+      "id": "q_01",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Course Roadmap and What Is Deep Learning?",
+      "timestamp_seconds": 113,
+      "question": "How does the lecture characterize deep learning in relation to machine learning?",
+      "options": [
+        "A technique within machine learning that layers many neural network nodes for pattern mining",
+        "A completely separate field unrelated to machine learning algorithms",
+        "A deterministic rule engine that avoids statistical weights",
+        "A SQL query optimizer designed specifically for Spark DataFrames"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "A technique within machine learning that layers many neural network nodes for pattern mining"
+      ],
+      "explanation": "The instructor emphasizes that deep learning is not a separate type of algorithm outside ML; it is a specific technique within machine learning using neural networks with vast numbers of nodes and layers for pattern-mining problems."
+    },
+    {
+      "id": "q_02",
+      "question_type": "msq",
+      "difficulty": "beginner",
+      "topic": "Course Roadmap and What Is Deep Learning?",
+      "timestamp_seconds": 218,
+      "question": "Which real-world capabilities does the lecture cite as examples of deep learning's pattern recognition and playback?",
+      "options": [
+        "Identifying what is depicted in an image",
+        "Reproducing visual designs by generalizing from image collections",
+        "Summarizing vast bodies of text into succinct summaries",
+        "Replacing database ACID transactions with neural weights"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Identifying what is depicted in an image",
+        "Reproducing visual designs by generalizing from image collections",
+        "Summarizing vast bodies of text into succinct summaries"
+      ],
+      "explanation": "The lecture cites image recognition, design reproduction from image collections (such as DALL-E and Midjourney), and reading/summarizing large text bodies (such as ChatGPT)."
+    },
+    {
+      "id": "q_03",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Course Roadmap and What Is Deep Learning?",
+      "timestamp_seconds": 50,
+      "question": "Week 10 culminates in taking a deep learning model and applying it on ____ data, mirroring the final programming test.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "streaming"
+      ],
+      "explanation": "At the start of the lecture, the instructor notes that Week 10 has no separate weekly assignment and culminates in applying a deep learning model to streaming data, similar to the final programming test."
+    },
+    {
+      "id": "q_04",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Course Roadmap and What Is Deep Learning?",
+      "timestamp_seconds": 481,
+      "question": "Does a formal academic proof explain why deep learning outperforms classical ML on computer vision and pattern recognition?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "No. The lecture notes there is still no formal academic proof explaining why deep learning networks perform so well empirically on computer vision and pattern recognition compared to earlier ML approaches."
+      ],
+      "explanation": "At 08:01, the instructor highlights that despite deep learning's dramatic empirical success, no formal academic proof fully explains why these layered networks perform so well."
+    },
+    {
+      "id": "q_05",
+      "question_type": "matching",
+      "difficulty": "intermediate",
+      "topic": "Course Roadmap and What Is Deep Learning?",
+      "timestamp_seconds": 461,
+      "question": "Match each deep learning capability or system mentioned in the lecture with its primary domain.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "ChatGPT",
+          "right": "Large-scale text understanding and summarization"
+        },
+        {
+          "left": "DALL-E / Midjourney",
+          "right": "Generative image and design reproduction"
+        },
+        {
+          "left": "Week 10 Capstone Focus",
+          "right": "Deep learning scoring on streaming big data in the cloud"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "The lecture introduces ChatGPT for text/LLM tasks, DALL-E and Midjourney for visual generation, and streaming deep learning inference as the Week 10 capstone focus."
+    },
+    {
+      "id": "q_06",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Data, Compute, and Hardware Foundations",
+      "timestamp_seconds": 390,
+      "question": "What mathematical operation forms the fundamental unit of computation during deep learning error propagation?",
+      "options": [
+        "Matrix multiplication",
+        "Hash table joins",
+        "Depth-first tree traversal",
+        "String regex matching"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Matrix multiplication"
+      ],
+      "explanation": "Error propagation adjusts weights interconnecting neural network nodes, which fundamentally executes as large-scale matrix math (matrix multiplication)—the exact workload GPUs accelerate."
+    },
+    {
+      "id": "q_07",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Data, Compute, and Hardware Foundations",
+      "timestamp_seconds": 721,
+      "question": "In deep learning training, each full iteration of weight updates across the network is called an ____.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "epoch"
+      ],
+      "explanation": "The instructor defines each iteration of deep learning weight training as an epoch, which completes much faster when executed across GPUs."
+    },
+    {
+      "id": "q_08",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Data, Compute, and Hardware Foundations",
+      "timestamp_seconds": 304,
+      "question": "How does transfer learning avoid needing millions of labeled examples for a new, related task?",
+      "options": [
+        "It keeps the pre-trained inner layers and weights and retrains only the outer/final layer connections",
+        "It replaces the neural network with a decision tree after the first epoch",
+        "It deletes all intermediate layers so only the input layer remains",
+        "It converts labeled images into unlabeled audio streams"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "It keeps the pre-trained inner layers and weights and retrains only the outer/final layer connections"
+      ],
+      "explanation": "Transfer learning takes an existing deep network, removes the outer layer(s), keeps the earlier weights applicable to similar patterns, and retrains only the final layer connections for the new objective."
+    },
+    {
+      "id": "q_09",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Data, Compute, and Hardware Foundations",
+      "timestamp_seconds": 504,
+      "question": "According to the professor's facial-recognition example, why do classical ML models (like SVMs or Decision Trees) struggle compared to deep learning?",
+      "options": [
+        "They require extensive domain expertise and manual feature engineering (glasses, hair, attire, asymmetry)",
+        "Adding edge-case features becomes tedious trial-and-error",
+        "Accuracy improvements plateau after just a couple of iterations",
+        "Classical ML algorithms cannot run on laptop CPUs at all"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "They require extensive domain expertise and manual feature engineering (glasses, hair, attire, asymmetry)",
+        "Adding edge-case features becomes tedious trial-and-error",
+        "Accuracy improvements plateau after just a couple of iterations"
+      ],
+      "explanation": "Classical ML requires hand-crafting attributes and repeatedly re-scoring edge cases (such as informal clothing), hitting diminishing accuracy gains within 2–3 iterations."
+    },
+    {
+      "id": "q_10",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Data, Compute, and Hardware Foundations",
+      "timestamp_seconds": 701,
+      "question": "What type of parallelism does a single-machine multi-GPU deep learning setup use, and how does it work?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Task parallelism: specific aspects of neural network weight updates are dedicated across multiple cores/GPUs on a single machine so each training epoch executes rapidly."
+      ],
+      "explanation": "Both the lecture slide and narration contrast single-machine multi-core GPU execution (task parallelism) with cluster-scale divide-and-conquer processing (data parallelism)."
+    },
+    {
+      "id": "q_11",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility",
+      "timestamp_seconds": 997,
+      "question": "Which vision model is presented in the lecture as a mobile-friendly, compressed alternative to ResNet?",
+      "options": [
+        "MobileNet",
+        "GPT-3",
+        "TensorBoard",
+        "TFRecord"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "MobileNet"
+      ],
+      "explanation": "ResNet is large relative to mobile hardware, so MobileNet offers a significantly compressed, faster variant that uses less memory at the cost of some accuracy."
+    },
+    {
+      "id": "q_12",
+      "question_type": "msq",
+      "difficulty": "beginner",
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility",
+      "timestamp_seconds": 1026,
+      "question": "Which pre-trained computer vision architectures or frameworks are explicitly named in the lecture or its slide?",
+      "options": [
+        "AlexNet",
+        "VGG13",
+        "ResNet",
+        "XGBoost-CNN"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "AlexNet",
+        "VGG13",
+        "ResNet"
+      ],
+      "explanation": "The slide on pre-trained models lists Alexnet, Vgg13, and Resnet alongside the PyTorch Vision models URL, and the narration also mentions MobileNet, TensorFlow, and MXNet."
+    },
+    {
+      "id": "q_13",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility",
+      "timestamp_seconds": 948,
+      "question": "Eliminating selected weights or layers shrinks a model's memory footprint and speeds up inference, creating a size-versus-____ trade-off.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "accuracy"
+      ],
+      "explanation": "Model compression reduces size and memory consumption by pruning weights or layers, while accepting a reduction in model accuracy."
+    },
+    {
+      "id": "q_14",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility",
+      "timestamp_seconds": 853,
+      "question": "Why can users interact with GPT-3 via ChatGPT in seconds even though running GPT-3 locally is impractical for most devices?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "GPT-3 has billions of pre-trained parameters requiring gigabytes of memory to load and score locally, so providers host the pre-trained model centrally and expose it through a fast API."
+      ],
+      "explanation": "Because billion-parameter models need gigabytes of RAM (far beyond a mobile phone or typical local setup), organizations expose pre-trained models via APIs or offer compressed versions."
+    },
+    {
+      "id": "q_15",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility",
+      "timestamp_seconds": 905,
+      "question": "Match each model or concept with its role in deploying pre-trained deep learning.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Pre-trained model package",
+          "right": "Single packaged file containing ready-to-score weights trained on massive data"
+        },
+        {
+          "left": "GPT-3",
+          "right": "Billion-parameter Large Language Model trained on web-scale text"
+        },
+        {
+          "left": "MobileNet",
+          "right": "Compressed computer vision model trading accuracy for mobile RAM and speed"
+        },
+        {
+          "left": "PyTorch / TensorFlow / MXNet",
+          "right": "Deep learning frameworks offering standardized pre-trained model variants"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "Each item corresponds directly to how pre-trained models are packaged, scaled for LLMs, compressed for edge devices, and distributed across DL frameworks."
+    },
+    {
+      "id": "q_16",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Challenges of Training Deep Learning Models on Big Data",
+      "timestamp_seconds": 1108,
+      "question": "When a dataset is too large to fit on a single machine, which distributed execution paradigm must replace single-machine task parallelism?",
+      "options": [
+        "Data parallelism (divide and conquer across clusters)",
+        "Single-threaded CPU polling",
+        "Manual feature deletion",
+        "Browser-side JavaScript rendering"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Data parallelism (divide and conquer across clusters)"
+      ],
+      "explanation": "When data exceeds a single machine's capacity and users rely on GPU or Spark clusters, they must shift from task parallelism to data parallelism (divide and conquer)."
+    },
+    {
+      "id": "q_17",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Challenges of Training Deep Learning Models on Big Data",
+      "timestamp_seconds": 1158,
+      "question": "Which factors cause GPU underutilization when naively running deep learning training on Apache Spark?",
+      "options": [
+        "Data skew within a Spark stage leaves faster executors' GPUs idle waiting for a straggler",
+        "Iterative visualization loops (such as Keras with TensorBoard) keep the driver busy while worker GPUs sit idle",
+        "Spark automatically disables all matrix multiplication in Python",
+        "GPUs cannot process floating-point numbers on Linux clusters"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Data skew within a Spark stage leaves faster executors' GPUs idle waiting for a straggler",
+        "Iterative visualization loops (such as Keras with TensorBoard) keep the driver busy while worker GPUs sit idle"
+      ],
+      "explanation": "The lecture identifies two specific causes of GPU underutilization in naive Spark: stage barriers with skewed stragglers, and driver-bound TensorBoard visualization/tuning cycles."
+    },
+    {
+      "id": "q_18",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Challenges of Training Deep Learning Models on Big Data",
+      "timestamp_seconds": 1362,
+      "question": "Converting large JVM-backed Spark DataFrames into Python deep learning formats in memory hits Python's ____ (Global Interpreter Lock), creating a major serialization bottleneck.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "GIL"
+      ],
+      "explanation": "Moving data from Spark's JVM DataFrame into Python processes (for formats like TFRecords or Parquet) runs into Python's Global Interpreter Lock (GIL), which restricts multi-threaded execution."
+    },
+    {
+      "id": "q_19",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "Challenges of Training Deep Learning Models on Big Data",
+      "timestamp_seconds": 1113,
+      "question": "Why is naive data parallelism difficult when training a deep neural network across a cluster?",
+      "options": [
+        "Deep learning continuously adjusts shared weights using prediction errors, making network partitioning and weight-update synchronization complex",
+        "Neural networks never update their weights after the first record is processed",
+        "Spark DataFrames cannot store numeric arrays on disk",
+        "Data parallelism prohibits using more than one layer in a network"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Deep learning continuously adjusts shared weights using prediction errors, making network partitioning and weight-update synchronization complex"
+      ],
+      "explanation": "Unlike embarrassingly parallel map tasks, DL training constantly modifies network weights based on error; coordinating whether the architecture is partitioned and how weight updates synchronize across workers is a core challenge."
+    },
+    {
+      "id": "q_20",
+      "question_type": "matching",
+      "difficulty": "advanced",
+      "topic": "Challenges of Training Deep Learning Models on Big Data",
+      "timestamp_seconds": 1289,
+      "question": "Match each big-data deep learning training bottleneck with its root cause.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Idle GPUs during Spark stage execution",
+          "right": "Data skew creating straggler executors before stage barriers"
+        },
+        {
+          "left": "Idle worker GPUs between training runs",
+          "right": "Driver-side TensorBoard visualization and inspection cycles"
+        },
+        {
+          "left": "Slow JVM-to-Python DataFrame conversion",
+          "right": "Format mismatch (Spark DataFrame vs. TFRecords/Parquet) gated by the Python GIL"
+        },
+        {
+          "left": "Complex distributed weight updates",
+          "right": "Error propagation modifying shared weights across data-parallel workers"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "All four pairings summarize the distinct big-data DL training bottlenecks detailed between 18:18 and 23:28 in the lecture."
+    },
+    {
+      "id": "q_21",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Challenges of Deep Learning Inference on Streaming Data",
+      "timestamp_seconds": 1441,
+      "question": "Which distributed streaming frameworks are mentioned in the lecture as examples where deep learning scoring faces standalone-invocation overhead?",
+      "options": [
+        "Spark Streaming and Dataflow",
+        "TensorBoard and Matplotlib",
+        "AlexNet and VGG13",
+        "SQLite and Excel"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Spark Streaming and Dataflow"
+      ],
+      "explanation": "At 24:01, the instructor cites Spark Streaming and Dataflow as streaming frameworks that operate in a decoupled divide-and-conquer manner."
+    },
+    {
+      "id": "q_22",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Challenges of Deep Learning Inference on Streaming Data",
+      "timestamp_seconds": 1454,
+      "question": "Because streaming frameworks assume every invocation is ____ and independent, a naive Python worker reloads the entire deep learning model afresh on every scoring call.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "standalone"
+      ],
+      "explanation": "Massively parallel streaming engines treat every invocation as completely standalone and independent, causing naive scoring functions to reload large models repeatedly."
+    },
+    {
+      "id": "q_23",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Challenges of Deep Learning Inference on Streaming Data",
+      "timestamp_seconds": 1471,
+      "question": "What two consequences does the lecture highlight when a large deep learning model is loaded afresh on every streaming invocation?",
+      "options": [
+        "Prohibitive compute cost",
+        "Prohibitive latency",
+        "Automatic improvement in model accuracy",
+        "Elimination of the Python GIL"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Prohibitive compute cost",
+        "Prohibitive latency"
+      ],
+      "explanation": "Loading a large deep learning network into Python memory on every streaming invocation makes real-time scoring prohibitively expensive in both cost and latency."
+    },
+    {
+      "id": "q_24",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Challenges of Deep Learning Inference on Streaming Data",
+      "timestamp_seconds": 1445,
+      "question": "Why does the stateless divide-and-conquer model of Spark Streaming or Dataflow clash with deep learning inference?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Streaming frameworks assume each parallel invocation is standalone and independent, whereas deep learning models occupy large memory footprints; reloading the model on every invocation creates severe latency and cost."
+      ],
+      "explanation": "Big-data streaming systems optimize for stateless per-task independence, which becomes a major bottleneck when each Python task must load a heavy neural network before scoring."
+    },
+    {
+      "id": "q_25",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "Challenges of Deep Learning Inference on Streaming Data",
+      "timestamp_seconds": 1488,
+      "question": "If you deploy a multi-gigabyte pre-trained model inside a Spark Streaming pipeline, what fundamental design requirement must upcoming Week 10 tools address?",
+      "options": [
+        "Avoiding reloading the large DL model per invocation while preserving scalable parallel scoring",
+        "Converting the streaming pipeline into manual feature engineering with Decision Trees",
+        "Running TensorBoard synchronously inside every streaming record callback",
+        "Removing all layers of the neural network until zero weights remain"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Avoiding reloading the large DL model per invocation while preserving scalable parallel scoring"
+      ],
+      "explanation": "The lecture concludes by noting that solving both distributed training bottlenecks and streaming model-loading overhead is necessary to apply DL to massive data—the subject of the upcoming Week 10 videos."
+    }
+  ]
+}

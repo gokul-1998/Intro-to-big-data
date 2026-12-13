@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "unit_id": "unit_54e0f724",
+  "concepts": [
+    {
+      "name": "Deep Learning",
+      "definition": "A technique within machine learning that arranges a vast number of neural network nodes across many layers to recognize and reproduce complex patterns at high accuracy.",
+      "timestamp_seconds": 113,
+      "topic": "Course Roadmap and What Is Deep Learning?"
+    },
+    {
+      "name": "Pattern Recognition and Playback",
+      "definition": "The ability of deep neural networks not only to detect patterns in images or text, but also to generate or reproduce similar outputs from learned representations.",
+      "timestamp_seconds": 180,
+      "topic": "Course Roadmap and What Is Deep Learning?"
+    },
+    {
+      "name": "Transfer Learning",
+      "definition": "Reusing an already-trained deep neural network by keeping its inner layers and weights intact while replacing and retraining only the final outer layer(s) for a related task with less data.",
+      "timestamp_seconds": 304,
+      "topic": "Data, Compute, and Hardware Foundations"
+    },
+    {
+      "name": "Error Propagation (Backpropagation)",
+      "definition": "The core training mechanism in deep learning that adjusts weights interconnecting neural network nodes based on prediction errors, fundamentally executed as large-scale matrix multiplication.",
+      "timestamp_seconds": 390,
+      "topic": "Data, Compute, and Hardware Foundations"
+    },
+    {
+      "name": "Graphics Processing Unit (GPU)",
+      "definition": "A processor originally designed for gaming and video rendering whose parallel architecture excels at matrix math, making deep learning training far faster than on conventional CPUs.",
+      "timestamp_seconds": 441,
+      "topic": "Data, Compute, and Hardware Foundations"
+    },
+    {
+      "name": "Feature Engineering Bottleneck",
+      "definition": "The manual, domain-heavy trial-and-error process required by classical ML algorithms (like SVMs or Decision Trees) to define attributes, which plateaus quickly on complex perceptual tasks.",
+      "timestamp_seconds": 504,
+      "topic": "Data, Compute, and Hardware Foundations"
+    },
+    {
+      "name": "Task Parallelism",
+      "definition": "A multi-core execution pattern on a single machine where parts of a deep learning computation, such as weight updates, are distributed across one or more GPUs.",
+      "timestamp_seconds": 701,
+      "topic": "Data, Compute, and Hardware Foundations"
+    },
+    {
+      "name": "Epoch",
+      "definition": "One complete iteration of weight training across the training dataset in a deep learning training loop.",
+      "timestamp_seconds": 721,
+      "topic": "Data, Compute, and Hardware Foundations"
+    },
+    {
+      "name": "Pre-trained Model",
+      "definition": "A single packaged model file—often open-source—whose weights have already been trained and validated on massive datasets and GPUs, ready for deployment or fine-tuning.",
+      "timestamp_seconds": 809,
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility"
+    },
+    {
+      "name": "Large Language Model (LLM)",
+      "definition": "A massive deep learning architecture—such as GPT-3 powering ChatGPT—with billions of parameters trained on web-scale text corpora.",
+      "timestamp_seconds": 913,
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility"
+    },
+    {
+      "name": "Model Compression",
+      "definition": "Eliminating selected weights or layers from a deep neural network to shrink its memory footprint and speed up scoring, at the trade-off of some loss in accuracy.",
+      "timestamp_seconds": 948,
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility"
+    },
+    {
+      "name": "MobileNet vs. ResNet",
+      "definition": "A concrete compression trade-off in computer vision where MobileNet provides a much smaller, faster mobile-friendly alternative to the heavier ResNet architecture.",
+      "timestamp_seconds": 997,
+      "topic": "Pre-Trained Models, Model Compression, and Accessibility"
+    },
+    {
+      "name": "Data Parallelism",
+      "definition": "A divide-and-conquer distributed pattern that partitions massive datasets across clusters of GPUs or Spark workers when data cannot fit on a single machine.",
+      "timestamp_seconds": 1108,
+      "topic": "Challenges of Training Deep Learning Models on Big Data"
+    },
+    {
+      "name": "Spark Stage Skew and GPU Underutilization",
+      "definition": "Idle GPU time on faster Spark executors waiting at stage boundaries for a skewed straggler executor to finish its work.",
+      "timestamp_seconds": 1181,
+      "topic": "Challenges of Training Deep Learning Models on Big Data"
+    },
+    {
+      "name": "Driver-Side Visualization Loop",
+      "definition": "GPU underutilization caused when iterative Keras/TensorBoard cycles pull metrics to the Spark driver for visualization and manual inspection while worker GPUs sit idle.",
+      "timestamp_seconds": 1218,
+      "topic": "Challenges of Training Deep Learning Models on Big Data"
+    },
+    {
+      "name": "JVM-to-Python Data Conversion",
+      "definition": "The overhead of translating JVM-optimized Spark DataFrames into Python deep learning formats such as Parquet or TFRecords.",
+      "timestamp_seconds": 1289,
+      "topic": "Challenges of Training Deep Learning Models on Big Data"
+    },
+    {
+      "name": "Python Global Interpreter Lock (GIL)",
+      "definition": "A concurrency limitation in Python that gates multi-threaded execution inside a Python process, creating a severe bottleneck during large-scale JVM-to-Python data conversions.",
+      "timestamp_seconds": 1362,
+      "topic": "Challenges of Training Deep Learning Models on Big Data"
+    },
+    {
+      "name": "Streaming Model Scoring",
+      "definition": "Executing a trained deep learning model continuously on fast-moving data streams using frameworks such as Spark Streaming or Dataflow.",
+      "timestamp_seconds": 1408,
+      "topic": "Challenges of Deep Learning Inference on Streaming Data"
+    },
+    {
+      "name": "Stateless Invocation Reload Penalty",
+      "definition": "Prohibitive latency and compute cost incurred when a decoupled streaming engine reloads a large deep learning model into Python memory afresh on every standalone invocation.",
+      "timestamp_seconds": 1454,
+      "topic": "Challenges of Deep Learning Inference on Streaming Data"
+    }
+  ]
+}

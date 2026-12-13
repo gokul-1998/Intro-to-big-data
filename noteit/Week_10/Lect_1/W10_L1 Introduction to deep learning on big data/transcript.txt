@@ -1,0 +1,564 @@
+[00:00:00] [Music]
+[00:00:13] welcome to week 10 of this course on Big
+[00:00:17] Data uh here uh we will actually focus
+[00:00:21] on a specific branch of machine learning
+[00:00:24] that's called as deep learning and how
+[00:00:27] it executes against L Skil
+[00:00:31] uh in the cloud so this is actually the
+[00:00:33] last week of lectures as part of this
+[00:00:37] course uh so this kind of
+[00:00:40] culminates um into a u into one of the
+[00:00:44] more practical aspects of uh data
+[00:00:47] science done at Large Scale which is uh
+[00:00:50] taking a deep learning model and U
+[00:00:53] applying it on streaming data so that's
+[00:00:55] that'll be the last of the U examples
+[00:00:58] that we'll see today and
+[00:01:00] instead of an assignment we will
+[00:01:02] actually have U the final programming
+[00:01:05] test itself which will actually look to
+[00:01:07] test you on a very similar example for
+[00:01:10] what we
+[00:01:12] see okay so let's get uh further into
+[00:01:16] this week's lectures before we get
+[00:01:19] started on what makes deep learning on
+[00:01:21] Big Data challenging let's actually just
+[00:01:24] spend a bit of time talking about what
+[00:01:26] deep learning itself is some of you
+[00:01:28] might have had the chance to do the Deep
+[00:01:30] learning course you might have elected
+[00:01:32] for it peras some of you might not have
+[00:01:35] chosen this path you could have chosen
+[00:01:37] another path to come to this course so
+[00:01:40] let me give a primer U I won't be going
+[00:01:43] into details of deep learning as part of
+[00:01:45] this particular week's lectures so
+[00:01:48] encourage you to read up appropriate
+[00:01:50] materials online there is enough and
+[00:01:52] more that's
+[00:01:53] available so what is deep learning uh
+[00:01:56] first and foremost it is not a different
+[00:01:59] uh algorithm it is not a a
+[00:02:03] different type of machine learning it's
+[00:02:05] in fact a technique in machine learning
+[00:02:08] machine learning is much broader um that
+[00:02:11] works uh very well on pattern mining
+[00:02:14] style problem statements and um the way
+[00:02:18] it works is by having U lot of um you
+[00:02:24] know nodes in the neural network so uh
+[00:02:29] specific it's actually a way of
+[00:02:31] architecting the neural network both in
+[00:02:34] terms of number of nodes in the network
+[00:02:37] as well as the number of layers of these
+[00:02:40] modes um in such a way that
+[00:02:43] um the ability to recognize patterns is
+[00:02:47] something that uh such a uh vast number
+[00:02:51] of Nos and and a great number of layers
+[00:02:54] of these vast number of nodes are able
+[00:02:56] to achieve U but it's not just that it's
+[00:03:00] able to recognize patterns but also it's
+[00:03:03] able to play impact so it's able to
+[00:03:05] regurgitate the play the patterns and uh
+[00:03:09] at levels of accuracies which are far
+[00:03:12] higher than what was previously possible
+[00:03:15] with conventional machine learning
+[00:03:17] techniques um and in fact um off late in
+[00:03:20] the last I would say 8 to 10 years the
+[00:03:24] extent to which such algorithms are
+[00:03:27] outperformed humans is quite a counting
+[00:03:31] um uh I mean assuming an average human
+[00:03:34] cognition level so examples of this are
+[00:03:38] for instance the ability to uh look at
+[00:03:41] an image and say what what it is the
+[00:03:44] ability to reproduce design by looking
+[00:03:47] at a collection of images and
+[00:03:49] generalizing from there uh the ability
+[00:03:51] to read text and understand what uh what
+[00:03:55] the patterns are uh to be able to
+[00:03:58] summarize you know vast bodies of
+[00:04:01] textual data into suent summaries which
+[00:04:04] are very easy to understand etc etc so
+[00:04:06] there so many applications so many ways
+[00:04:09] in which um such um architectures have
+[00:04:13] been proven to be better than most
+[00:04:16] humans in terms of their ability to
+[00:04:17] recognize patterns and
+[00:04:20] Playback U the uh challenge with such
+[00:04:25] algorithms it's both a feature and a and
+[00:04:28] a challenge is that because there are so
+[00:04:31] many layers of these very vast number of
+[00:04:35] nodes in that neural network that in
+[00:04:38] order to truly train them and uh create
+[00:04:42] the mechanisms that it stores recognizes
+[00:04:45] and stores the patterns in some shape
+[00:04:46] and form and is able to play it back uh
+[00:04:50] requires massive data sets and I'm
+[00:04:52] talking about not just uh raw data but
+[00:04:55] actually label data U potentially
+[00:04:59] running into Millions um there are
+[00:05:01] techniques to work around this um like
+[00:05:04] for instance there is actually a
+[00:05:06] technique that's called as transfer
+[00:05:07] learning which is taking an existing
+[00:05:10] deep Learning Network um removing the
+[00:05:14] outer layers and then have it be trained
+[00:05:18] for a different objective which is
+[00:05:20] related um in the sense of needing and
+[00:05:23] requiring the same data or working on
+[00:05:26] patterns which are similar so that kind
+[00:05:29] of a setup
+[00:05:30] the rest of the network uh layers and
+[00:05:33] the nodes and the weights that
+[00:05:36] interconnect the nodes they continue to
+[00:05:38] be applicable U it's just that the final
+[00:05:41] layer which is responsible for
+[00:05:43] determining the answer uh for a specific
+[00:05:46] pattern matching problem that
+[00:05:48] changes based on the new problem
+[00:05:50] statement that we looking at um so you
+[00:05:53] don't have to have that millions of
+[00:05:55] label data points uh because you don't
+[00:05:57] have to train the entire network you
+[00:05:59] just have to tr the uh the
+[00:06:01] interconnections between the last part
+[00:06:02] one and the last layer um so that kind
+[00:06:05] of transfer learning doesn't require
+[00:06:07] that much amount of data but that's more
+[00:06:08] the exception than the norm a typical
+[00:06:12] deep learning problem statement requires
+[00:06:14] mass of data the other thing that it
+[00:06:16] requires loads and loads of is compute
+[00:06:19] power so uh it turns out that for the
+[00:06:23] most part the fundamental unit of
+[00:06:27] computation when uh
+[00:06:30] executes is what is called as U error
+[00:06:34] propagation error error related uh
+[00:06:38] adjustments to the weights that
+[00:06:41] interconnects the modes right um so that
+[00:06:44] operation is fundamentally a matrix
+[00:06:46] multiplication Matrix
+[00:06:49] uh Matrix math essentially so to be able
+[00:06:52] to do that at Large Scale turns out that
+[00:06:56] um um the devices or set of chipsets
+[00:07:01] that were invented for gaming and uh
+[00:07:04] video processing back in the day are now
+[00:07:07] proving extremely capable and adapt at U
+[00:07:10] doing such metrics math right that's
+[00:07:13] required for deep learning to go much
+[00:07:15] much faster then conventional CPUs that
+[00:07:17] you see in in the laptop so um such
+[00:07:21] devices are called gpus of graphical
+[00:07:23] processing units the name originates
+[00:07:25] from gaming and video Industries but
+[00:07:28] then off late if you see the world of
+[00:07:31] gpus is completely shifted towards
+[00:07:34] primarily servicing AI driven
+[00:07:37] workloads um okay so most of what you
+[00:07:41] see as the power of AI nowadays like
+[00:07:43] Char gbt um and you know di stable
+[00:07:48] diffusion with journey all of those are
+[00:07:52] um uh you know fundamentally deep
+[00:07:54] learning architectures and that's why
+[00:07:55] there's a lot of interest in learning
+[00:07:57] about um how deep Learning Works Etc one
+[00:08:01] interesting thing about deep learning is
+[00:08:03] um there has been no formal academic
+[00:08:06] proof that um outlines why deep learning
+[00:08:10] networks perform so well on on computer
+[00:08:13] vision problem statement the patent
+[00:08:14] recognition problem statements uh
+[00:08:17] compared to let's say previous
+[00:08:19] approaches to machine learning U so just
+[00:08:22] to you know contrast that with a bit
+[00:08:24] more color uh conventional machine
+[00:08:26] learning techniques require you to to do
+[00:08:28] feature engineer requ you you to like
+[00:08:32] select a model hyper parameterize the
+[00:08:34] model and then finally deploy the model
+[00:08:37] um so in a in a pattern matching problem
+[00:08:41] statement let's say for instance um I
+[00:08:43] want to be able to take a a photo of me
+[00:08:47] at this stage like me looking into this
+[00:08:49] camera and I want to take these kinds of
+[00:08:52] photographs across all the professors as
+[00:08:55] part of this degree and have a pro a
+[00:08:58] program that automatically recognizes
+[00:09:00] who the uh person in the camera is and
+[00:09:04] assigns the correct name right so in my
+[00:09:06] case should look at the photo and then
+[00:09:09] say this is ragar Rajan right um so the
+[00:09:13] ability to do that in a classical
+[00:09:16] machine learning sense is actually much
+[00:09:18] harder why because you have to hand
+[00:09:21] engineer the features so for instance my
+[00:09:24] face is characterized by certain things
+[00:09:28] um like you have to model all those
+[00:09:30] creatures and those features might look
+[00:09:33] quite different for somebody else with
+[00:09:35] some other face and somebody might wear
+[00:09:37] glasses might have a mustache might have
+[00:09:40] hairs right uh somebody else might be
+[00:09:42] dressed up formally uh might be you know
+[00:09:45] fairer might have longer ears right
+[00:09:49] might have eyes which are asymmetrical I
+[00:09:51] mean so many different variations are
+[00:09:53] possible um might be a woman right uh
+[00:09:57] might be having uh like head gear um
+[00:10:01] there are so many different variations
+[00:10:03] so to be able to characterize all those
+[00:10:05] features you know classical machine
+[00:10:07] learning sense is going to take an
+[00:10:10] enormous amount of domain experience
+[00:10:11] firstly secondly it takes an enormous
+[00:10:14] amount of trial and error right so you
+[00:10:16] you take up 10 attributes like 10
+[00:10:18] features like I was mentioning just now
+[00:10:21] you go train a model um classical
+[00:10:23] machine learning model let's say support
+[00:10:25] VOR machine or a deis 3E and then come
+[00:10:27] back and and try to um you know score
+[00:10:32] the model uh basically validate the
+[00:10:34] model you might find that it's actually
+[00:10:36] not doing very well on certain phases
+[00:10:38] right like for instance people dressed
+[00:10:40] in informals as an example so then you
+[00:10:42] go back and add people dressed in
+[00:10:44] informals as one feature right uh how do
+[00:10:47] you guess somebody's just informals you
+[00:10:48] look at the T-shirt whether it's colored
+[00:10:51] or not Etc so what what happens then is
+[00:10:54] like a lot of trial and error and in
+[00:10:57] many cases you pretty much hit the
+[00:11:01] limmit in terms of uh significant
+[00:11:04] improvements that you can make to the
+[00:11:05] model accuracy uh within like two or
+[00:11:07] three iterations and after that you're
+[00:11:09] just clutching first scw effectively
+[00:11:11] you're just making very small increments
+[00:11:13] if not if at all and it becomes like a
+[00:11:15] very frustrating exercise whereas for a
+[00:11:17] human you inly look at two faces and you
+[00:11:19] say yeah okay this is that person this
+[00:11:20] is that person right it's very easy so
+[00:11:23] how do you translate that ease of
+[00:11:25] recognition to a algorithm is what um
+[00:11:29] deep learning really did very
+[00:11:31] well okay so the fundamental deep
+[00:11:33] learning architecture is very conducive
+[00:11:36] for um
+[00:11:38] multicore execution uh so it's what's
+[00:11:41] called as task parallelism so it can
+[00:11:44] take uh um let's say specific aspects of
+[00:11:48] the weight updates and dedicate that to
+[00:11:51] a GPU so that way if you have multiple
+[00:11:53] gpus running available in your machine
+[00:11:56] the entire deep learning weight training
+[00:11:59] can happen super fast in fact each such
+[00:12:01] iteration of weight training is called
+[00:12:03] an Epoch um so the epoch runs much
+[00:12:06] faster because you have access to
+[00:12:07] multiple
+[00:12:08] gpus so that's the context of deep
+[00:12:11] learning um just a couple of more words
+[00:12:13] on this especially as it pertains to Big
+[00:12:15] Data and then we will look into specific
+[00:12:18] challenges and how we overcoming
+[00:12:20] them uh so the good part about deep
+[00:12:23] learning is that there are enough and
+[00:12:26] more efforts taken by uh both Academia
+[00:12:31] as well as the companies that you got
+[00:12:33] popular popularly associate with AI like
+[00:12:36] Google Microsoft Facebook Etc um we're
+[00:12:40] all making efforts to make uh deep
+[00:12:42] learning accessible for everybody like
+[00:12:44] the Innovations in AI accessible to
+[00:12:46] everybody fast AI is one such example
+[00:12:49] open AI is another example right so what
+[00:12:52] they're doing is uh they recognize the
+[00:12:54] fact that not everybody has access to
+[00:12:57] massive amounts of label data and not
+[00:13:00] everybody can afford clusters of gpus in
+[00:13:02] fact very few people can gpus can get
+[00:13:04] quite expensive very quickly um so what
+[00:13:08] they do is using the powers of you know
+[00:13:11] Venture Capital funding um access to
+[00:13:13] propriety data sets that others might
+[00:13:15] find difficult to get as well as the
+[00:13:18] academic horsepower meaning the brains
+[00:13:21] behind some of the most up toate and
+[00:13:24] Cutting Edge deep learning research are
+[00:13:26] you know employed with some of these
+[00:13:28] companies so what they've done is
+[00:13:29] they've taken all of that and invested
+[00:13:32] in creating pre-train models um so these
+[00:13:36] are models which have been trained on U
+[00:13:39] you know massive data with gpus and the
+[00:13:42] model gets produced as a single pack
+[00:13:46] packaged file right and that model has
+[00:13:49] all the weights ready which means the
+[00:13:50] weights have been already trained and
+[00:13:52] tested against massive data and um the
+[00:13:55] model has a specific way of execution
+[00:13:57] with the documentation attached to it
+[00:13:59] um the model is also open source in many
+[00:14:01] cases in most cases in fact so you can
+[00:14:04] go peel the layers of the network so to
+[00:14:06] speak and understand what is happening
+[00:14:07] where and you can just use them right
+[00:14:10] you can use them in your setting um so
+[00:14:13] as an example I think CH was trained on
+[00:14:16] billions of rather T itself has billions
+[00:14:19] of parameters or billions of Weights but
+[00:14:21] it was trained on um pretty much the
+[00:14:24] entire Corpus of the knowledge of the
+[00:14:27] world right pretty much the entire
+[00:14:28] worldwide web which is accessible um as
+[00:14:31] of
+[00:14:33] 202 uh 2 or 2021 I believe uh that's as
+[00:14:38] of you know recording this recording
+[00:14:39] obviously it's going to get updated even
+[00:14:41] further uh but the essence is that it's
+[00:14:44] been trained on massive truly truly
+[00:14:47] world world scale data right and it's
+[00:14:50] been trained and ready and now it's
+[00:14:52] accessible as an API which
+[00:14:54] instantaneously gives us responses right
+[00:14:56] within 5 Seconds within 10 seconds so
+[00:14:58] that's phenomenal in terms of free
+[00:15:01] access to Innovation that's
+[00:15:03] possible um there's varying levels of
+[00:15:05] compression that's possible with a model
+[00:15:08] obviously like a CH GPT model which is
+[00:15:11] fundamentally powered by what's called
+[00:15:13] as a GPT GPT is a very specific class of
+[00:15:16] algorithms which are essentially what's
+[00:15:19] called as large language models so gpt3
+[00:15:22] is the version currently in Vogue um but
+[00:15:26] gpt3 has billions of parameters so to
+[00:15:28] truly take gpt3 and U run it in your own
+[00:15:32] system means that you need to have like
+[00:15:35] gigabytes of memory to just be able to
+[00:15:38] read the model and store it in memory
+[00:15:40] and use it for scoring um not everybody
+[00:15:42] has access to that either right like for
+[00:15:44] instance your mobile device does not
+[00:15:46] have access to gigabytes of memory
+[00:15:48] that's that's you know available for a
+[00:15:50] single model to be deployed so instead
+[00:15:53] what's possible uh and this is also
+[00:15:55] pretty cool you know research that's
+[00:15:57] happened is that you can eliminate
+[00:15:59] certain weights you can eliminate
+[00:16:01] certain layers of that deep Network you
+[00:16:03] can still preserve the overall
+[00:16:06] functionalities of what it's trying to
+[00:16:07] achieve but by eliminating the weights
+[00:16:10] eliminating certain layers you're
+[00:16:12] reducing the size of the network
+[00:16:14] significantly but in return you might
+[00:16:16] also lose some accuracy so it's a
+[00:16:17] trade-off associated with it that's a
+[00:16:19] trade-off that you could make knowing
+[00:16:22] your
+[00:16:22] constraints like for instance one of the
+[00:16:25] most you know earliest examples of an AI
+[00:16:29] deep Learning Network for computer
+[00:16:31] vision computer vision meaning U image
+[00:16:33] rather image recognition was this model
+[00:16:37] called reset uh reset 15 was one of the
+[00:16:39] algorithms that I remember using myself
+[00:16:41] but resnet is pretty large in size
+[00:16:44] compared to a typical mobile phone so
+[00:16:46] there is a mobile friendly version of it
+[00:16:48] which is called mobile net and that's
+[00:16:50] what we will see as an example later in
+[00:16:52] today's class um so mobile net is
+[00:16:56] significantly compressed in terms of
+[00:16:58] size
+[00:16:59] right you don't have to spend as much
+[00:17:00] memory for as you would spend with rest
+[00:17:03] and it's also faster but obviously it's
+[00:17:05] got lesser
+[00:17:06] accuracy uh likewise there's vg3 Alex so
+[00:17:09] many of the options you could take a
+[00:17:11] look at all those available as part of
+[00:17:14] python in this link likewise other deep
+[00:17:16] learning Frameworks like tensorflow um
+[00:17:19] like mxnet all of them have their own
+[00:17:22] versions or
+[00:17:25] VAR okay so um
+[00:17:29] so we let's take a look at now the
+[00:17:31] challenges of deep learning on Big Data
+[00:17:35] so far we've just given a very very high
+[00:17:37] level primer of date learning um when it
+[00:17:39] comes to Big Data naturally the data
+[00:17:41] sets are large and in this context I'm
+[00:17:45] talking about data sets which are so
+[00:17:47] large that it doesn't fit into a single
+[00:17:48] machine not into a single machine that's
+[00:17:52] accessible to you right remember we
+[00:17:54] spoke about examples of De learning
+[00:17:56] networks just before where the pass the
+[00:17:59] data sets are massive in those cases the
+[00:18:02] respective companies have access to
+[00:18:03] resources which make all of the gpus in
+[00:18:05] a single machine at uh the disposal of
+[00:18:09] deep learning training uh training
+[00:18:11] process so they can afford that but you
+[00:18:14] and I might not be able to offord it in
+[00:18:16] fact we might have to make do with
+[00:18:18] clusters of gpus or clusters of spark as
+[00:18:22] an example so what can we do then right
+[00:18:25] so then it's no longer task pism you
+[00:18:28] have to think in terms of data pism
+[00:18:30] divide and conquer right what what we've
+[00:18:32] been speaking about in this SC all these
+[00:18:33] weeks so how do you then train a deep
+[00:18:37] Learning Network which has constantly
+[00:18:39] the need to change bads right using the
+[00:18:43] error associated with predicting a class
+[00:18:45] versus what the actual class is um how
+[00:18:48] do you train such a network on top of a
+[00:18:53] data
+[00:18:54] parallel formulation to the problem
+[00:18:57] statement so Fally does the DL
+[00:19:01] architecture itself get partition which
+[00:19:03] makes it super complicated or how you
+[00:19:06] deal with weight updates right that's a
+[00:19:09] big challenge so so this is one major
+[00:19:12] challenge that needs to be solved when
+[00:19:14] you think about deep learning on really
+[00:19:15] large data the second thing is you could
+[00:19:18] think about it as you know let's
+[00:19:20] actually solve it using spark right um
+[00:19:23] spark has this concept of driver program
+[00:19:25] and and and executors ring on the worker
+[00:19:27] notes we've seen this before but if you
+[00:19:31] just try to solve this naively using
+[00:19:34] spark you could run into like a typical
+[00:19:37] problem that will occur then which is
+[00:19:39] the gpus become
+[00:19:41] underutilized um multiple reasons why so
+[00:19:44] one reason is that fundamentally um
+[00:19:47] spark as uh spark as a as a construct is
+[00:19:53] uh is is is restricted to doing a
+[00:19:57] particular stage of activity completely
+[00:19:59] before moving on to the next stage and
+[00:20:01] that stage of activity could have skew
+[00:20:04] right when it has skew then some
+[00:20:06] executiv work more than some of the
+[00:20:08] other executors in which case the gpus
+[00:20:10] of the other executors are running idly
+[00:20:12] while this lagard takes its own time to
+[00:20:15] execute right that's one problem the
+[00:20:18] second problem is that a typical deep
+[00:20:20] learning uh training cycle um it calls
+[00:20:24] iterations of running these U um you
+[00:20:28] know training on on the data and then
+[00:20:31] visualizing the
+[00:20:32] output like for instance if you use
+[00:20:35] Kash something like that you might use
+[00:20:38] tensor board as a way to visualize the
+[00:20:40] output of the deep Learning Network and
+[00:20:43] then you can go use that to make some
+[00:20:45] adjustments so typically the tensor
+[00:20:48] board would run on a driver pram it
+[00:20:50] wouldn't run on the worker directly U so
+[00:20:54] the iteration cycle which involves
+[00:20:57] taking the the large data sets in the
+[00:20:59] executors and doing um rapid iterations
+[00:21:03] on that and then bringing the results to
+[00:21:05] the that's in the driver program and
+[00:21:08] then spending time visualizing that and
+[00:21:09] understanding
+[00:21:10] it make means that the driver program is
+[00:21:13] busy serving you the T of Bo output but
+[00:21:16] the work notes on the execu is at that
+[00:21:18] time are completely underutilized so in
+[00:21:20] general GPU utilization becomes a
+[00:21:22] problem when you just try to naively
+[00:21:24] implement this using
+[00:21:26] Spar the third challenge that's that's
+[00:21:29] actually there is that spark
+[00:21:30] fundamentally is a jvm process or it's a
+[00:21:34] Java virtual machine based backend um so
+[00:21:37] the data frame that spark exposes as a
+[00:21:40] fundamental data construct is meant for
+[00:21:45] um optimizations that it does on the jvm
+[00:21:48] whereas a typical deep learning
+[00:21:50] framework is written in Python and when
+[00:21:54] it's and it's also written in such a way
+[00:21:55] that it assumes that the data is um
+[00:21:58] formatted in a certain way that's
+[00:21:59] conducive for the the Deep learning
+[00:22:02] framework right the assumptions that it
+[00:22:04] makes like for
+[00:22:05] instance if you use tens oflow Kash Etc
+[00:22:09] you might you might find yourself
+[00:22:11] creating specific formats of the data
+[00:22:14] like park or TF records TF records is I
+[00:22:17] think
+[00:22:18] custom and that format is very different
+[00:22:21] from the data format so how do you
+[00:22:23] exchange data between the two it's not
+[00:22:25] as simple as just tring trying to run a
+[00:22:27] converter which is doing the conversion
+[00:22:29] in memory because when you do that uh
+[00:22:32] the data sets a large number and python
+[00:22:35] really performs perly in doing such an
+[00:22:38] activity in fact the hidden complication
+[00:22:42] here is something called as Gil or
+[00:22:44] Global interpreter lock which python
+[00:22:48] actually suffers from as a as a design
+[00:22:51] when it comes to uh you know multi-
+[00:22:54] threed executions so in in executing a
+[00:22:57] deep learning uh deep learning code with
+[00:22:59] spark you're moving from a jvm which is
+[00:23:02] spk which Spar is running to a python
+[00:23:05] process when when you go to a python
+[00:23:07] process in the python process everything
+[00:23:09] is actually uh gated by the Gil and in
+[00:23:13] that that in that handoff you would find
+[00:23:17] that uh if you're converting large
+[00:23:19] amounts of data then that process
+[00:23:21] actually becomes extremely bottl NE on
+[00:23:24] this so that becomes a challenge
+[00:23:28] then the last of the interesting
+[00:23:30] challenges here is that once you train
+[00:23:33] your data or rather train your deep
+[00:23:34] learning algorithm uh let's say you make
+[00:23:37] it available for scoring um so in the
+[00:23:40] Big Data streaming sense you have lots
+[00:23:43] of fast moving data how do you get the
+[00:23:46] Deep learning model um available for
+[00:23:49] scoring on this fast moving data is
+[00:23:51] actually a challenge
+[00:23:52] because um most of these streaming
+[00:23:55] Frameworks are operating in a way that's
+[00:23:58] um completely decoupled in like divid
+[00:24:00] and Conquer manner right like these are
+[00:24:01] SP streaming data flow as examples but
+[00:24:05] when the Deep Learning Network itself
+[00:24:07] runs the Deep learning model it's is
+[00:24:10] very large in memory right um so for
+[00:24:14] each of the divide and conquer instance
+[00:24:16] that is running the assumption that the
+[00:24:19] streaming framework makes is that every
+[00:24:21] invocation is completely
+[00:24:23] Standalone uh and independent of every
+[00:24:25] other invocation right that's what
+[00:24:27] massively par proc means so in which
+[00:24:31] case it would assume or it could get the
+[00:24:34] Python program to load the Deep Learning
+[00:24:37] Network a fresh for every invocation of
+[00:24:39] the
+[00:24:40] scoring right which makes which makes it
+[00:24:43] extremely prohibitive in terms of cost
+[00:24:44] in terms of latency so that's a big
+[00:24:47] challenge as well so we've got to solve
+[00:24:48] for all of this uh and then we could
+[00:24:51] truly make deep learning model training
+[00:24:53] as well as model scoring applicable on
+[00:24:55] massive data so we'll take a look at
+[00:24:58] what tools and techniques are available
+[00:25:00] for this in the coming videos thanks

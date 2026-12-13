@@ -1,0 +1,562 @@
+[00:00:00] [Music]
+[00:00:14] in the previous video we looked at uh
+[00:00:16] the challenges associated with running
+[00:00:18] deep learning algorithms on Big Data U
+[00:00:22] let's take a look at how we can actually
+[00:00:24] look to solve for them first and
+[00:00:27] foremost what we need in terms of the
+[00:00:30] learning on L data is data parallelism
+[00:00:32] and in doing data
+[00:00:34] parallelism um we need to think
+[00:00:36] carefully about how do we take the Deep
+[00:00:38] Learning Network and are we going to
+[00:00:40] partition that in which case we run into
+[00:00:42] some complexities how do we handle the
+[00:00:44] weight updates Etc so um let's talk
+[00:00:48] about what options are available for
+[00:00:49] distributed de learning um we want to
+[00:00:52] get to a stage that the
+[00:00:55] training effort that's required right in
+[00:00:58] terms of coding when done on a single
+[00:01:01] GPU it should be as common should it to
+[00:01:04] be same to the effort that's required
+[00:01:08] for doing the training on multiple gpus
+[00:01:11] on a single machine or multiple gpus
+[00:01:13] across a cluster of machines if you get
+[00:01:15] to that stage then the incremental cost
+[00:01:18] of coding right when going from small
+[00:01:22] data to large data is
+[00:01:24] negligible and that's what makes it
+[00:01:27] conducive for us to run deep learning a
+[00:01:29] truly dis red sense so how can we do
+[00:01:32] this um so there are approaches that
+[00:01:35] were proposed before that have been
+[00:01:36] implemented some are popular some are
+[00:01:38] not so let's take a look at two such
+[00:01:40] examples both the open source uh
+[00:01:42] Community one um as part of Google's uh
+[00:01:46] tensor flow project uh which is itself
+[00:01:49] one of the most popular deep learning
+[00:01:51] open source projects uh they came up
+[00:01:54] with this notion of what's called as a
+[00:01:55] distributed tensor flow uh so that took
+[00:01:58] tensor flow and made it run on multiple
+[00:02:01] different machines but uh to solve for
+[00:02:05] the weight problem meaning to be able to
+[00:02:07] exchange weights across the different uh
+[00:02:10] model instances which are on different
+[00:02:12] machines they introduced something
+[00:02:14] called as the parameter server and the
+[00:02:16] parameter server was like a common set
+[00:02:18] of might be one or maybe a cluster of
+[00:02:21] servers based on the scale and um that
+[00:02:24] hosted all of the weights or parameters
+[00:02:27] which are necessary for the debling netk
+[00:02:30] to to work and the individual machines
+[00:02:33] would keep posting their updates back to
+[00:02:35] the parameter server without having to
+[00:02:37] wait for each um so that kind of a model
+[00:02:41] um became quickly you
+[00:02:44] know Limited in terms of scale uh
+[00:02:47] because the extent of communication that
+[00:02:50] was required between the um deep
+[00:02:53] learning training machines and the
+[00:02:54] parameter server was happening all uh
+[00:02:58] was actually quite expensive because all
+[00:03:00] the communication of data was happing
+[00:03:02] through the network interface and that
+[00:03:05] um as we know is actually lower latency
+[00:03:07] than the speed at which gpus can run for
+[00:03:09] sure so and the amount of chatter that
+[00:03:12] was involved chatter meaning the amount
+[00:03:14] of data that was actually sent out over
+[00:03:15] the network was significantly higher
+[00:03:18] compared to this uh alternative approach
+[00:03:21] that we will spend some time on in the
+[00:03:23] rest of this uh week's lectures uh so
+[00:03:25] this alternative approach was first uh
+[00:03:28] um you know
+[00:03:30] designed by Uber and then later on made
+[00:03:34] open source it is called as horor W
+[00:03:37] right uh what aard did was to make um a
+[00:03:43] distributed deep learning framework
+[00:03:45] generalizable that can apply to multiple
+[00:03:48] different deep learning Frameworks or
+[00:03:51] libraries behind the scenes right um and
+[00:03:54] most importantly was designed in such a
+[00:03:57] way that it didn't use any external
+[00:03:59] servers or extra servers like the
+[00:04:01] parameter servers and this removed one
+[00:04:04] of the significant sources of bottleneck
+[00:04:07] um that was there in the prior
+[00:04:09] approaches so what did hor
+[00:04:12] do U first and foremost it said that I
+[00:04:15] want to be a neutral layer right just
+[00:04:17] like Kash is neutral to whether you use
+[00:04:20] tensorflow or by torch behind the scenes
+[00:04:24] uh likewise H also said um anybody who
+[00:04:28] who uses one of these popular deep
+[00:04:30] learning networks should be able to not
+[00:04:33] networks deep learning libraries should
+[00:04:35] be able to uh you know benefit from
+[00:04:38] operating on single gpus or multiple
+[00:04:41] gpus on a single machine or multiple
+[00:04:43] gpus on a cluster of machines doesn't
+[00:04:44] matter with minimal cing effort right so
+[00:04:48] har said from the get go I will
+[00:04:50] introduce my layers in such a way that I
+[00:04:53] can ensure cross compatibility with tens
+[00:04:55] flow Kash by aach mxet as well right so
+[00:05:00] that that became like decision Point
+[00:05:01] number one the second thing is harot
+[00:05:04] leveraged a particular um way of doing
+[00:05:08] parel processing parel programming
+[00:05:09] that's called as NPI or message passing
+[00:05:12] interface NPI is actually a standard
+[00:05:15] think of it as a message passing Library
+[00:05:16] specification which is done in the open
+[00:05:19] source Community rather it's it's become
+[00:05:22] open source now because of the
+[00:05:23] specification that everybody adares to
+[00:05:25] and it became most popular early on as
+[00:05:28] one of the key ways in which
+[00:05:30] parallel programming used to happen
+[00:05:31] right for scientific computations so its
+[00:05:34] core abstraction is one of um being able
+[00:05:38] to do memory based processing but in a
+[00:05:41] cluster of machines where the memory is
+[00:05:44] distributed so think of like a typical
+[00:05:48] cluster of machines that we've talked
+[00:05:49] about so far in the context of divid and
+[00:05:52] map use Big Data U that is actually also
+[00:05:55] having memory that's distributed right
+[00:05:58] so it's not shared memory in the sense
+[00:06:00] that you can't access all of the memory
+[00:06:01] as though it's one memory that that
+[00:06:03] doesn't work you have to think in terms
+[00:06:05] of distributed memory and for that
+[00:06:08] distributed memory you have to make some
+[00:06:09] computations on top of it assuming that
+[00:06:12] the data is all available in memory or
+[00:06:13] can be exchanged bya memory so uh if you
+[00:06:17] notice that there is a similarity right
+[00:06:19] to the map produce paradigms so how does
+[00:06:22] it contrast the most important way which
+[00:06:25] contrasts is that with message passing
+[00:06:27] you can be as pinpointed as as you want
+[00:06:31] or you could be as general purpose as
+[00:06:33] you want right if you take it to the
+[00:06:35] general purpose extreme you effectively
+[00:06:37] saying any machine is as special as any
+[00:06:39] other machine so therefore all machines
+[00:06:41] execute and all machines complete and
+[00:06:43] all machines um you know gather their
+[00:06:45] information that introduces a barrier
+[00:06:48] and then you once that's done then you
+[00:06:50] start the next process so that kind of a
+[00:06:52] setup every machine is equally as
+[00:06:54] special as the everything else so that's
+[00:06:56] massively parall processing of the MTP
+[00:06:58] that's what m go that right whereas with
+[00:07:01] the message passing interface you could
+[00:07:03] do Point too communication you could
+[00:07:04] read some machines that's more more
+[00:07:06] special than some other machines and you
+[00:07:08] could designate those machines to do
+[00:07:10] extra work or to communicate on behalf
+[00:07:12] of the rest of the job etc etc so that
+[00:07:14] point too communication is one of the
+[00:07:16] key ways in which it MP allows for diff
+[00:07:20] slightly different type of workflo than
+[00:07:22] Ms um but the fundamental notion of you
+[00:07:26] know scattering an operation or
+[00:07:27] basically scattering data for an
+[00:07:29] operation operation Gathering data from
+[00:07:31] an operation all of that is very similar
+[00:07:32] to how Shuffle Works in
+[00:07:35] M okay so within MPI um and therefore
+[00:07:39] within horard each parallel process is
+[00:07:42] denoted by both a rank and a local rank
+[00:07:45] a rank is basically a global ordering of
+[00:07:47] the of the process so imagine if you
+[00:07:49] have a spark cluster of uh three
+[00:07:53] executors U rather let's say three
+[00:07:55] worker notes and each worker note has
+[00:07:56] five executors which makes 15 executors
+[00:07:58] in total uh so if you if you assign each
+[00:08:01] executor to one GPU as an example then
+[00:08:04] you would have a rank of rather you have
+[00:08:07] a size of 15 and you would have rank
+[00:08:10] going from 1 to 15 which means the
+[00:08:13] process one uh in executive one will be
+[00:08:17] given at rank one process two will be
+[00:08:18] given at rank two process three will be
+[00:08:19] given at rank three until um process 5
+[00:08:23] is is given a rank five and and and
+[00:08:26] without that machine is done then the
+[00:08:28] next machine is picked up with the next
+[00:08:29] machine process 6 is given a rank um
+[00:08:32] rather process one is given a rank six U
+[00:08:34] so likewise 6 7 8 9 10 for that second
+[00:08:37] machine and 11 12 13 14 15 to the third
+[00:08:40] machine um so that's rank which is
+[00:08:42] basically a globally unique um
+[00:08:45] incrementing counter uh local rank is
+[00:08:48] basically the same thing as a rank but
+[00:08:49] local to a machine so within a machine
+[00:08:52] the five processes are local ranks of 1
+[00:08:54] to five second machine also has a local
+[00:08:56] rank of 1 to five um so that's like two
+[00:09:00] of the specific contexts the concepts
+[00:09:02] are U separately MPI uh itself supports
+[00:09:07] the specification of uh like five
+[00:09:10] different types of operations for
+[00:09:11] reducing for for bringing the data
+[00:09:13] together now notice said NP is a
+[00:09:15] specification which means there are
+[00:09:17] implementations of NPI and one of the
+[00:09:18] most popular ones is something called as
+[00:09:20] open NPI har also implements the NPI
+[00:09:23] interface in fact it uses open MPI U so
+[00:09:26] the standard MPI operations here are all
+[00:09:29] reduced
+[00:09:30] which makes a bunch of operations happen
+[00:09:32] on
+[00:09:34] aggregated on an aggregate basis across
+[00:09:36] all the available uh processes all the
+[00:09:39] available ranks basically all gather is
+[00:09:42] where you bring the data back together
+[00:09:45] um broadcast is where you go from one
+[00:09:47] machine to to the entire machine so
+[00:09:49] you're broadcasting from one machine to
+[00:09:51] the entire cluster um and then likewise
+[00:09:53] reduced reduced scatter all to all these
+[00:09:55] Vol just variant you don't need to
+[00:09:57] understand this in detail I'm just
+[00:09:58] giving you sense of you know how API
+[00:10:00] differs from let's say
+[00:10:05] map okay so how is a used in practice
+[00:10:09] first and foremost uh you would take a
+[00:10:12] process of hard which is basically a
+[00:10:15] process of a deep learning uh model
+[00:10:17] training and assign it to one GPU so
+[00:10:20] there's a one is to one mapping that's
+[00:10:22] recommended um the size here is
+[00:10:25] basically the size of um the entire uh
+[00:10:29] processes which is basically the size of
+[00:10:31] NPI and also therefore the parallelism
+[00:10:34] that's inherent to our so all of that
+[00:10:36] therefore become the number of gpus that
+[00:10:37] you have available in your cluster
+[00:10:39] notice St your cluster could also have
+[00:10:40] CPUs and we'll come back to that like
+[00:10:43] typically you would use the CPUs for a
+[00:10:45] spot um to do it ETL as an example
+[00:10:49] transform the data prepare the data Etc
+[00:10:51] once it reached a certain stage right
+[00:10:53] where the data is prepared and you now
+[00:10:55] have trained it at the point you can
+[00:10:56] hand it to for gpus
+[00:10:59] okay now batch learning is
+[00:11:02] necessary now this is true for all
+[00:11:04] distributor deep learning Frameworks
+[00:11:06] with data pism in it because the moment
+[00:11:09] you don't do batch learning you do
+[00:11:10] what's called as online learning then
+[00:11:13] you're just having too much chatter on
+[00:11:15] the network right online learning is
+[00:11:17] basically saying every single um uh data
+[00:11:22] sample that I read from I are just the
+[00:11:24] we so uh one thing I should mention here
+[00:11:27] is that in these kinds of data parall uh
+[00:11:30] deep learning distributed distributed
+[00:11:31] deep learning Frameworks what what's
+[00:11:33] really happening is that the model that
+[00:11:36] you're training is copied for every
+[00:11:38] process so if you have a like the
+[00:11:40] cluster of 15 like I was talking about
+[00:11:43] the size is 15 which means you have 15
+[00:11:44] GPU processes and each process has its
+[00:11:47] own model uh
+[00:11:51] copy so you have taken the model and
+[00:11:53] you've copied it over and then each
+[00:11:57] iteration or each Epoch of training will
+[00:11:59] go adjust the weights that's
+[00:12:02] corresponding to that particular GPU
+[00:12:04] only now as a result of
+[00:12:07] this the model that's in every GPU has
+[00:12:10] already become different because every
+[00:12:12] model would have gotten updated by its
+[00:12:14] own GPU based on that gpu's data which
+[00:12:17] is different from other gpus data
+[00:12:18] obviously because it's data parallel and
+[00:12:21] as a result the model would look
+[00:12:22] different now if you didn't have this
+[00:12:25] right um if you had to exchange messages
+[00:12:28] all the time for every single record
+[00:12:30] then you would have enormous amount of
+[00:12:32] chatter in the network and that will
+[00:12:33] make it extremely prohibited so that's
+[00:12:35] why I'm saying that batch learning is
+[00:12:37] necessary it's not online learning now
+[00:12:40] batch learning um is less accurate
+[00:12:43] obviously it U basically the learning
+[00:12:47] happens in steps and so to compensate
+[00:12:49] for this batch learning U it's necessary
+[00:12:52] to actually increase the learning rate
+[00:12:54] and usually the learning rate is
+[00:12:55] increased by setting it to the size of
+[00:12:57] the cluster size of the cluster is
+[00:12:59] basically number of workers in the
+[00:13:00] cluster right so that's a second uh best
+[00:13:03] practice in terms of usage then uh
+[00:13:07] hardboard as its own uh abstraction of
+[00:13:10] an Optimizer which is called as a
+[00:13:11] distributed Optimizer behind the scenes
+[00:13:13] it actually uh delegates the the
+[00:13:16] gradient computation to the appropriate
+[00:13:18] gradient algorithm U so gradient
+[00:13:20] algorithm is basically the algorithm
+[00:13:22] that um dictates how the losses get
+[00:13:25] computed and and uh how it uh the uh the
+[00:13:29] adjustments to the weights happen right
+[00:13:32] so it's a gradient uh across the optimal
+[00:13:34] function and therefore you're descending
+[00:13:36] the gradient so that's why it's called
+[00:13:37] gradi descend U because you're
+[00:13:39] descending towards a Minima Minima is
+[00:13:41] basically a minimum point which is U
+[00:13:43] optimizing for the least error uh that's
+[00:13:47] predicted by your network so uh there
+[00:13:50] are many uh gradient uh descent
+[00:13:52] algorithms which are commonly used in
+[00:13:54] deep learning and each U deep learning
+[00:13:57] framework has its own implementation of
+[00:13:59] such algorithms so instead of all
+[00:14:02] implementing yet another set of or
+[00:14:04] creating yet another set of
+[00:14:05] implementations like that it's just
+[00:14:07] created a distributed Optimizer which
+[00:14:08] uses the appropriate uh deep learning
+[00:14:11] Frameworks backend gradient computation
+[00:14:14] to ensure that U that is not reinvented
+[00:14:18] but once that step is done and the
+[00:14:21] weights are computed then it uses an all
+[00:14:24] reduce and allgather um set of
+[00:14:27] algorithms to average of the gradients
+[00:14:30] to make sure that all the model now all
+[00:14:32] the models actually have uh the same
+[00:14:35] weights as a result of the step and then
+[00:14:38] all of them have at the average of the
+[00:14:40] gradients across every single instance
+[00:14:43] right so that there is no single
+[00:14:44] instance that's given special
+[00:14:47] treatment um because every worker has
+[00:14:49] its own copy of the model um that it
+[00:14:52] trains on it's not necessary that you
+[00:14:54] have to checkpoint on every worker right
+[00:14:55] that's a waste of effort so typically
+[00:14:57] what happens is you could U just
+[00:15:00] checkpoint based on one of the workers
+[00:15:02] which is worker on zero as an example
+[00:15:04] and then you could use that as a basis
+[00:15:06] for Recovery in case something goes
+[00:15:08] wrong uh finally Autobot actually has
+[00:15:11] mechanism for auto tuning U and that is
+[00:15:14] very powerful uh because you could use
+[00:15:15] that to improve the runtime performance
+[00:15:18] by um leveraging that auto tuning
+[00:15:21] automation for determining the right
+[00:15:23] parameters for hor to work hor also has
+[00:15:26] parameters obviously because it's not
+[00:15:28] just a dumb of struction on top of
+[00:15:29] Dearing Frameworks right it's actually
+[00:15:31] trying to figure out when to distribute
+[00:15:34] how much to distribute Etc so that is an
+[00:15:36] autotune exercise that you can easily
+[00:15:38] leverage and benefit from if you don't
+[00:15:40] want to do that you can always do a
+[00:15:41] manual
+[00:15:44] run okay so now putting all this
+[00:15:46] together how do you do data parallel
+[00:15:49] distributed deep learning how work can
+[00:15:51] be used on top of spark right so that
+[00:15:54] becomes the way forward um so this
+[00:15:57] enables the distributed deep learning of
+[00:16:00] uh data
+[00:16:01] sets now all about spark also takes care
+[00:16:05] of these data exchange that's is
+[00:16:07] necessary between the spark data frame
+[00:16:09] and the native formats of deep learning
+[00:16:11] libraries so that is pretty cool and in
+[00:16:14] fact um hard also takes care of the
+[00:16:17] model training and the model evaluation
+[00:16:19] um as steps that happen natively within
+[00:16:22] spark you don't have to worry about
+[00:16:23] spitting up a brand new cluster and
+[00:16:25] managing that so that's a big ER off the
+[00:16:27] shoulders as well now typically the um
+[00:16:32] the the way in which the Deep learning
+[00:16:35] training makes progress is by constantly
+[00:16:38] adjusting the parameters the weights Etc
+[00:16:40] and then coming back and evaluating the
+[00:16:42] threshold right of how much error that
+[00:16:44] you can tolerate and then accordingly
+[00:16:46] terminating the node or terminating the
+[00:16:48] process so that typical training if you
+[00:16:51] do using Pyon or Kash right then you can
+[00:16:54] use the inbu estimator that aot has that
+[00:16:59] makes it very easy for you to work with
+[00:17:00] um um the custom Training needs that you
+[00:17:03] might have and you'll see an example of
+[00:17:05] what this means in the next slide but if
+[00:17:08] you need to do some custom extensions to
+[00:17:11] it which is not supported by the
+[00:17:12] estimator API there's also the regular
+[00:17:14] run API that's available which is all
+[00:17:16] run you could use that as the uh lower
+[00:17:19] level API and then you can override all
+[00:17:21] of the standard um you know details that
+[00:17:24] t API will have taken care
+[00:17:27] of so with that let's take an example of
+[00:17:30] a aot and Spark
+[00:17:32] example aot and Spark program so uh
+[00:17:37] since for some of you this might be the
+[00:17:38] first time that you're seeing seeing a
+[00:17:40] deep learning code um uh you might not
+[00:17:43] understand a lot of these you know terms
+[00:17:45] and um jargon that's okay I'll just give
+[00:17:49] some top level examples or definitions
+[00:17:52] of these but then for more details you
+[00:17:54] can just look it up online U so Kash
+[00:17:57] like I said before is um
+[00:18:00] effectively uh able to provide
+[00:18:03] obstruction across both Den P torch if
+[00:18:06] you want to you know train in a way
+[00:18:08] that's agnostic to what the underlying
+[00:18:10] deep learning framework is so uh hot
+[00:18:14] itself can be imported as well ao.
+[00:18:17] spark. Kash as HD now the model that you
+[00:18:21] have the Deep learning model that you
+[00:18:22] have in this case is uh got four layers
+[00:18:27] it's not really a deep learning model
+[00:18:28] because it's got a small number of nons
+[00:18:30] only but that's
+[00:18:34] okay we will make do with this for this
+[00:18:36] example uh the Kash initialization is
+[00:18:40] also set the gradient descent algorithm
+[00:18:43] that I will use so this case I'll use
+[00:18:45] something call as the stochastic gr
+[00:18:46] inent or SGD the learning rate itself is
+[00:18:48] unscaled meaning I've not multiplied
+[00:18:51] this by the size of the cluster yet
+[00:18:52] right but you should do it um in order
+[00:18:54] to get the right um adjustments to the
+[00:18:57] fate of which the learning app
+[00:18:59] um I'm going to use a specific Closs
+[00:19:02] function that's called as binary cross
+[00:19:03] entropy that's beyond the scope of this
+[00:19:05] particular week's lectures to actually
+[00:19:07] explain but look at up online um all of
+[00:19:09] the experiments and the uh log that
+[00:19:12] comes from it um it's getting stored in
+[00:19:15] htfs U or you could also store it in GCS
+[00:19:18] it doesn't matter uh So within aor there
+[00:19:21] is an estimated API like we spoke about
+[00:19:23] so it's called gash estimator uh and
+[00:19:26] that takes a bunch of these columns um
+[00:19:29] uh got bunch of these parameters and you
+[00:19:31] can adjust it and train it Etc like
+[00:19:34] adjust it and tune it rather not train
+[00:19:36] it so this case I've just said use some
+[00:19:38] for processes store um the in between
+[00:19:42] experiment runs and htfs in this part
+[00:19:44] that's shown here use the optimizer that
+[00:19:47] I've already defined which is the Kash
+[00:19:49] Optimizer SGD with learning rate .1 last
+[00:19:51] function is binary cross and trippy the
+[00:19:53] features that I'm going to train on is
+[00:19:55] features the the dependent variable is y
+[00:19:58] bat sizes that you do etc etc right so
+[00:20:00] there's a configuration of an estimator
+[00:20:03] and then once this is done you can I can
+[00:20:05] go apply it as a transform on top of the
+[00:20:09] training data the training data I'm
+[00:20:10] assuming is a training data frame which
+[00:20:12] is just a regular spark data frame and
+[00:20:15] then when I do the fit function um I'll
+[00:20:18] basically get back a transformation and
+[00:20:21] that transformation um I'm going to set
+[00:20:24] like the columns to predict so that the
+[00:20:26] dependent variable is actually called as
+[00:20:28] a predict
+[00:20:29] and then once the transform is ready I
+[00:20:31] can use that to apply on the test data
+[00:20:35] right so that becomes your my final
+[00:20:36] prediction for what the model is
+[00:20:38] predicting as an output so in this case
+[00:20:41] like you see the uh hor specific layers
+[00:20:45] are um the estimator right um and then
+[00:20:50] the uh rest of the stuff is actually
+[00:20:52] exactly the same as what you would do
+[00:20:54] with Kash if you didn't have a at all so
+[00:20:57] that's the power of actually inating
+[00:20:59] something like this which is um agnostic
+[00:21:02] to the underlying deep learning
+[00:21:05] library okay so with this we have uh uh
+[00:21:09] just come to a close on the discussion
+[00:21:11] on hor work uh let's meet again for the
+[00:21:15] next video that I talk about the lasta
+[00:21:17] challenge that's uh uh that's that was
+[00:21:20] highlighted earlier what to start with
+[00:21:22] hor and Spark um we now have access to
+[00:21:25] distributed deep learning uh where
+[00:21:29] the Deep learning architecture is not
+[00:21:31] partition in fact it's made a copy off
+[00:21:33] for every GPU and the weight of date is
+[00:21:35] taken care of by um the autot optimizer
+[00:21:40] distributed Optimizer um which is itself
+[00:21:43] embedded within the Kash estimator so
+[00:21:46] that way you can use the estimated API
+[00:21:48] itself to hide away all of this
+[00:21:49] complexity for you um it just works
+[00:21:52] behind hand the scenes right the data
+[00:21:54] exchange between spark data frame and
+[00:21:57] the Deep blooding Library that's also
+[00:21:59] taken care of by Cor in fact there is
+[00:22:03] a um uh forget the name now but there is
+[00:22:07] a very specific data load that's
+[00:22:09] available from harot again or from Uber
+[00:22:12] again which makes that particular
+[00:22:16] um yeah which makes a particular data
+[00:22:18] exchange possible so that is um uh
+[00:22:23] regarding the Second Challenge uh let's
+[00:22:26] go back and look at the third challenge
+[00:22:29] the spark utilization rather the GP
+[00:22:31] utilization of the spark cluster so this
+[00:22:33] is something that enables using uh
+[00:22:37] MPI unlike B produce which has a barrier
+[00:22:40] synchronization which is much more
+[00:22:42] stricter in NPI pointto pointer is
+[00:22:44] possible and pointto point exchanges of
+[00:22:46] Weights are also possible so what this
+[00:22:49] allows you to do is allows you to treat
+[00:22:51] different machines in a way that's
+[00:22:53] special you don't have to treat all the
+[00:22:55] machines in the same way um so when you
+[00:22:58] are
+[00:22:59] going through the training this queue
+[00:23:00] doesn't affect you as much it still
+[00:23:01] affects you of course but not as much
+[00:23:03] because you can continue to use NPI for
+[00:23:06] uh weight adjustments between machines
+[00:23:08] are um and then the tensor board related
+[00:23:12] visualization of the front end um that
+[00:23:15] is something you cannot do much about
+[00:23:16] with horo you have to figure out some
+[00:23:18] other some other examples for it some of
+[00:23:20] the ways of solving it so the last
+[00:23:22] example of the the last challenge that
+[00:23:25] we saw was uh deep Lear ex coding on Big
+[00:23:28] Data so that's what we spend time on as
+[00:23:30] part of The Next Period
