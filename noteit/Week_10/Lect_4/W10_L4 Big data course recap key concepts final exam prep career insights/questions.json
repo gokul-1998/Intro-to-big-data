@@ -1,0 +1,815 @@
+{
+  "version": 1,
+  "unit_id": "unit_435ba408",
+  "questions": [
+    {
+      "id": "q_01",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations",
+      "timestamp_seconds": 216,
+      "question": "Beyond the 3 Vs (Velocity, Variety, Volume) and 1 C (Complexity), how does the instructor practically define Big Data?",
+      "options": [
+        "Being able to deal with any type of data, at any point in time, with any tool of your choice",
+        "Using strictly relational SQL tables stored on a single high-RAM server",
+        "Replacing all classical statistics with deep neural networks",
+        "Storing raw logs indefinitely without any analytical consumption"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Being able to deal with any type of data, at any point in time, with any tool of your choice"
+      ],
+      "explanation": "At [03:21]–[04:03], the instructor emphasizes that Big Data is more than the 3 Vs + 1 C—it is achieving the flexibility and power to handle any type of data, at any time, with any tool of choice."
+    },
+    {
+      "id": "q_02",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations",
+      "timestamp_seconds": 322,
+      "question": "The foundational algorithmic concept behind tackling massive datasets across data prep, ML, and deep learning is ____ and conquer.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "divide"
+      ],
+      "explanation": "At [05:15]–[06:05], the lecture identifies divide and conquer as the foundational concept of Big Data—splitting problems across cluster machines for local answers, then conquering them into a final answer."
+    },
+    {
+      "id": "q_03",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations",
+      "timestamp_seconds": 380,
+      "question": "Why does the equivalence between hashing and sorting matter in practice?",
+      "options": [
+        "When an in-memory hashing pipeline runs out of RAM, you can achieve the equivalent result using disk-based sorting",
+        "Sorting uses less CPU than hashing in every single workload regardless of size",
+        "Hashing eliminates the need for cluster networking during shuffles",
+        "Sorting automatically guarantees end-to-end exactly-once streaming delivery"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "When an in-memory hashing pipeline runs out of RAM, you can achieve the equivalent result using disk-based sorting"
+      ],
+      "explanation": "At [06:06]–[06:53], the instructor explains that hashing and sorting produce equivalent outputs, so storing data on disk with a sorting mechanism removes the strict RAM limit of in-memory hashing."
+    },
+    {
+      "id": "q_04",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations",
+      "timestamp_seconds": 269,
+      "question": "What does the instructor say you must do with the 2 meaningful experiments out of 10 in a data science project?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Take them into production so their outputs influence real-world actions and create impact."
+      ],
+      "explanation": "At [04:18]–[05:14], the instructor notes that 8 of 10 experiments may fail, but the 2 meaningful ones must reach production to produce outputs that drive real-world actions."
+    },
+    {
+      "id": "q_05",
+      "question_type": "msq",
+      "difficulty": "advanced",
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations",
+      "timestamp_seconds": 134,
+      "question": "Which statements accurately reflect the instructor's framing of Big Data and this course?",
+      "options": [
+        "Big Data is a collection of tools, technologies, and concepts enabling analytics at large scale",
+        "Big Data exists inside Cloud-Native design principles and public cloud services rather than in a vacuum",
+        "Divide and conquer applies to data engineering, data preparation, ML, and deep learning alike",
+        "Big Data fundamentally eliminates the need for experimentation in data science"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Big Data is a collection of tools, technologies, and concepts enabling analytics at large scale",
+        "Big Data exists inside Cloud-Native design principles and public cloud services rather than in a vacuum",
+        "Divide and conquer applies to data engineering, data preparation, ML, and deep learning alike"
+      ],
+      "explanation": "Big Data is framed as an enabling toolkit inside cloud-native environments, with divide and conquer applying across engineering and modeling. Experimentation (where most attempts fail) remains necessary."
+    },
+    {
+      "id": "q_06",
+      "question_type": "matching",
+      "difficulty": "beginner",
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)",
+      "timestamp_seconds": 469,
+      "question": "Match each public cloud service model to what it provides as described in the lecture.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "IaaS",
+          "right": "Virtual machines and raw hardware"
+        },
+        {
+          "left": "PaaS",
+          "right": "Ready-to-use databases, Spark environments, and serverless runtimes"
+        },
+        {
+          "left": "SaaS",
+          "right": "Verticalized packaged unit merging business app, data, software, and infra"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "At [07:49]–[08:43], IaaS provides VMs/hardware, PaaS provides ready-to-use databases and Big Data/Spark environments, and SaaS delivers a fully verticalized business application stack."
+    },
+    {
+      "id": "q_07",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)",
+      "timestamp_seconds": 548,
+      "question": "In real-world industry work, engineers typically spend about 80 to 90 percent of their time on ____ Big Data platforms.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "PaaS"
+      ],
+      "explanation": "At [09:08]–[09:19], the lecture states engineers spend 80–90% of their real-world time on PaaS Big Data platforms because they balance operational overhead against coding flexibility."
+    },
+    {
+      "id": "q_08",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)",
+      "timestamp_seconds": 563,
+      "question": "When would a Big Data engineer typically need to work at the IaaS layer rather than PaaS?",
+      "options": [
+        "When building a data platform itself rather than just coding pipelines on top of one",
+        "Whenever reading CSV files into a PySpark DataFrame",
+        "Whenever using MLflow to log model metrics",
+        "When querying a pre-packaged verticalized business application"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "When building a data platform itself rather than just coding pipelines on top of one"
+      ],
+      "explanation": "At [09:23]–[09:28], the instructor notes that PaaS covers most pipeline needs unless you work in developing a platform yourself, in which case you may have to go deeper into IaaS."
+    },
+    {
+      "id": "q_09",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)",
+      "timestamp_seconds": 438,
+      "question": "Which Cloud-Native design attributes are clearly named in the transcript as enabling scalable Big Data software?",
+      "options": [
+        "Manageability",
+        "Observability / traceability",
+        "Manual on-premise tape backup",
+        "Single-threaded local execution"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Manageability",
+        "Observability / traceability"
+      ],
+      "explanation": "At [07:18]–[07:26], the instructor explicitly names manageability and observability/traceability (with the middle term garbled in the auto-transcript around [07:20]) as pillars enabling cloud scaling at massive volume and velocity."
+    },
+    {
+      "id": "q_10",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)",
+      "timestamp_seconds": 530,
+      "question": "What exact trade-off makes PaaS the preferred default over IaaS and SaaS for Big Data pipeline engineers?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "It provides the right balance between how many operational headaches you take on yourself and how much coding flexibility you give up for pipelines."
+      ],
+      "explanation": "At [08:50]–[09:06], PaaS balances operational burden (lower than IaaS) against flexibility in coding custom pipelines (higher than SaaS)."
+    },
+    {
+      "id": "q_11",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes",
+      "timestamp_seconds": 599,
+      "question": "What does CRUD stand for when analyzing how operational software modifies source databases?",
+      "options": [
+        "Create, Read, Update, Delete",
+        "Compress, Replicate, Unload, Deduplicate",
+        "Cluster, Route, Unify, Deploy",
+        "Collect, Reshape, Upload, Debug"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Create, Read, Update, Delete"
+      ],
+      "explanation": "At [09:59]–[10:18], CRUD stands for Create, Read, Update, Delete, and how these operations manifest in the source database determines the quality of extracted data."
+    },
+    {
+      "id": "q_12",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes",
+      "timestamp_seconds": 635,
+      "question": "Because JSON and XML are hierarchical formats, analysts often need to perform ____ and flattening to turn them into relational rows and columns.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "shredding"
+      ],
+      "explanation": "At [10:32]–[10:39], hierarchical formats like JSON or XML require shredding and flattening."
+    },
+    {
+      "id": "q_13",
+      "question_type": "mcq",
+      "difficulty": "intermediate",
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes",
+      "timestamp_seconds": 686,
+      "question": "When is Change Data Capture (CDC) especially useful according to the lecture?",
+      "options": [
+        "When legacy source systems update tables in place without keeping version history (no SCD Type 2)",
+        "When replacing Spark SQL with static spreadsheets",
+        "When training a deep learning model across multiple GPUs",
+        "When flattening an XML schema that never changes"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "When legacy source systems update tables in place without keeping version history (no SCD Type 2)"
+      ],
+      "explanation": "At [11:26]–[11:43], CDC helps capture changes from older source systems that perform in-place updates without storing versions like SCD Type 2."
+    },
+    {
+      "id": "q_14",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes",
+      "timestamp_seconds": 768,
+      "question": "How does the instructor practically define a Data Lake for analytics?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "A snapshot of all the different sources of data, serving business analytics needs."
+      ],
+      "explanation": "At [12:48]–[13:25], the instructor notes that a data lake does not exist merely to store data; practically, an analytical data lake is a snapshot across all distinct source systems."
+    },
+    {
+      "id": "q_15",
+      "question_type": "msq",
+      "difficulty": "advanced",
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes",
+      "timestamp_seconds": 716,
+      "question": "Which statements accurately reflect data formats, modeling, and OLTP/OLAP in the lecture?",
+      "options": [
+        "CSV is a specification that allows flexibility in formatting rather than one rigid format",
+        "SCD Type 2 tracks historical versions directly inside a dimension table of a star schema",
+        "Outputs generated in OLAP must be brought back into OLTP applications to create real-world impact",
+        "OLAP and OLTP are completely isolated and should never exchange data"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "CSV is a specification that allows flexibility in formatting rather than one rigid format",
+        "SCD Type 2 tracks historical versions directly inside a dimension table of a star schema",
+        "Outputs generated in OLAP must be brought back into OLTP applications to create real-world impact"
+      ],
+      "explanation": "At [10:53]–[12:45], CSV allows spec variations, SCD Type 2 versions dimension rows, and OLAP outputs must return to OLTP apps to influence software actions."
+    },
+    {
+      "id": "q_16",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Hadoop Legacy and Apache Spark Architecture",
+      "timestamp_seconds": 871,
+      "question": "What metaphor does the instructor use to describe Apache Spark's versatility?",
+      "options": [
+        "A Swiss Army knife",
+        "A single-purpose hammer",
+        "A filing cabinet",
+        "A spreadsheet macro"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "A Swiss Army knife"
+      ],
+      "explanation": "At [14:20]–[14:34], the instructor explicitly advises thinking of Spark not as a hammer looking for nails, but as a Swiss Army knife."
+    },
+    {
+      "id": "q_17",
+      "question_type": "msq",
+      "difficulty": "beginner",
+      "topic": "Hadoop Legacy and Apache Spark Architecture",
+      "timestamp_seconds": 845,
+      "question": "Which legacy Hadoop ecosystem technologies are explicitly cited as living on in modern Big Data platforms?",
+      "options": [
+        "ZooKeeper",
+        "YARN",
+        "Midjourney",
+        "Stable Diffusion"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "ZooKeeper",
+        "YARN"
+      ],
+      "explanation": "At [14:00]–[14:10], ZooKeeper and YARN are specifically named as Hadoop components that lived on in modern Big Data platforms."
+    },
+    {
+      "id": "q_18",
+      "question_type": "matching",
+      "difficulty": "intermediate",
+      "topic": "Hadoop Legacy and Apache Spark Architecture",
+      "timestamp_seconds": 918,
+      "question": "Match each Spark programming interface to its paradigm as described in the lecture.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Python",
+          "right": "Procedural programming"
+        },
+        {
+          "left": "PySpark",
+          "right": "Functional programming"
+        },
+        {
+          "left": "Spark SQL",
+          "right": "Declarative programming"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "At [15:18]–[15:29], Spark lets you approach the same data procedurally with Python, functionally with PySpark, and declaratively with SQL."
+    },
+    {
+      "id": "q_19",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Hadoop Legacy and Apache Spark Architecture",
+      "timestamp_seconds": 985,
+      "question": "Spark compiles transformations into stages using a Directed Acyclic Graph (____) orchestrated by its schedulers.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "DAG"
+      ],
+      "explanation": "At [16:25]–[16:36], understanding the DAG and schedulers is cited as crucial for debugging mainstream Spark code."
+    },
+    {
+      "id": "q_20",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Hadoop Legacy and Apache Spark Architecture",
+      "timestamp_seconds": 975,
+      "question": "Why is the concept of a 'closure' important for Spark performance debugging?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "It distinguishes what executes in the driver program from what executes on the worker programs, which directly explains performance behavior."
+      ],
+      "explanation": "At [16:15]–[16:25], the instructor highlights closures—driver vs. worker execution—as essential for understanding a Spark program's performance."
+    },
+    {
+      "id": "q_21",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration",
+      "timestamp_seconds": 1127,
+      "question": "Between ETL and ELT, which pattern does the lecture state dominates the world of Big Data?",
+      "options": [
+        "ELT (Extract, Load, Transform)",
+        "ETL (Extract, Transform, Load)",
+        "Neither; Big Data prohibits transformations",
+        "Manual copy-pasting in spreadsheets"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "ELT (Extract, Load, Transform)"
+      ],
+      "explanation": "At [18:47]–[18:56], the lecture explicitly notes that in the world of Big Data, everything is effectively ELT."
+    },
+    {
+      "id": "q_22",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration",
+      "timestamp_seconds": 1117,
+      "question": "Which three notions of time are called out as one of the most common sources of confusion in real-world pipelines?",
+      "options": [
+        "Business time",
+        "Event time",
+        "Operational time",
+        "Compile time"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Business time",
+        "Event time",
+        "Operational time"
+      ],
+      "explanation": "At [18:30]–[18:44], the three critical notions of time are business time, event time, and operational time."
+    },
+    {
+      "id": "q_23",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration",
+      "timestamp_seconds": 1061,
+      "question": "Why does the instructor recommend adopting standardized ETL transformation patterns instead of relying on ad-hoc notebooks plus future documentation?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Because documentation always suffers in practice, whereas standardized transformation patterns create structured, readable, self-documenting pipelines upfront."
+      ],
+      "explanation": "At [17:26]–[18:19], custom notebooks are hard for others to understand and documentation inevitably falls behind; standardized patterns give consistency upfront."
+    },
+    {
+      "id": "q_24",
+      "question_type": "fill_blank",
+      "difficulty": "beginner",
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration",
+      "timestamp_seconds": 1144,
+      "question": "A ____ connects pipeline steps together and orchestrates dependencies across jobs.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "scheduler"
+      ],
+      "explanation": "At [19:01]–[19:12], a scheduler rounds off the ETL/ELT workflow by orchestrating and coordinating dependencies."
+    },
+    {
+      "id": "q_25",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration",
+      "timestamp_seconds": 1159,
+      "question": "Which advanced real-world ETL scenario does the instructor specifically urge students to read up on in the Spark documentation?",
+      "options": [
+        "Late-arriving data",
+        "Writing BIOS firmware for NVMe drives",
+        "Building custom TCP congestion control",
+        "Replacing SQL with regular expressions"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Late-arriving data"
+      ],
+      "explanation": "At [19:13]–[19:33], the instructor identifies late-arriving data as one of the most common real-world scenarios and recommends Spark's documentation on it."
+    },
+    {
+      "id": "q_26",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases",
+      "timestamp_seconds": 1256,
+      "question": "What does the acronym NoSQL actually stand for, as clarified in the lecture?",
+      "options": [
+        "Not Only SQL",
+        "No SQL Allowed",
+        "Normalized SQL",
+        "Native Object SQL"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Not Only SQL"
+      ],
+      "explanation": "At [20:55]–[21:06], NoSQL means 'Not Only SQL', and in practice most NoSQL databases actually support SQL-based querying as well."
+    },
+    {
+      "id": "q_27",
+      "question_type": "msq",
+      "difficulty": "intermediate",
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases",
+      "timestamp_seconds": 1232,
+      "question": "Which SQL tools are highlighted for understanding what the cost-based optimizer (CBO) does behind the scenes on large-scale joins?",
+      "options": [
+        "EXPLAIN",
+        "ANALYZE",
+        "DROP TABLE",
+        "TRUNCATE"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "EXPLAIN",
+        "ANALYZE"
+      ],
+      "explanation": "At [20:28]–[20:44], EXPLAIN and ANALYZE statements are highlighted as essential tools for inspecting CBO query plans."
+    },
+    {
+      "id": "q_28",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases",
+      "timestamp_seconds": 1203,
+      "question": "When joining two datasets on keys that do not naturally exist in source tables, engineers often create a ____ key or reference key.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "surrogate"
+      ],
+      "explanation": "At [20:03]–[20:16], joins use existing primary/foreign keys or newly created surrogate/reference keys."
+    },
+    {
+      "id": "q_29",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases",
+      "timestamp_seconds": 1267,
+      "question": "Why should data scientists know the four types of NoSQL databases even if they never query them directly during experimentation?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Because integrating data science model outputs back from OLAP into modern OLTP software stacks typically writes into some type of NoSQL database."
+      ],
+      "explanation": "At [21:07]–[21:38], understanding the four NoSQL varieties lets you plan OLAP-to-OLTP integrations necessary for real-world model impact."
+    },
+    {
+      "id": "q_30",
+      "question_type": "mcq",
+      "difficulty": "advanced",
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases",
+      "timestamp_seconds": 1217,
+      "question": "Why do joins require special care in Big Data SQL compared to small single-database tables?",
+      "options": [
+        "At large scale, poorly planned joins can easily degrade performance severely without inspecting the optimizer plan",
+        "SQL joins cannot use primary or foreign keys in distributed engines",
+        "Cost-based optimizers disable themselves on tables over 1,000 rows",
+        "Spark SQL only supports Cartesian cross joins"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "At large scale, poorly planned joins can easily degrade performance severely without inspecting the optimizer plan"
+      ],
+      "explanation": "At [20:17]–[20:44], large-scale joins can quickly go wrong performance-wise, making EXPLAIN/ANALYZE and Spark SQL optimizations critical."
+    },
+    {
+      "id": "q_31",
+      "question_type": "matching",
+      "difficulty": "beginner",
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures",
+      "timestamp_seconds": 1489,
+      "question": "Match each Google Cloud PaaS streaming service to its open-source equivalent covered in the course.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Google Cloud Pub/Sub",
+          "right": "Apache Kafka"
+        },
+        {
+          "left": "Google Cloud Dataflow",
+          "right": "Apache Spark Streaming (Structured Streaming)"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "At [24:42]–[25:13], the lecture explicitly maps Google's Pub/Sub + Dataflow to the open-source pair Kafka + Spark Streaming (especially Structured Streaming)."
+    },
+    {
+      "id": "q_32",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures",
+      "timestamp_seconds": 1413,
+      "question": "Which streaming delivery guarantee is typically the de facto standard because it avoids the higher cost of full end-to-end coordination?",
+      "options": [
+        "At-least-once semantics",
+        "Exactly-once semantics",
+        "At-most-never semantics",
+        "Zero-checkpoint semantics"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "At-least-once semantics"
+      ],
+      "explanation": "At [23:33]–[23:55], at-least-once semantics is usually the de facto standard, while exactly-once involves substantially more effort, runtime cost, and state-sync complexity."
+    },
+    {
+      "id": "q_33",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures",
+      "timestamp_seconds": 1344,
+      "question": "Continuously advancing streaming state into new versions quickly without mutating in place is called the ____ Potato Principle.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Hot"
+      ],
+      "explanation": "At [22:17]–[22:32], the Hot Potato Principle keeps state moving quickly into new versions without heavy in-place updates."
+    },
+    {
+      "id": "q_34",
+      "question_type": "msq",
+      "difficulty": "advanced",
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures",
+      "timestamp_seconds": 1454,
+      "question": "Which cooperating technology trios are explicitly cited as supporting end-to-end exactly-once streaming semantics?",
+      "options": [
+        "Kafka + Spark Streaming + NoSQL databases",
+        "Kafka + Spark Streaming + Kafka",
+        "CSV files + Email + Spreadsheets",
+        "Single-node Pandas + Local JSON + Print statements"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Kafka + Spark Streaming + NoSQL databases",
+        "Kafka + Spark Streaming + Kafka"
+      ],
+      "explanation": "At [24:14]–[24:34], cooperating source, engine, and sink systems—specifically Kafka + Spark Streaming + NoSQL or Kafka + Spark Streaming + Kafka—enable end-to-end exactly-once guarantees."
+    },
+    {
+      "id": "q_35",
+      "question_type": "flashcard",
+      "difficulty": "intermediate",
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures",
+      "timestamp_seconds": 1535,
+      "question": "Why does the lecture call 'layering data in Kafka topics and reading with Spark Streaming' a repeat pattern?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Because once you deploy ML models to production, real-time scoring is usually executed inside a streaming pipeline consuming from Kafka with Spark Structured Streaming."
+      ],
+      "explanation": "At [25:21]–[25:48], the instructor stresses that production ML scoring typically runs as part of a Kafka + Spark Structured Streaming pipeline."
+    },
+    {
+      "id": "q_36",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale",
+      "timestamp_seconds": 1569,
+      "question": "How does cluster ML on Spark differ in execution model from conventional single-machine ML?",
+      "options": [
+        "Single-machine ML uses shared memory; Spark uses shared-nothing massively parallel / data-parallel execution",
+        "Single-machine ML uses shared-nothing; Spark requires all workers to share one physical RAM chip",
+        "Spark MLlib runs exclusively on one CPU core without parallelization",
+        "Single-machine ML cannot run classical algorithms like logistic regression"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Single-machine ML uses shared memory; Spark uses shared-nothing massively parallel / data-parallel execution"
+      ],
+      "explanation": "At [26:09]–[26:23], single-machine ML uses shared memory while Spark uses shared-nothing data-parallel cluster execution."
+    },
+    {
+      "id": "q_37",
+      "question_type": "msq",
+      "difficulty": "beginner",
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale",
+      "timestamp_seconds": 1626,
+      "question": "Which core Spark MLlib concepts and helpers are recapped in the lecture?",
+      "options": [
+        "Pipelines",
+        "Transformers and Estimators",
+        "Auto-tuners and AutoML concepts",
+        "BIOS overclocking profiles"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Pipelines",
+        "Transformers and Estimators",
+        "Auto-tuners and AutoML concepts"
+      ],
+      "explanation": "At [27:02]–[27:25], MLlib foundations include Pipelines, Transformers, Estimators, auto-tuners, and AutoML concepts."
+    },
+    {
+      "id": "q_38",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale",
+      "timestamp_seconds": 1767,
+      "question": "In large-scale deep learning, optimizing the most expensive hardware resource means carefully managing ____ utilization.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "GPU"
+      ],
+      "explanation": "At [29:20]–[29:33], the instructor states that deep learning at scale requires optimizing the most expensive resource: GPUs."
+    },
+    {
+      "id": "q_39",
+      "question_type": "matching",
+      "difficulty": "intermediate",
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale",
+      "timestamp_seconds": 1781,
+      "question": "Match each complementary tool mentioned alongside Spark to its role in the lecture.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "Horovod",
+          "right": "Distributed deep learning training across GPUs complementing Spark"
+        },
+        {
+          "left": "MLflow",
+          "right": "Tracking/monitoring pipelines for DL, ML, and general data engineering"
+        },
+        {
+          "left": "Spark MLlib",
+          "right": "Distributed classical ML library with Pipelines, Transformers, and Estimators"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "At [26:56]–[29:58], Spark MLlib provides distributed ML Pipelines, Horovod ('hard award' in transcript) aids distributed DL training, and MLflow handles pipeline/experiment tracking."
+    },
+    {
+      "id": "q_40",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale",
+      "timestamp_seconds": 1807,
+      "question": "What three components were stitched together in the Week 10 capstone-style example/assignment?",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Streaming, pre-trained deep learning models, and an end-to-end ML pipeline."
+      ],
+      "explanation": "At [30:01]–[30:22], the instructor recaps putting together streaming + pre-trained deep learning models stitched inside an ML pipeline."
+    },
+    {
+      "id": "q_41",
+      "question_type": "msq",
+      "difficulty": "beginner",
+      "topic": "Day-to-Day Career Reality, Production Workflow, and Final Exam Prep",
+      "timestamp_seconds": 2106,
+      "question": "Which three areas form the exact combination that will be tested in the final exam?",
+      "options": [
+        "Data engineering",
+        "Model building / model scoring",
+        "Streaming",
+        "Custom Linux kernel compilation"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "Data engineering",
+        "Model building / model scoring",
+        "Streaming"
+      ],
+      "explanation": "At [34:57]–[35:29], the instructor explicitly identifies data engineering, model building/scoring, and streaming as the three focus areas for the final exam."
+    },
+    {
+      "id": "q_42",
+      "question_type": "mcq",
+      "difficulty": "beginner",
+      "topic": "Day-to-Day Career Reality, Production Workflow, and Final Exam Prep",
+      "timestamp_seconds": 1839,
+      "question": "Why does the instructor say data scientists and ML engineers must understand data engineering well?",
+      "options": [
+        "So they can control or advise on formats, data quality, extraction, and transformations rather than being helplessly dependent on others",
+        "Because data science models no longer need feature engineering",
+        "Because data engineering replaces version control and testing",
+        "Because cloud providers refuse to store data without manual SQL scripts"
+      ],
+      "pairs": [],
+      "correct_answers": [
+        "So they can control or advise on formats, data quality, extraction, and transformations rather than being helplessly dependent on others"
+      ],
+      "explanation": "At [30:39]–[31:22], you will do significant data engineering in practice—or must understand it to advise from a position of strength on formats, quality, extraction, and transformations."
+    },
+    {
+      "id": "q_43",
+      "question_type": "fill_blank",
+      "difficulty": "intermediate",
+      "topic": "Day-to-Day Career Reality, Production Workflow, and Final Exam Prep",
+      "timestamp_seconds": 2002,
+      "question": "Curated intermediate data-mart views reused across ML experiments and production models are saved in a ____ Store.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "Feature"
+      ],
+      "explanation": "At [33:22]–[33:28], the lecture highlights using a Feature Store to store intermediate data-mart views/features created for data science experiments."
+    },
+    {
+      "id": "q_44",
+      "question_type": "matching",
+      "difficulty": "intermediate",
+      "topic": "Day-to-Day Career Reality, Production Workflow, and Final Exam Prep",
+      "timestamp_seconds": 1987,
+      "question": "Match each production MLOps tool or practice to its role in the end-to-end workflow.",
+      "options": [],
+      "pairs": [
+        {
+          "left": "MLflow",
+          "right": "Track repeated pipeline iterations and monitor data drift"
+        },
+        {
+          "left": "GitHub",
+          "right": "Version control code and promote the right build from staging to production"
+        },
+        {
+          "left": "Feature Store",
+          "right": "Persist reusable intermediate data-mart feature views"
+        },
+        {
+          "left": "Observability & traceability",
+          "right": "Distinguish functional model errors from technical pipeline failures"
+        }
+      ],
+      "correct_answers": [],
+      "explanation": "At [32:44]–[34:39], the workflow ties together MLflow, GitHub, Feature Store, artifact deployment (pickle/JAR/API), batch vs. streaming scoring, and observability/traceability."
+    },
+    {
+      "id": "q_45",
+      "question_type": "flashcard",
+      "difficulty": "advanced",
+      "topic": "Day-to-Day Career Reality, Production Workflow, and Final Exam Prep",
+      "timestamp_seconds": 1926,
+      "question": "Describe the instructor's pragmatic decision check before moving a model-building workload onto a distributed cluster.",
+      "options": [],
+      "pairs": [],
+      "correct_answers": [
+        "First check if it fits on a single machine (choosing CPU vs. GPU and classical ML vs. deep learning); only branch out to a cluster and Big Data tools if the dataset is too large for single-machine multi-core execution."
+      ],
+      "explanation": "At [31:53]–[32:43], the lecture advises starting with the single-machine question and branching out to a cluster only when data outgrows one machine's capacity."
+    }
+  ]
+}

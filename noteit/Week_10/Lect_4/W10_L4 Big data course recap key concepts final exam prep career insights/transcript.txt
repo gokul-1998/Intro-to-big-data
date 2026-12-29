@@ -1,0 +1,910 @@
+[00:00:00] foreign
+[00:00:03] [Music]
+[00:00:14] course
+[00:00:23] hopefully you've managed to stay on uh
+[00:00:27] till this moment
+[00:00:28] going through the 10 weeks of lectures
+[00:00:32] on Big Data so the construct of this
+[00:00:36] course is such that
+[00:00:37] we wanted to get the students who take
+[00:00:41] this course
+[00:00:42] introduced to practical aspects of
+[00:00:45] analytics at large scale
+[00:00:47] Big Data turns out to be
+[00:00:49] like you've looked at the earlier
+[00:00:52] classes just a tool right or a
+[00:00:55] collection of tools and Technologies and
+[00:00:57] Concepts
+[00:00:58] which enable you to do the analytics
+[00:01:00] that you need at large scale
+[00:01:02] and the reason you do the analytics at
+[00:01:04] class scale is because most of the real
+[00:01:07] world systems that you see today are all
+[00:01:10] massive Data Systems right because
+[00:01:14] that's how the impact is and that's
+[00:01:15] where the uh you know Common
+[00:01:19] um touch points are for many of the
+[00:01:22] Practical services that we use in our
+[00:01:24] daily lives
+[00:01:26] so uh I believe we have actually
+[00:01:29] actually gone ahead and done Justice to
+[00:01:32] a lot of the different concepts of Big
+[00:01:35] Data here
+[00:01:37] so in this video we'll recap some of the
+[00:01:39] key Concepts and then towards the end
+[00:01:41] I'll also touch upon what is actually
+[00:01:45] going to be important for you to
+[00:01:48] be really thorough with especially from
+[00:01:51] a perspective of the final exam but also
+[00:01:53] from the point of view of what you might
+[00:01:56] end up using on a daily basis if you
+[00:01:58] choose to pursue a career
+[00:02:00] as an ml engineer or as a data scientist
+[00:02:03] in a big company which has lots of data
+[00:02:06] or as a data engineer
+[00:02:09] who ends up working with the data
+[00:02:11] pipelines all the time
+[00:02:14] um so we've also gone through the
+[00:02:18] associated
+[00:02:19] um
+[00:02:20] aspects of cloud-based Technologies
+[00:02:24] and and that was actually quite uh
+[00:02:27] important for us to become aware of
+[00:02:29] because big data does not exist in a
+[00:02:32] vacuum it exists very much as part of
+[00:02:35] uh Cloud native design principles at the
+[00:02:38] minimum
+[00:02:39] and uh even from a practical standpoint
+[00:02:44] um exists in the cloud
+[00:02:47] especially with public cloud services
+[00:02:49] that make it very easy for engineers
+[00:02:52] like us to build big data pipelines so
+[00:02:55] uh understanding Cloud was also part and
+[00:02:58] parcel of the learning objectives of
+[00:03:00] this course and I believe we have
+[00:03:03] actually had a very good understanding
+[00:03:04] of it not just theoretically but also
+[00:03:06] with the assignments that have been
+[00:03:08] administered on a weekly basis where you
+[00:03:12] had to actually log into the cloud and
+[00:03:15] do your assignments on the services
+[00:03:18] there
+[00:03:21] okay so just to recap from the beginning
+[00:03:24] of the notion of big data was something
+[00:03:28] that we spent quite a bit of time on
+[00:03:30] so this was pertaining to
+[00:03:33] the fact that big data is not just about
+[00:03:36] the three vs which is velocity variety
+[00:03:39] and volume
+[00:03:40] or the three wheels and one C which is
+[00:03:43] the complexity
+[00:03:44] but it's much more than that it's being
+[00:03:47] able to deal with
+[00:03:49] the
+[00:03:51] the right type of any any type of data
+[00:03:54] at any point in time with any tool of
+[00:03:56] your choice
+[00:03:57] but so if you're able to get to that
+[00:03:59] level of flexibility and Power
+[00:04:03] that to me is Big Data
+[00:04:05] but nevertheless we kept coming back to
+[00:04:08] this concept of velocity variety and
+[00:04:11] volume throughout the course in various
+[00:04:13] forms because those were easy to
+[00:04:16] understand Concepts
+[00:04:18] we also look at why is Big Data really
+[00:04:22] not changing anything materially in
+[00:04:25] terms of
+[00:04:26] the motivation for data science which is
+[00:04:29] you have to have real world impact you
+[00:04:32] have to make actions predicated on the
+[00:04:37] models that you produce the outcomes
+[00:04:39] that you produce from those models
+[00:04:41] so don't just do data science for
+[00:04:44] experimentation say that's necessary you
+[00:04:47] might do 10 experiments and you find
+[00:04:49] that eight of them are failed because
+[00:04:51] they don't produce anything meaningful
+[00:04:52] but the two remaining experiments which
+[00:04:55] are producing something meaningful
+[00:04:58] um you have to take it to the logical
+[00:04:59] point of conclusion which is making it
+[00:05:02] run in production and producing
+[00:05:05] actions or producing
+[00:05:08] outputs that influence actions that's
+[00:05:12] what makes it uh impactful in the real
+[00:05:14] world
+[00:05:15] okay so we then Dove deeper into
+[00:05:20] the foundational concept of big data
+[00:05:22] which was divide and conquer and how
+[00:05:25] every problem statement that you need to
+[00:05:27] tackle uh with massive data comes down
+[00:05:31] to how you can break down the bigger
+[00:05:33] problem statement into smaller problems
+[00:05:34] that you execute on a cluster of
+[00:05:37] machines to get local answers and then
+[00:05:40] you conquer those results with a common
+[00:05:43] process that runs on a
+[00:05:45] single master or maybe again distributed
+[00:05:48] back to the workers to get the final
+[00:05:49] answer so that divide and conquer turns
+[00:05:52] out to be like a fundamental concept
+[00:05:53] across a variety of different things not
+[00:05:56] just for great engineering or data
+[00:05:58] preparation but also for machine
+[00:06:00] learning itself right and deep learning
+[00:06:02] also that we saw throughout the course
+[00:06:06] then we've spent some time comparing
+[00:06:09] what you can do with hashing what you
+[00:06:11] can do with sorting uh and spoke about
+[00:06:14] how the two are equivalent and that is a
+[00:06:17] again a fundamental concept to
+[00:06:19] understand because every time you find
+[00:06:20] yourself in practice running out of
+[00:06:23] memory
+[00:06:24] right remember that
+[00:06:26] you can choose to implement the same
+[00:06:29] algorithm or the same uh engineering
+[00:06:32] Pipeline with more storage of data on
+[00:06:36] the disk which uses a sorting mechanism
+[00:06:40] that way you don't have to be limited by
+[00:06:42] memory
+[00:06:43] so that's a practical way to look at
+[00:06:46] applying this you know understanding
+[00:06:49] that both both are doing the same thing
+[00:06:50] hashing and sorting of data are
+[00:06:53] producing the same equivalent output
+[00:06:58] um okay so then uh
+[00:07:00] we then moved on to actually looking at
+[00:07:03] the cloud there are many you know
+[00:07:06] fundamental concepts in the cloud but
+[00:07:09] the key is actually Cloud native and we
+[00:07:12] spent some time looking at why Cloud
+[00:07:14] native is important and what cloud
+[00:07:16] native comprises of right which is
+[00:07:18] manageability
+[00:07:20] is and then
+[00:07:23] observability or traceability so if you
+[00:07:26] have these three then your software can
+[00:07:29] be easily put on the cloud as well as
+[00:07:32] scaled up as well as
+[00:07:34] you know apply that um cutting at scale
+[00:07:37] with real-time kind of latency is at a
+[00:07:40] massive volume very high velocity etc
+[00:07:42] etc so if there is a natural fit between
+[00:07:44] Cloud native design and big data is one
+[00:07:47] of the things we looked at with an
+[00:07:48] example
+[00:07:49] uh then we looked at the different
+[00:07:52] services available as part of public
+[00:07:54] Cloud
+[00:07:55] namely starting off with infrastructure
+[00:07:58] as a service which provides virtual
+[00:08:00] machines and Hardware then platform as a
+[00:08:03] service which provides ready to use
+[00:08:05] databases or you know Big Data execution
+[00:08:10] environments spark execution
+[00:08:11] environments Etc or specifically when
+[00:08:14] serverless for that matter
+[00:08:16] and then on top of it we also have this
+[00:08:20] fully vertical stack that we took a look
+[00:08:24] at which was software as a service which
+[00:08:26] merges the business application with the
+[00:08:29] data
+[00:08:30] with the functional part of the software
+[00:08:33] with the non-functional part of the
+[00:08:34] software within the the cloud
+[00:08:36] infrastructure itself all of that is
+[00:08:38] verticalized as a packaged unit which
+[00:08:41] solves a specific problem which is SAS
+[00:08:43] we looked at the pros and cons of each
+[00:08:46] of this
+[00:08:47] and how as engineers
+[00:08:50] you would end up typically using the
+[00:08:52] past version of Big Data execution
+[00:08:54] environments because that is the right
+[00:08:56] balance in terms of
+[00:08:58] you know how much you take on as
+[00:09:00] operational headaches yourself versus
+[00:09:03] how much flexibility you let go when
+[00:09:06] coding up your own pipelines so in
+[00:09:08] practice you might find 80 to 90 of your
+[00:09:11] time in real world you spend on past Big
+[00:09:15] Data platforms and that's perfectly fine
+[00:09:17] and you know if you know that well
+[00:09:19] that's that's going to service you or
+[00:09:20] most of it needs
+[00:09:23] um that's unless you work in developing
+[00:09:25] a platform yourself in which case you
+[00:09:26] want to you might have to go deeper like
+[00:09:28] infrastructure as a service as well
+[00:09:31] okay then we then started to look at um
+[00:09:36] the different types of data so that's
+[00:09:38] that was more like a primer on
+[00:09:40] um data formats and data Organization
+[00:09:43] principles
+[00:09:45] not completely you know specific to Big
+[00:09:48] Data but more generally focused on the
+[00:09:51] origins of data right how does
+[00:09:54] um you know how does a software get
+[00:09:56] designed
+[00:09:57] um and how does a software actually
+[00:09:59] store data internally the notion of crud
+[00:10:02] right create read update delete uh
+[00:10:05] operations that happen on the data and
+[00:10:07] the way the operations are manifested in
+[00:10:10] the source database uh all of those play
+[00:10:12] a critical role in the extent
+[00:10:16] to which you can get good quality data
+[00:10:18] from The Source system uh we spoke about
+[00:10:21] how the
+[00:10:23] um the files that you might get
+[00:10:26] um could be either flat right which is
+[00:10:29] like a relational format no nesting
+[00:10:31] um
+[00:10:32] and or could be hierarchical
+[00:10:35] hierarchical is Json or XML in which
+[00:10:37] case you might need to do things like
+[00:10:39] shredding and flattening
+[00:10:41] um specifically we spend some time on
+[00:10:42] the CSV format and that's important to
+[00:10:44] know because in practice you're going to
+[00:10:46] get a lot of data which is CSV data
+[00:10:48] which is easy to visualize as a
+[00:10:49] spreadsheet rows and columns but pay
+[00:10:53] attention to the format CSV is not just
+[00:10:55] one type of format it's actually a
+[00:10:56] specification which allows for some
+[00:10:59] flexibility in the formats itself
+[00:11:02] um the way the software uses data also
+[00:11:05] pertains to the data model right apart
+[00:11:07] from the way that it has changed the
+[00:11:09] data model uh could be like a star
+[00:11:11] schema which has facts and dimensions
+[00:11:13] the dimensions themselves could be
+[00:11:15] having
+[00:11:17] um versions tracked as part of the table
+[00:11:19] itself in which case it's called as a
+[00:11:21] slowly changing Dimension type 2 or a CD
+[00:11:23] type 2 so that's an important concept
+[00:11:25] you have to understand
+[00:11:26] then we talked about change data capture
+[00:11:29] which becomes like a useful tool in case
+[00:11:32] you find yourself dealing with
+[00:11:35] Source systems which are old where the
+[00:11:38] updates to the tables have been
+[00:11:39] happening in place without storing
+[00:11:41] versions without an SCD type 2.
+[00:11:44] then we've looked at um essentially the
+[00:11:49] breakdown of the landscape of data
+[00:11:51] Technologies uh data storage
+[00:11:54] Technologies I should say so starting
+[00:11:56] off from oltp which is the online
+[00:11:58] transaction processing systems which is
+[00:12:00] the database behind software
+[00:12:02] applications
+[00:12:03] then the other end of the spectrum is
+[00:12:07] olab which is online analytical
+[00:12:09] processing systems which is where
+[00:12:11] bulk of your time is typically going to
+[00:12:13] get spent but in practice keep in mind
+[00:12:15] that in order to create impact in the
+[00:12:17] real world whatever you do in all app
+[00:12:20] right the using models and data lakes
+[00:12:23] and stuff like that you have to bring it
+[00:12:25] back into some loyaltp application or
+[00:12:27] the other right some software
+[00:12:29] application which is consuming data from
+[00:12:31] an oltp database you'll have to plug it
+[00:12:34] into that software in some shape and
+[00:12:36] form
+[00:12:37] thank you sorry even though so these are
+[00:12:40] two different sets of Technologies they
+[00:12:42] are closely intermingled and you have to
+[00:12:45] you know understand this
+[00:12:48] uh yeah then we defined what a data Lake
+[00:12:51] was and that's crucial to you know
+[00:12:53] understand because there are many
+[00:12:54] definitions of data Lakes it's not clear
+[00:12:56] that one is better than the other and
+[00:12:58] I'm not saying what I'm proposing is
+[00:13:00] actually the best either but it's
+[00:13:01] practical because ultimately the data
+[00:13:04] Lake does not exist just to store data
+[00:13:06] right it exists to serve needs of the
+[00:13:09] business when it wants to do analytics
+[00:13:11] so what does the data Lake for analytics
+[00:13:13] look like it looks like a snapshot of
+[00:13:17] all the different sources of data
+[00:13:19] that is in a sense is the definition of
+[00:13:23] a data Lake
+[00:13:25] okay we looked at of course how to
+[00:13:27] create snapshots as well so that was
+[00:13:28] part and parcel of
+[00:13:30] that week's lecture
+[00:13:32] then with that as the background we
+[00:13:35] started looking at
+[00:13:37] what is the most
+[00:13:39] popular
+[00:13:41] um
+[00:13:42] you know two wheeler library for big
+[00:13:44] data which was spark but before we got
+[00:13:46] into spark we just took a primer on
+[00:13:49] House Park itself evolved prior to you
+[00:13:52] know the creation of spark right the
+[00:13:53] foundational Technologies as part of
+[00:13:55] Hadoop and what it what those
+[00:13:57] Technologies were good at how some of
+[00:14:00] them lived on in the modern uh Big Data
+[00:14:03] platform as well
+[00:14:05] um like for instance zookeeper as an
+[00:14:07] example yarn is another example
+[00:14:10] then we went to spark the primer on spot
+[00:14:13] started off with just giving an overview
+[00:14:16] of the different modules and that was
+[00:14:18] important to know because
+[00:14:20] spark is not just um
+[00:14:22] like you know a hammer looking for all
+[00:14:25] kinds of nails to break out or a hammer
+[00:14:27] uh but actually it's got you should
+[00:14:31] think of it as a Swiss Army knife
+[00:14:34] [Music]
+[00:14:39] so it's got um
+[00:14:43] um data processing capability using
+[00:14:45] python or Scala or Java we focused on
+[00:14:47] python that was the by spark player
+[00:14:50] because that's what all of you are
+[00:14:52] familiar with but you could as well have
+[00:14:54] chosen to do the entire course that we
+[00:14:56] did
+[00:14:57] um using Java right or Scala for that
+[00:15:00] matter uh so that flexibility is great
+[00:15:03] then spark also has
+[00:15:06] um SQL capabilities and we looked at
+[00:15:09] that in great amount of detail in a
+[00:15:12] subsequent week of lectures and so that
+[00:15:15] gives you the ability to
+[00:15:18] go at the same data not just with
+[00:15:21] procedural programming with python or
+[00:15:23] functional programming with pi spark but
+[00:15:25] also
+[00:15:26] with declarative programming with SQL
+[00:15:29] then spark also has spark streaming we
+[00:15:32] took a look at we spent quite a bit of
+[00:15:34] time on that and like you know again you
+[00:15:36] know in a later lecture and then finally
+[00:15:38] spark as mlib and again we spent a lot
+[00:15:41] of time on that so the versatility of
+[00:15:44] spark and the foundational architecture
+[00:15:48] of spark that enables it to scale to any
+[00:15:50] volume velocity variety of data makes it
+[00:15:54] um like one of the most
+[00:15:57] um de facto options right for big data
+[00:16:00] processing so we spent a good amount of
+[00:16:03] time therefore on spark architecture
+[00:16:04] itself the notion of an rdd the notion
+[00:16:06] of a data frame
+[00:16:08] um the stages how lazy computations work
+[00:16:11] right lazy evaluations work uh the
+[00:16:15] notion of a closure what gets done in
+[00:16:17] the driver program versus what gets done
+[00:16:19] in the worker program so that becomes
+[00:16:20] very important for you to understand the
+[00:16:23] performance of a typical spark program
+[00:16:25] and then the director exactly graph the
+[00:16:28] tag the schedulers so knowing all of
+[00:16:32] that is important for you to be able to
+[00:16:33] debug what's happening when you start
+[00:16:36] writing mainstream spark code
+[00:16:40] um then before going further into the
+[00:16:42] rest of spark Concepts we spent some
+[00:16:45] time understanding
+[00:16:47] um what typically happens before the
+[00:16:50] data science exercise happens which is
+[00:16:52] basically the data cleansing feature
+[00:16:55] engineering data preparation but those
+[00:16:57] are data science terms right but if you
+[00:16:59] look at the classic world of data
+[00:17:01] they're all at the heart of it data
+[00:17:04] processing using Transformations right
+[00:17:07] so we spent quite a bit of time
+[00:17:09] understanding what the fundamental
+[00:17:11] patterns of Transformations are which is
+[00:17:13] ETL
+[00:17:15] then those patterns of Transformations
+[00:17:18] uh they form the basis for you to create
+[00:17:21] a standardized version of data which has
+[00:17:25] good quality
+[00:17:26] without those patterns you might end up
+[00:17:29] doing
+[00:17:30] a lot of custom notebooks and custom
+[00:17:33] data data structures or data tables
+[00:17:36] which not many people can understand
+[00:17:38] right Beyond you if you don't do the
+[00:17:41] right documentation you might always
+[00:17:42] always think that okay yeah I'll get the
+[00:17:44] documentation eventually it's not a
+[00:17:45] problem but in practice we've seen that
+[00:17:48] documentation always suffers
+[00:17:50] so in which case
+[00:17:52] instead of relying upon
+[00:17:55] you know the self-discipline that's
+[00:17:57] required for documentation why don't you
+[00:17:59] just imbibe yourself with the right
+[00:18:01] patterns of data Transformations up
+[00:18:03] front so that you have a systematic and
+[00:18:05] structured way of producing uh good
+[00:18:08] quality
+[00:18:09] cleansed prepared data that's necessary
+[00:18:12] for data science to take over that's
+[00:18:14] what we you know spent a lot of time on
+[00:18:16] in the Transformations that we discussed
+[00:18:19] the patterns ETL patterns that we
+[00:18:21] discussed
+[00:18:22] um in fact one of the critical detail
+[00:18:23] patterns Beyond data processing was also
+[00:18:26] the operational angles and there we
+[00:18:28] spoke about the different Notions of
+[00:18:30] time that exists and that's one of the
+[00:18:32] most common causes of confusion when you
+[00:18:35] start to build real world data science
+[00:18:36] applications
+[00:18:37] so this notion of a business time notion
+[00:18:40] of an event time and the notion of an
+[00:18:42] operational time so it's important to
+[00:18:44] understand that and then finally the
+[00:18:47] distinction between ETL and elt uh so
+[00:18:51] the world of Big Data everything is elt
+[00:18:52] actually so that's something we we
+[00:18:56] understood the relative differences and
+[00:19:01] then we spent some time looking at how
+[00:19:04] we rounded off all together using a
+[00:19:06] scheduler right that connects all these
+[00:19:08] different pieces that allows you to
+[00:19:09] orchestrate and coordinate amongst these
+[00:19:12] dependencies
+[00:19:13] in terms of advanced topics uh in the
+[00:19:17] context of eatl we looked at things like
+[00:19:19] late arriving data we didn't actually
+[00:19:21] spend time like looking at the advances
+[00:19:24] but that's one of the most common
+[00:19:26] um real world scenarios that you will
+[00:19:28] face so encourage you to read up about
+[00:19:30] it online in the spark documentation
+[00:19:32] which is actually really good about it
+[00:19:33] yeah
+[00:19:34] so then
+[00:19:36] um
+[00:19:37] we looked at
+[00:19:38] um uh the SQL interface for working with
+[00:19:43] data so before getting specific about
+[00:19:45] spark SQL we had a significant amount of
+[00:19:49] uh you know time that we spent in just
+[00:19:53] understanding the foundational concepts
+[00:19:55] of SQL including things like you know
+[00:19:57] planning optimizing executing Etc
+[00:20:00] um how you need to think in terms of
+[00:20:03] joining two data sets together on a
+[00:20:06] common key the key could be like a
+[00:20:08] primary key foreign
+[00:20:10] that's already there or a surrogate key
+[00:20:13] that you end up creating or a reference
+[00:20:14] key that you end up creating but the
+[00:20:17] fact that these joins happened at Large
+[00:20:19] Scale make it challenging right and can
+[00:20:22] easily make performance go wrong if
+[00:20:24] you're not careful about it so how do
+[00:20:26] you then
+[00:20:28] get an understanding of what is
+[00:20:30] happening that's where we started
+[00:20:32] looking at you know using explain and
+[00:20:34] analyze statements uh as you know
+[00:20:37] important you know tools for you to
+[00:20:40] understand what's happening behind the
+[00:20:41] scenes with the cost based optimizer
+[00:20:44] um then the optimizations which are
+[00:20:45] possible with spark SQL we spent some
+[00:20:48] time understanding this and then finally
+[00:20:50] we rounded off our knowledge of SQL by
+[00:20:51] also looking at nosql where we clarified
+[00:20:55] that
+[00:20:56] um nosql is not really
+[00:20:58] no SQL but it's not only SQL right in
+[00:21:01] practice most of these nosql databases
+[00:21:04] actually support SQL based querying as
+[00:21:06] well
+[00:21:07] um so the four types of nosql databases
+[00:21:09] are important for you to know while you
+[00:21:11] might end up using none of them in
+[00:21:13] practice which is quite possible but you
+[00:21:16] should know that these varieties are
+[00:21:19] varieties across equal databases are you
+[00:21:22] know existing so that you can plan the
+[00:21:25] appropriate Integrations back from your
+[00:21:27] data science model remember the overlap
+[00:21:28] oltp Integrations
+[00:21:30] that's necessary for you to create
+[00:21:31] impact with your data science models so
+[00:21:33] that usually goes back into some kind of
+[00:21:35] a nosql database in the modern software
+[00:21:37] stack
+[00:21:39] okay then we went on to you know a very
+[00:21:42] interesting
+[00:21:43] part of big data which is how do you
+[00:21:45] deal with high velocity data in
+[00:21:47] QuickTime which is basically the
+[00:21:50] streaming
+[00:21:51] formulation of the problem of big data
+[00:21:54] so
+[00:21:56] got we looked at the problem of
+[00:21:58] streaming as one of uh you know ensuring
+[00:22:02] that the state that's maintained that's
+[00:22:05] necessary is always continuously
+[00:22:09] um you know worked upon and moved on
+[00:22:11] right the state keeps moving on to the
+[00:22:13] next versions of the state without
+[00:22:15] updating directly in place
+[00:22:17] and the tech state that gets created
+[00:22:20] gets created super fast without doing
+[00:22:22] too many things right so which is
+[00:22:24] basically the Hot Potato principle so
+[00:22:26] just keep moving the state and that
+[00:22:28] becomes foundational as a way to
+[00:22:31] architect streaming systems at Large
+[00:22:32] Scale because
+[00:22:34] like we spoke about so many times
+[00:22:35] anything can fail and if anything can
+[00:22:38] fail the last thing you want to do is
+[00:22:40] you know spend
+[00:22:41] a lot of time processing something you
+[00:22:43] need to realize that it's failed and
+[00:22:45] then you have the process again
+[00:22:46] um and therefore do not made meaningful
+[00:22:49] progress in the small window of time
+[00:22:51] that you have available to you right as
+[00:22:53] part of the streaming formulation of the
+[00:22:55] problem statement so
+[00:22:57] stream processing is super critical
+[00:23:00] um for Modern Age companies because
+[00:23:03] almost everybody as consumers like us we
+[00:23:06] expect
+[00:23:07] you know our experience with the
+[00:23:10] consumption services to be super fast
+[00:23:13] very good like good experience low
+[00:23:15] latency not have to wait for like five
+[00:23:17] minutes or 10 minutes to get back to the
+[00:23:18] answers Etc so the processing that
+[00:23:21] enables all of this is actually screen
+[00:23:23] processing
+[00:23:24] um so the application semantics for this
+[00:23:26] is something we spend some time looking
+[00:23:28] at uh checkpointing you know how do you
+[00:23:31] play back from older data how do you
+[00:23:33] guarantee at least one semantics right
+[00:23:36] um and that becomes usually the de facto
+[00:23:39] standard for what you can guarantee but
+[00:23:41] if you want to take it up a notch and
+[00:23:43] gravity exactly one semantics that
+[00:23:45] actually involve invariably involves way
+[00:23:48] more cost right in terms of not just the
+[00:23:50] effort but also the cost of running
+[00:23:51] software and maintaining State and
+[00:23:54] ensuring that the state is in sync Etc
+[00:23:55] but it's possible very much so
+[00:23:58] it's made easier if you have source
+[00:24:02] software for streaming and destination
+[00:24:05] systems in sync right so if you look at
+[00:24:07] it end to end as real time and you want
+[00:24:09] to control that and make it exactly once
+[00:24:12] that's that's possible if all of them
+[00:24:14] cooperate and there are technologies
+[00:24:16] that do it right like for instance the
+[00:24:19] combination of Kafka spark streaming and
+[00:24:20] nosql databases
+[00:24:22] so if you put those three together or
+[00:24:24] Kafka smart sailing in Kafka they are
+[00:24:27] actually very good as a trio of
+[00:24:29] technologies that you can layer to get
+[00:24:32] that end to end exactly 17. right um so
+[00:24:35] that's why these Technologies we spend
+[00:24:37] some time understanding it of course
+[00:24:39] uh then we
+[00:24:42] looked at two different sets of
+[00:24:44] Technologies of
+[00:24:46] stream processing one native to the
+[00:24:49] Google stack which is you know the
+[00:24:50] Google pass Services of Pub sub and data
+[00:24:53] flow
+[00:24:54] um and then correspondingly we looked at
+[00:24:57] the open source equivalence of those
+[00:24:59] which is Kafka and Spark streaming so
+[00:25:02] that was
+[00:25:04] what what we spent some time on the
+[00:25:07] Kafka architecture and the spark
+[00:25:09] standing architecture especially the
+[00:25:11] structured streaming is quite
+[00:25:13] um
+[00:25:14] you know relevant for a variety of
+[00:25:17] different types of streaming
+[00:25:18] applications so just make sure that you
+[00:25:21] are on top of it and you were able to
+[00:25:23] consciously think about how to layer
+[00:25:27] data as part of Kafka topics and read it
+[00:25:30] using spark streaming that is actually
+[00:25:32] going to be a repeat pattern right
+[00:25:35] across many of your projects the moment
+[00:25:37] you'll start to look at you know
+[00:25:39] applying machine learning models that
+[00:25:41] you create into production right the
+[00:25:43] scoring process is usually part of a
+[00:25:45] streaming pipeline
+[00:25:48] okay so then
+[00:25:50] um once the streaming sides were done we
+[00:25:53] looked at the
+[00:25:56] uh
+[00:25:57] the activity of machine learning itself
+[00:25:59] done at large scale and why that is a
+[00:26:02] challenge in itself right as opposed to
+[00:26:04] just conventional machine learning done
+[00:26:05] on a single machine so here we spent
+[00:26:09] some time understanding the differences
+[00:26:10] between shared memory execution model
+[00:26:13] which is what typically machine learning
+[00:26:15] on a single machine does versus shared
+[00:26:17] nothing truly massively parallel
+[00:26:19] processing data parallel executions on a
+[00:26:21] cluster like Spark
+[00:26:24] the cool part here that's worth
+[00:26:27] highlighting again is that many
+[00:26:30] ml algorithms including deep learning
+[00:26:32] algorithms are conducive to a divide and
+[00:26:36] conquer styling data parallelization and
+[00:26:39] that becomes the foundation for you know
+[00:26:42] creating a highly scalable versions of
+[00:26:45] algorithms
+[00:26:47] um then you can just blindly apply that
+[00:26:49] at
+[00:26:50] you know massive data sets and you know
+[00:26:52] for the fact that it will produce the
+[00:26:53] right answer and Spark ml lib is one
+[00:26:56] such Library which has already
+[00:26:58] implemented a variety of things I'll get
+[00:27:00] attempts for you so we spent some time
+[00:27:02] looking at both the foundational
+[00:27:03] concepts of mlib are including the
+[00:27:06] notion of a pipeline Transformers and
+[00:27:09] estimators and how do you put it all
+[00:27:10] together
+[00:27:11] uh invariably with all these toolkits
+[00:27:14] um you have you know also functions that
+[00:27:17] make your life easier like Auto tuners
+[00:27:19] and
+[00:27:20] um you know automl Concepts so that's
+[00:27:23] what we also spend some time looking at
+[00:27:25] with an example and then we kind of
+[00:27:28] rounded It Off by uh looking at uh in
+[00:27:32] practice what machine learning uh model
+[00:27:35] building will will actually entail
+[00:27:37] Beyond just the
+[00:27:39] the model algorithm itself and that was
+[00:27:42] the topic of ml Ops
+[00:27:44] um in fact everlots has a very long
+[00:27:48] um you know set of discussions that are
+[00:27:51] possible but we you know spend some time
+[00:27:54] giving an overview and that's about it
+[00:27:55] and then summarize the best practices
+[00:27:57] for how you would end up using envelops
+[00:28:00] and machine learning at Large Scale in
+[00:28:03] practice right there's a sequence with
+[00:28:04] which you'll practically approach this
+[00:28:06] and that's a sequence that's worth
+[00:28:08] remembering
+[00:28:09] um or you know storing as a reference
+[00:28:12] because you'll find that useful as you
+[00:28:14] go through yours
+[00:28:16] uh you know practical life deploying
+[00:28:19] these you know Concepts in life in your
+[00:28:21] data science uh career
+[00:28:24] um and last but not least we you know
+[00:28:26] looked at the challenge of deep learning
+[00:28:28] on big data and that was special because
+[00:28:31] deep learning itself has completely
+[00:28:33] revolutionized the entire industry of
+[00:28:36] data science and up and not just that
+[00:28:37] right it's actually changed the world
+[00:28:39] the way we look at it almost every
+[00:28:42] single application
+[00:28:44] um or service that we consume as a
+[00:28:45] regular
+[00:28:47] human being but we are touched by AI
+[00:28:50] algorithms which are powered by Deep
+[00:28:52] learning networks at the heart of it in
+[00:28:54] some shape and form of course the most
+[00:28:56] popular ones are currently you know
+[00:28:59] still in Vogue
+[00:29:01] um like you know chat GPT stable
+[00:29:02] diffusion with Journeys dally Etc but
+[00:29:05] there are so many more variants and so
+[00:29:07] many more interesting use cases waiting
+[00:29:09] to be found and maybe you'll be one of
+[00:29:11] them right but before you get too
+[00:29:13] further into you know trying to find the
+[00:29:15] new use case just understand what good
+[00:29:17] deep learning on larger data sets look
+[00:29:19] like
+[00:29:20] um so we spent some time understanding
+[00:29:23] the training possibilities at large
+[00:29:25] scale and how you have to think about
+[00:29:27] optimizing the resource that's the most
+[00:29:30] expensive which is basically the gpus
+[00:29:33] um so uh as part of which we looked at
+[00:29:36] you know complementary tools to the
+[00:29:38] spark ecosystem one such was a hard
+[00:29:41] award
+[00:29:43] um again very useful Library just keep
+[00:29:45] that in the back of your mind uh we also
+[00:29:47] looked at briefly ml flow as part of the
+[00:29:50] mlops discussion and that's very useful
+[00:29:51] for deep learning as well in fact not
+[00:29:53] just deep learning or machine learning
+[00:29:55] is just useful for data Engineering in
+[00:29:56] general
+[00:29:58] um and then we also looked at how you
+[00:30:01] can put it all together with an example
+[00:30:03] uh where uh hopefully as part of that
+[00:30:07] assignment you would have looked at you
+[00:30:09] know
+[00:30:10] streaming combined with pre-trained deep
+[00:30:14] learning models combined with the
+[00:30:17] ability for you to stitch the entire
+[00:30:18] thing as part of an ml pipeline so that
+[00:30:22] actually kind of rounds off what you
+[00:30:25] might expect in practice right so let's
+[00:30:27] maybe take a step back and see where
+[00:30:31] um
+[00:30:31] you might actually spend your time on a
+[00:30:34] day-to-day basis if you choose to pursue
+[00:30:35] a career in data science or class scale
+[00:30:37] first and foremost
+[00:30:39] um you will end up doing a lot of work
+[00:30:41] in data engineering
+[00:30:43] whether you like it or not or you might
+[00:30:46] at least have to understand how data
+[00:30:48] engineering happens right even if
+[00:30:49] somebody else does the work for you
+[00:30:51] because
+[00:30:52] the last thing you want is to be
+[00:30:54] dependent on somebody else to you know
+[00:30:55] give you a good quality data so best
+[00:30:59] case you understand where data comes
+[00:31:01] from and use that understanding as a
+[00:31:03] position of you know as a position of
+[00:31:05] strength to advise on the formats in
+[00:31:09] which you want the data or the quality
+[00:31:11] considerations that you want to consider
+[00:31:13] you want to include as part of the data
+[00:31:15] extraction process and the set of
+[00:31:17] Transformations or engineering that you
+[00:31:19] want to do you want to take control of
+[00:31:22] um and then get that done right and if
+[00:31:25] you do that if you do these things in a
+[00:31:27] structured way in a way that's
+[00:31:28] consistent and systematic then you leave
+[00:31:31] behind a legacy that is worth
+[00:31:34] remembering right you leave behind
+[00:31:36] um you know code basis and you know
+[00:31:38] documentation which is which is actually
+[00:31:40] quite easy for somebody else to follow
+[00:31:43] um and the data becomes a documentation
+[00:31:45] itself like the code becomes a
+[00:31:46] documentation so you don't need to write
+[00:31:48] something specific uh separately in text
+[00:31:50] so that's very useful
+[00:31:53] um and then once you do the data
+[00:31:57] preparation steps and you're ready to
+[00:31:58] start doing the model building
+[00:32:00] um then you start to
+[00:32:02] um you know focus on which parts of the
+[00:32:05] machine learning stack are going to be
+[00:32:06] useful for you or you got to do it in a
+[00:32:08] single machine at a small scale in which
+[00:32:11] case do you need gpus or CPUs based on
+[00:32:13] the nature of the problem statement you
+[00:32:15] might choose a classical ml algorithm as
+[00:32:17] opposed to a deep learning algorithm
+[00:32:20] um and if you say that if you find out
+[00:32:22] rather that the data set is too large
+[00:32:24] doesn't fit into a single machine you
+[00:32:25] cannot use the multiple cores in a
+[00:32:28] machine for optimization or
+[00:32:29] parallelization so then you Branch out
+[00:32:31] into you know a cluster of machines and
+[00:32:35] when you do that you start to
+[00:32:36] automatically bring to
+[00:32:39] bring to use the big data Concepts that
+[00:32:42] you've read that you've read so if you
+[00:32:44] start to think in terms of how do I now
+[00:32:47] orchestrate the pipelines how do I bring
+[00:32:49] rigor to the pipelines 13 execute again
+[00:32:53] and again with different versions over a
+[00:32:55] period of time as I keep iterating as I
+[00:32:57] keep changing my model as the model
+[00:32:59] evolves to meet the changes in the data
+[00:33:03] that's happening the drift in the data
+[00:33:04] that's happening so all of that I you
+[00:33:07] know put an ml flow
+[00:33:09] um you know pipeline monitoring uh as
+[00:33:12] part of ml flow and then I use Version
+[00:33:14] Control Systems like GitHub to check in
+[00:33:17] my code and ensure that the right piece
+[00:33:18] of code is getting shipped to production
+[00:33:20] at any point in time and use a feature
+[00:33:22] store to store all of these features
+[00:33:24] that I'm creating like the Intermediate
+[00:33:25] data Mart views that I'm creating for my
+[00:33:28] data science experiments and then once
+[00:33:30] I'm ready then I'm I can move from
+[00:33:33] staging to production by just like
+[00:33:36] practically flipping a switch right
+[00:33:38] another flipping the switch is basically
+[00:33:39] just promoting that final code from
+[00:33:42] GitHub into the production environment
+[00:33:44] and at that time it's ready to be
+[00:33:46] deployed either as a pickle file a
+[00:33:48] rubber jar also the API it doesn't
+[00:33:50] matter
+[00:33:51] right and as part of that code I am also
+[00:33:54] making a decision on whether I'm going
+[00:33:55] to need a streaming formulation for the
+[00:33:58] scoring or I just need to be able to do
+[00:34:01] it in a batch way either which way I'm
+[00:34:03] ready because I have the principles
+[00:34:04] available with me
+[00:34:07] um and then I can start you know
+[00:34:10] producing that code as well and checking
+[00:34:12] it into GitHub and making sure that's
+[00:34:14] getting deployed into production and
+[00:34:16] last but not least I've put enough
+[00:34:19] you know observability and thought into
+[00:34:21] you know the traceability of the entire
+[00:34:23] pipeline especially with ML Ops and even
+[00:34:25] otherwise in the code such that if
+[00:34:27] something goes wrong I can come back and
+[00:34:29] take a look at what's what's gone wrong
+[00:34:31] with it as a functional letter or
+[00:34:32] whether it's an error with the pipeline
+[00:34:34] with the technical pieces themselves or
+[00:34:37] neither which way I'm ready to you know
+[00:34:39] prepare it again
+[00:34:40] right so that's the Practical side of
+[00:34:44] how we'll apply all of this in in your
+[00:34:46] real life
+[00:34:48] now coming to the um uh the money end of
+[00:34:52] the spectrum money into the of this
+[00:34:55] lecture which is
+[00:34:57] how do you plan for your final exam so
+[00:35:00] uh what I can tell you is that what PJ
+[00:35:03] spoke about as a combination of
+[00:35:06] uh a bit of data engineering a bit of
+[00:35:09] model building or you know model scoring
+[00:35:11] a bit of streaming
+[00:35:14] that combination is exactly what you're
+[00:35:16] going to get tested on in the final exam
+[00:35:18] because that's the combination that's
+[00:35:19] going to be the most common right in
+[00:35:21] practice so that's what we spent um
+[00:35:23] that's what we lasted to spend your time
+[00:35:24] on so as long as you focus on these
+[00:35:28] three things
+[00:35:29] you should be good to go with it
+[00:35:32] so great uh it was you know great to
+[00:35:36] share uh what I think are you know
+[00:35:41] the concepts which I've I've learned
+[00:35:43] over uh these last decade and a half of
+[00:35:46] doing uh big data and data science uh
+[00:35:50] hope you've acted uh it'll be great to
+[00:35:52] receive your feedback
+[00:35:54] thanks again so good luck with the final
+[00:35:56] exam and hope you're able to clear the
+[00:36:00] degree with the with full colors thank
+[00:36:03] you

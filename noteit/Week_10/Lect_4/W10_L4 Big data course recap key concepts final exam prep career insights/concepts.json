@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "unit_id": "unit_435ba408",
+  "concepts": [
+    {
+      "name": "Analytics at Large Scale",
+      "definition": "The practical discipline of using big data tools, technologies, and concepts to perform analytics over massive real-world data systems that power everyday services.",
+      "timestamp_seconds": 42,
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations"
+    },
+    {
+      "name": "3 Vs + 1 C",
+      "definition": "Volume, Velocity, Variety, and Complexity—the classic shorthand dimensions of Big Data, extended in the lecture to mean handling any data type at any time with any tool of choice.",
+      "timestamp_seconds": 216,
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations"
+    },
+    {
+      "name": "Production Impact Principle",
+      "definition": "The idea that failed data science experiments are normal, but successful experiments must be deployed into production so their outputs drive real-world actions.",
+      "timestamp_seconds": 269,
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations"
+    },
+    {
+      "name": "Divide and Conquer",
+      "definition": "Foundational Big Data paradigm that splits large problems into smaller sub-problems computed across a cluster for local answers, then combines them into a final answer.",
+      "timestamp_seconds": 322,
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations"
+    },
+    {
+      "name": "Hashing–Sorting Equivalence",
+      "definition": "The principle that hashing and sorting yield equivalent grouping outputs; when in-memory hashing runs out of RAM, disk-based sorting solves the same problem.",
+      "timestamp_seconds": 369,
+      "topic": "Course Purpose, Cloud Context, and Big Data Foundations"
+    },
+    {
+      "name": "Cloud-Native Design",
+      "definition": "Architectural approach emphasizing manageability, observability/traceability, and cloud scaling so big data software runs reliably at massive volume, high velocity, and low latency.",
+      "timestamp_seconds": 429,
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)"
+    },
+    {
+      "name": "IaaS (Infrastructure as a Service)",
+      "definition": "Public cloud service tier supplying virtual machines and raw hardware, offering maximum control with high operational overhead—typically used when building a platform yourself.",
+      "timestamp_seconds": 478,
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)"
+    },
+    {
+      "name": "PaaS (Platform as a Service)",
+      "definition": "Public cloud service tier providing managed databases, Spark/Big Data execution environments, and serverless runtimes—accounting for 80–90% of typical real-world engineering work.",
+      "timestamp_seconds": 483,
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)"
+    },
+    {
+      "name": "SaaS (Software as a Service)",
+      "definition": "Fully verticalized cloud offering that bundles the business application, data, functional/non-functional software, and cloud infrastructure into one packaged solution.",
+      "timestamp_seconds": 500,
+      "topic": "Cloud-Native Design and Cloud Service Models (IaaS, PaaS, SaaS)"
+    },
+    {
+      "name": "CRUD Operations",
+      "definition": "Create, Read, Update, and Delete operations performed by operational software on source databases; how they are implemented directly affects downstream analytical data quality.",
+      "timestamp_seconds": 599,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "Shredding and Flattening",
+      "definition": "Transforming nested hierarchical data formats like JSON or XML into flat tabular rows and columns suitable for relational or analytical processing.",
+      "timestamp_seconds": 635,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "CSV Specification",
+      "definition": "A flexible text specification for rows and columns rather than a single rigid format, meaning real-world CSV files can vary in formatting details.",
+      "timestamp_seconds": 653,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "Star Schema",
+      "definition": "An analytical data model structured around measurable fact tables connected to descriptive dimension tables.",
+      "timestamp_seconds": 669,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "SCD Type 2 (Slowly Changing Dimension Type 2)",
+      "definition": "A dimension-modeling technique that tracks historical versions of dimension records directly inside the table itself.",
+      "timestamp_seconds": 679,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "Change Data Capture (CDC)",
+      "definition": "Technique for capturing row-level changes from legacy source systems that overwrite records in place without storing historical versions.",
+      "timestamp_seconds": 686,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "OLTP vs. OLAP",
+      "definition": "OLTP powers operational software transactions while OLAP handles bulk analytics; OLAP insights and models must be fed back into OLTP apps to create real-world impact.",
+      "timestamp_seconds": 716,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "Data Lake",
+      "definition": "Pragmatically defined for analytics as a snapshot across all distinct source data systems, built to serve business analytics rather than passive storage.",
+      "timestamp_seconds": 768,
+      "topic": "Data Origins, Formats, Modeling, and Storage Landscapes"
+    },
+    {
+      "name": "Hadoop Legacy (ZooKeeper & YARN)",
+      "definition": "Pre-Spark Hadoop ecosystem technologies whose foundational capabilities—especially ZooKeeper and YARN—continue to live on inside modern Big Data platforms.",
+      "timestamp_seconds": 845,
+      "topic": "Hadoop Legacy and Apache Spark Architecture"
+    },
+    {
+      "name": "Spark as a Swiss Army Knife",
+      "definition": "View of Apache Spark as a versatile multi-module platform supporting Python/Scala/Java, SQL, Streaming, and MLlib rather than a single-purpose tool.",
+      "timestamp_seconds": 871,
+      "topic": "Hadoop Legacy and Apache Spark Architecture"
+    },
+    {
+      "name": "RDD and DataFrame",
+      "definition": "Apache Spark's core distributed data abstractions underpinning scalable transformations and analytics.",
+      "timestamp_seconds": 964,
+      "topic": "Hadoop Legacy and Apache Spark Architecture"
+    },
+    {
+      "name": "Lazy Evaluation & Stages",
+      "definition": "Spark execution model where transformations defer computation until an action triggers an optimized multi-stage plan.",
+      "timestamp_seconds": 968,
+      "topic": "Hadoop Legacy and Apache Spark Architecture"
+    },
+    {
+      "name": "Closure (Driver vs. Worker)",
+      "definition": "Separation between code and state executed on the Spark driver program versus work serialized and executed on cluster worker nodes—critical for debugging performance.",
+      "timestamp_seconds": 975,
+      "topic": "Hadoop Legacy and Apache Spark Architecture"
+    },
+    {
+      "name": "DAG (Directed Acyclic Graph)",
+      "definition": "Graph of transformation dependencies constructed by Spark and executed across stages by its schedulers.",
+      "timestamp_seconds": 985,
+      "topic": "Hadoop Legacy and Apache Spark Architecture"
+    },
+    {
+      "name": "Standardized ETL Transformation Patterns",
+      "definition": "Repeatable, structured patterns for data cleansing and feature preparation that prevent unreadable ad-hoc notebooks and serve as self-documentation.",
+      "timestamp_seconds": 1029,
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration"
+    },
+    {
+      "name": "Business, Event, and Operational Time",
+      "definition": "Three distinct notions of time in data pipelines—official business applicability, actual event occurrence, and pipeline processing time—frequently confused in real-world systems.",
+      "timestamp_seconds": 1117,
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration"
+    },
+    {
+      "name": "ELT vs. ETL",
+      "definition": "Architectural shift where Big Data pipelines load raw data first and transform it afterward (ELT) rather than transforming before loading (ETL).",
+      "timestamp_seconds": 1127,
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration"
+    },
+    {
+      "name": "Scheduler",
+      "definition": "Orchestration component that connects pipeline steps and coordinates dependencies across jobs.",
+      "timestamp_seconds": 1144,
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration"
+    },
+    {
+      "name": "Late-Arriving Data",
+      "definition": "Common real-world ETL/streaming scenario where events arrive after their expected processing window; recommended for deeper reading in Spark docs.",
+      "timestamp_seconds": 1159,
+      "topic": "ETL, ELT, Time Semantics, and Pipeline Orchestration"
+    },
+    {
+      "name": "Large-Scale SQL Join Keys",
+      "definition": "Joining massive datasets using primary/foreign keys, surrogate keys, or reference keys—a frequent performance bottleneck if poorly designed.",
+      "timestamp_seconds": 1203,
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases"
+    },
+    {
+      "name": "EXPLAIN and ANALYZE",
+      "definition": "SQL diagnostic statements used to inspect query execution plans and statistics generated for the cost-based optimizer (CBO).",
+      "timestamp_seconds": 1232,
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases"
+    },
+    {
+      "name": "NoSQL (Not Only SQL)",
+      "definition": "Four categories of non-relational databases that often still support SQL querying and commonly serve modern OLTP integrations receiving model outputs.",
+      "timestamp_seconds": 1256,
+      "topic": "SQL Optimization, Large-Scale Joins, and NoSQL Databases"
+    },
+    {
+      "name": "Hot Potato Principle",
+      "definition": "Streaming architecture rule of rapidly advancing state into new versions without heavy in-place updates so failures do not force costly reprocessing inside tight latency windows.",
+      "timestamp_seconds": 1344,
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures"
+    },
+    {
+      "name": "At-Least-Once vs. Exactly-Once Semantics",
+      "definition": "At-least-once (via checkpointing/replay) is the de facto streaming guarantee; end-to-end exactly-once costs significantly more and requires cooperating systems like Kafka, Spark Streaming, and NoSQL/Kafka.",
+      "timestamp_seconds": 1413,
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures"
+    },
+    {
+      "name": "Pub/Sub + Dataflow vs. Kafka + Spark Streaming",
+      "definition": "Parallel Google Cloud PaaS and open-source streaming stacks used to ingest event topics and perform real-time processing and ML model scoring.",
+      "timestamp_seconds": 1489,
+      "topic": "Stream Processing, Delivery Semantics, and Streaming Architectures"
+    },
+    {
+      "name": "Shared-Memory vs. Shared-Nothing",
+      "definition": "Execution contrast between single-machine ML sharing memory and cluster ML on Spark distributing independent data-parallel partitions with no shared memory.",
+      "timestamp_seconds": 1569,
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale"
+    },
+    {
+      "name": "Spark MLlib Pipeline (Transformers & Estimators)",
+      "definition": "Composable Spark MLlib abstractions chaining feature transformations and model fitting/scoring, supported by auto-tuners and AutoML concepts.",
+      "timestamp_seconds": 1626,
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale"
+    },
+    {
+      "name": "MLOps",
+      "definition": "Operational best practices beyond model algorithms—covering tracking, versioning, deployment, drift monitoring, and observability for production ML at scale.",
+      "timestamp_seconds": 1662,
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale"
+    },
+    {
+      "name": "Horovod",
+      "definition": "Distributed deep learning training library complementing Apache Spark to optimize expensive GPU resources at large scale.",
+      "timestamp_seconds": 1781,
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale"
+    },
+    {
+      "name": "MLflow",
+      "definition": "Experiment and pipeline monitoring tool used across deep learning, classical ML, and general data engineering to track iterations and handle data drift.",
+      "timestamp_seconds": 1787,
+      "topic": "Distributed Machine Learning, MLOps, and Deep Learning at Scale"
+    },
+    {
+      "name": "Feature Store",
+      "definition": "Central store holding curated intermediate features and data-mart views for reuse across data science experiments and production pipelines.",
+      "timestamp_seconds": 2002,
+      "topic": "Day-to-Day Career Reality, Production Workflow, and Final Exam Prep"
+    },
+    {
+      "name": "Three Final Exam Pillars",
+      "definition": "The core trio emphasized for the final exam and most common in industry: data engineering, model building/scoring, and streaming.",
+      "timestamp_seconds": 2106,
+      "topic": "Day-to-Day Career Reality, Production Workflow, and Final Exam Prep"
+    }
+  ]
+}
